@@ -12,6 +12,7 @@ The EmuSC project is split into two parts:
 The intention of this wiki is to cover:
 * Findings on overall synth design and audio generation
 * Internal structures used in the control and PCM ROM files
+* Overview of current implementation status and roadmap 
 * Tips and recommendations for new developers wanting to participate
 * A trouble shooting guide
 
