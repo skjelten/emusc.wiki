@@ -1,5 +1,3 @@
-# Roadmap
-
 The main goal of the EmuSC project is to create a software synthesizer that emulates the SC-55 hardware so well that most users will be unable to distinguish the audio output. This roadmap is used to plan all the improvements needed for getting to our goal, referred to as version 1.0.
 
 If you think we are missing important elements in this roadmap, please open an issue with a description of the missing feature(s).
