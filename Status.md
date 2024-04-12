@@ -1,5 +1,3 @@
-# Status
-
 The status tables below lists the current status on the different parts of the project as of the latest release.
 
 ## Legend
