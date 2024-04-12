@@ -1,3 +1,5 @@
+<img src="https://raw.github.com/skjelten/emusc/master/emusc/res/icons/256x256/emusc.png" alt="EmuSC icon" width=100>
+
 ### [EmuSC](Home)
 * [Current Status](Status)
 * [Roadmap](Roadmap)
