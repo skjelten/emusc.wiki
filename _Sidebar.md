@@ -6,5 +6,5 @@
 * [[Troubleshooting Guide]]
 
 #### For Developers
-* [SC-55 Control ROM](SC55-Control-ROM)
-* [SC-55 / SC-55mkII PCM ROMs](SC55-PCM-ROMs)
+* [SC-55 Control ROM](SC-55-Control-ROM)
+* [SC-55 / SC-55mkII PCM ROMs](SC-55-PCM-ROMs)
