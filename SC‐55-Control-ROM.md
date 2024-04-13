@@ -6,17 +6,19 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 
 | Address           | Short name     | Description |
 | ----------------- | -------------- | ----------- |
-| 0x00000 - 0x0FFFF | -              | Initialization code, LCD menu definitions ++      |
-| 0x10000 - 0x1BCFF | Instrument 1/2 | Instrument definitions (216 bytes each)           |
-| 0x1BD00 - 0x1DEBF | Partials 1/2   | Partial definitions (60 bytes each)               |
-| 0x1DEC0 - 0x1FFFF | Samples 1/2    | Sample definitions (16 bytes each)                |
-| 0x20000 - 0x2BCFF | Instrument 2/2 | Instrument definitions (216 bytes each)           |
-| 0x2BD00 - 0x2DEBF | Partials 2/2   | Partial definitions (60 bytes each)               |
-| 0x2DEC0 - 0x2FFFF | Samples 2/2    | Sample definitions (16 bytes each)                |
-| 0x30000 - 0x30BFF | Variations     | Variation definitions. 128x128 GS instrument table  |
-| 0x30C00 - 0x3807F | -              | Mostly unused, but have some data at the end. LUTs? |
-| 0x38080 - 0x3C027 | Drums          | Drum set definitions (1164 bytes each)            |
-| 0x3C028 - 0x3FFFF | LUTs           | Lookup tables (LUTs) and other unkown data        |
+| 0x00000 - 0x08893 | -              | Initialization code, LCD menu definitions ++       |
+| 0x08894 - 0x0F366 | MIDI files     | 2 demo songs stored as MIDI files                  |
+| 0x0F367 - 0x0FFFF | Version        | ROM version and date as ASCII, rest is unused      |
+| 0x10000 - 0x1BCFF | Instrument 1/2 | Instrument definitions (216 bytes each)            |
+| 0x1BD00 - 0x1DEBF | Partials 1/2   | Partial definitions (60 bytes each)                |
+| 0x1DEC0 - 0x1FFFF | Samples 1/2    | Sample definitions (16 bytes each)                 |
+| 0x20000 - 0x2BCFF | Instrument 2/2 | Instrument definitions (216 bytes each)            |
+| 0x2BD00 - 0x2DEBF | Partials 2/2   | Partial definitions (60 bytes each)                |
+| 0x2DEC0 - 0x2FFFF | Samples 2/2    | Sample definitions (16 bytes each)                 |
+| 0x30000 - 0x30BFF | Variations     | Variation definitions, 128x128 GS instrument table |
+| 0x30C00 - 0x3807F | -              | Unknown, mostly unused                             |
+| 0x38080 - 0x3C027 | Drums          | Drum set definitions (1164 bytes each)             |
+| 0x3C028 - 0x3FFFF | LUTs           | Lookup tables (LUTs) and other unknown data        |
 
 
 ### Instrument definitions
@@ -42,9 +44,9 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 |  6    | 1      | ❌    | Unknown     |
 |  7    | 1      | ❌    | Unknown     |
 |  8    | 2      | ❌    | Unknown. Most likely a 2 byte value           |
-| 10    | 4      | ❌    | Unkown. Seems not to be used (always = 0xff)  |
+| 10    | 4      | ❌    | Unknown. Seems not to be used (always = 0xff)  |
 | 14    | 2      | ❌    | Unknown. Most likely a 2 byte value           |
-| 16    | 4      | ❌    | Unkown. Seems not to be used (always = 0x00)  |
+| 16    | 4      | ❌    | Unknown. Seems not to be used (always = 0x00)  |
 
 Note that values in 8 - 13 and 14 - 19 seems to be linked.
 
