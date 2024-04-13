@@ -17,7 +17,7 @@ The ROM layout is similar for the SC-55 and SC-55mkII PCM ROMs. Total size of RO
 
 ### Raw sample data
 
-* Sample addresses are stored in the [SC-55 Control ROM](SC55-Control-ROM).
+* Sample addresses are stored in the [SC-55 Control ROM](SC%E2%80%9055-Control-ROM).
 * ROM encryption is based on [scrambling](https://en.wikipedia.org/wiki/Scrambler) of both addresses and data.
 * Samples are stored with 32kHz sample rate and in mono format.
 * Samples are encoded with [differential pulse-code modulation](https://en.wikipedia.org/wiki/Differential_pulse-code_modulation) (DPCM).
