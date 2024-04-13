@@ -6,4 +6,4 @@
 * [[Troubleshooting Guide]]
 
 #### For Developers
-* [[TBD]]
+* [SC-55 Control ROM](SC55-Control-ROM)
