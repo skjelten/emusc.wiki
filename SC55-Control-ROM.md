@@ -256,11 +256,11 @@ In the Drum set definitions all parameters, except the name, are in packs of 128
 > [!NOTE]
 > Lookup tables are not used as we have not been able to understand how to use them properly. For calculating the envelope times we can see that the function matches the values in the LUT at address 0x3D368, but the table has only 1 byte values (0-127) giving too imprecise vales to be used for calculating time. There has to be another table to increase the precision somehow.
 
-<img src="../images/Plot_LUTs_1.png" width="800">
+<img src="images/Plot_LUTs_1.png" width="800">
 
 Plot showing tables from 0x3D1E8 to 0x3D768.
 
-<img src="../images/Plot_LUTs_2.png">
+<img src="images/Plot_LUTs_2.png">
 
 Plot showing tables from 0x3DEF8 to 0x3DE78.
 
