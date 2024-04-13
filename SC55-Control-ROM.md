@@ -264,6 +264,6 @@ Plot showing tables from 0x3D1E8 to 0x3D768.
 
 Plot showing tables from 0x3DEF8 to 0x3DE78.
 
-<img src="../images/Plot_LUTs_3.png">
+<img src="/images/Plot_LUTs_3.png">
 
 Plot showing tables from 0x3E4F8 to 0x3F3F8.
