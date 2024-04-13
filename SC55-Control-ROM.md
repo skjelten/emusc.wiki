@@ -87,7 +87,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  31   | 1      | 0x40    | ❌    | Unknown         |
 |  32   | 1      | 0x00    | ❌    | Bend pitch      |
 |  33   | 1      | 0x00    | ❎    | TVF base filter |
-|  34   | 1      | 0x00    | ❎    | TVF ressonance? |
+|  34   | 1      | 0x00    | ❎    | TVF resonance? |
 |  35   | 1      | 0x03    | ❌    | Low velocity clearer |
 |  36   | 1      | 0x00    | ❌    | Flags?          |
 |  37   | 1      | 0x40    | ❌    | Makes certain keys softer  |
@@ -142,12 +142,14 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  86   | 1      | 0x40    | ❌    | Unknown     |
 |  87   | 1      | 0x00    | N/A   | Unused      |
 
-Note: Default value 0x40 means that the ROM value is a number ranging from -64 - +63 and value 0x40 (decimal 64) = 0.
+> [!NOTE]
+> Default value of e.g. 0x40 means that the ROM value is a number ranging from -64 - +63 and value 0x40 (decimal 64) = 0.
 
 
 ### Partial definitions (60 bytes)
 
-Note: Not to be confused with _Instrument partials_. Should probably rename Partial to something else (Tone?) to avoid confusion.
+> [!IMPORTANT]
+> Not to be confused with _Instrument partials_. Should probably rename Partial to something else (Tone?) to avoid confusion.
 
 | Index | Length | EmuSC | Description |
 | ----- | ------ | ----- | ----------- |
@@ -199,55 +201,69 @@ The split points dictates which sample to use for different notes (pitch levels)
 
 In the Drum set definitions all parameters, except the name, are in packs of 128 values; corresponding to the MIDI key number.
 
-Note that the SC-55 actually have 13 valid drum sets even though only 9 are avaliable. The reamining drum sets are _AC.STANDARD_, _AC.ELEC._, _AC.BRUSH_ and _AC.TR-808_. Why these drum sets have been hidden is unkown.
+> [!NOTE]
+> Note that the SC-55 actually have 13 valid drum sets even though only 9 are available. The remaining drum sets are _AC.STANDARD_, _AC.ELEC._, _AC.BRUSH_ and _AC.TR-808_. Why these drum sets have been hidden from users are unknown.
 
 
 ### Lookup tables (LUTs)
 
 | Address | Length | EmuSC | Description |
 | ------- | ------ | ----- | ----------- |
-| 0x3D1E8 | 128    | ❌    | Unkown      |
-| 0x3D268 | 128    | ❌    | Unkown      |
-| 0x3D2E8 | 128    | ❌    | Unkown      |
+| 0x3D1E8 | 128    | ❌    | Unknown      |
+| 0x3D268 | 128    | ❌    | Unknown      |
+| 0x3D2E8 | 128    | ❌    | Unknown      |
 | 0x3D368 | 128    | ❌    | Envelope time values -> seconds |
-| 0x3D3E8 | 128    | ❌    | Unkown      |
-| 0x3D468 | 128    | ❌    | Unkown      |
-| 0x3D4E8 | 128    | ❌    | Unkown      |
-| 0x3D568 | 128    | ❌    | Unkown      |
-| 0x3D5E8 | 128    | ❌    | Unkown      |
-| 0x3D668 | 128    | ❌    | Unkown      |
-| 0x3D6E8 | 128    | ❌    | Unkown      |
-| 0x3D768 | 128    | ❌    | Unkown      |
-| 0x3D7E8 | 130    | ❌    | Unkown 10 * 13 byte table |
-| 0x3D868 | 130    | ❌    | Unkown 10 * 13 byte table |
-| 0x3D8E8 | 130    | ❌    | Unkown 10 * 13 byte table |
-| 0x3D968 | 130    | ❌    | Unkown 10 * 13 byte table |
-| 0x3D9E8 | 130    | ❌    | Unkown 10 * 13 byte table |
-| 0x3DA68 | 130    | ❌    | Unkown 10 * 13 byte table |
-| 0x3DAE8 | 130    | ❌    | Unkown 10 * 13 byte table |
-| 0x3DB68 | 130    | ❌    | Unkown 10 * 13 byte table |
-| 0x3DBE8 | 130    | ❌    | Unkown 10 * 13 byte table |
-| 0x3DC68 | 130    | ❌    | Unkown 10 * 13 byte table |
-| 0x3DCE8 | 130    | ❌    | Unkown 10 * 13 byte table |
-| 0x3DE78 | 128    | ❌    | Unkown      |
-| 0x3DEF8 | 128    | ❌    | Unkown      |
-| 0x3E078 | 128    | ❌    | Unkown      |
-| 0x3E0F8 | 128    | ❌    | Unkown      |
-| 0x3E278 | 128    | ❌    | Unkown      |
-| 0x3E2F8 | 128    | ❌    | Unkown      |
-| 0x3E478 | 128    | ❌    | Unkown      |
-| 0x3E4F8 | 256    | ❌    | Unkown      |
-| 0x3E5F8 | 256    | ❌    | Unkown      |
-| 0x3E6F8 | 256    | ❌    | Unkown      |
-| 0x3E7F8 | 256    | ❌    | Unkown      |
-| 0x3E8F8 | 256    | ❌    | Unkown      |
-| 0x3E9F8 | 256    | ❌    | Unkown      |
-| 0x3EDF8 | 256    | ❌    | Unkown      |
-| 0x3EEF8 | 256    | ❌    | Unkown      |
-| 0x3EFF8 | 256    | ❌    | Unkown      |
-| 0x3F0F8 | 256    | ❌    | Unkown      |
-| 0x3F1F8 | 256    | ❌    | Unkown      |
-| 0x3F2F8 | 256    | ❌    | Unkown      |
-| 0x3F3F8 | 256    | ❌    | Unkown      |
+| 0x3D3E8 | 128    | ❌    | Unknown      |
+| 0x3D468 | 128    | ❌    | Unknown      |
+| 0x3D4E8 | 128    | ❌    | Unknown      |
+| 0x3D568 | 128    | ❌    | Unknown      |
+| 0x3D5E8 | 128    | ❌    | Unknown      |
+| 0x3D668 | 128    | ❌    | Unknown      |
+| 0x3D6E8 | 128    | ❌    | Unknown      |
+| 0x3D768 | 128    | ❌    | Unknown      |
+| 0x3D7E8 | 130    | ❌    | Unknown 10 * 13 byte table |
+| 0x3D868 | 130    | ❌    | Unknown 10 * 13 byte table |
+| 0x3D8E8 | 130    | ❌    | Unknown 10 * 13 byte table |
+| 0x3D968 | 130    | ❌    | Unknown 10 * 13 byte table |
+| 0x3D9E8 | 130    | ❌    | Unknown 10 * 13 byte table |
+| 0x3DA68 | 130    | ❌    | Unknown 10 * 13 byte table |
+| 0x3DAE8 | 130    | ❌    | Unknown 10 * 13 byte table |
+| 0x3DB68 | 130    | ❌    | Unknown 10 * 13 byte table |
+| 0x3DBE8 | 130    | ❌    | Unknown 10 * 13 byte table |
+| 0x3DC68 | 130    | ❌    | Unknown 10 * 13 byte table |
+| 0x3DCE8 | 130    | ❌    | Unknown 10 * 13 byte table |
+| 0x3DE78 | 128    | ❌    | Unknown      |
+| 0x3DEF8 | 128    | ❌    | Unknown      |
+| 0x3E078 | 128    | ❌    | Unknown      |
+| 0x3E0F8 | 128    | ❌    | Unknown      |
+| 0x3E278 | 128    | ❌    | Unknown      |
+| 0x3E2F8 | 128    | ❌    | Unknown      |
+| 0x3E478 | 128    | ❌    | Unknown      |
+| 0x3E4F8 | 256    | ❌    | Unknown      |
+| 0x3E5F8 | 256    | ❌    | Unknown      |
+| 0x3E6F8 | 256    | ❌    | Unknown      |
+| 0x3E7F8 | 256    | ❌    | Unknown      |
+| 0x3E8F8 | 256    | ❌    | Unknown      |
+| 0x3E9F8 | 256    | ❌    | Unknown      |
+| 0x3EDF8 | 256    | ❌    | Unknown      |
+| 0x3EEF8 | 256    | ❌    | Unknown      |
+| 0x3EFF8 | 256    | ❌    | Unknown      |
+| 0x3F0F8 | 256    | ❌    | Unknown      |
+| 0x3F1F8 | 256    | ❌    | Unknown      |
+| 0x3F2F8 | 256    | ❌    | Unknown      |
+| 0x3F3F8 | 256    | ❌    | Unknown      |
 
-Note: Lookup tables are not used as we have not been able to understand how to use them properly. For calculating the envelope times we can see that the function matches exactly the values in the LUT at address 0x3D368, but the table has only 1 byte values (0-127) giving too imprecise vales to be used. There has to be another table to increase the precision somehow.
+> [!NOTE]
+> Lookup tables are not used as we have not been able to understand how to use them properly. For calculating the envelope times we can see that the function matches the values in the LUT at address 0x3D368, but the table has only 1 byte values (0-127) giving too imprecise vales to be used for calculating time. There has to be another table to increase the precision somehow.
+
+<img src="../images/Plot_LUTs_1.png" width="800">
+
+Plot showing tables from 0x3D1E8 to 0x3D768.
+
+<img src="../images/Plot_LUTs_2.png">
+
+Plot showing tables from 0x3DEF8 to 0x3DE78.
+
+<img src="../images/Plot_LUTs_3.png">
+
+Plot showing tables from 0x3E4F8 to 0x3F3F8.
