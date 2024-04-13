@@ -7,3 +7,4 @@
 
 #### For Developers
 * [SC-55 Control ROM](SC55-Control-ROM)
+* [SC-55 / SC-55mkII PCM ROMs](SC55-PCM-ROMs)
