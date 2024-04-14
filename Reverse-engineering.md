@@ -19,7 +19,7 @@ An example of a synthesizer with better technical documentation is the [Roland J
 
 There are different software available that can communicate with the SC-55 via SysEx messages. Such programs can show knobs and sliders for all the available parameters of the synth. By selecting different instruments, observing their ROM values (see Kitrinx spreadsheets mentioned above) and changing the parameters you can understand a lot of what the change of ROM value implies.
 
-A program that is very nice for testing and tuning the SC-55 is [88 Edit](https://www.novatone.net/software/88edit.htm). Here you can get very familiar with all the parameters for the SC-55.
+A program that is very nice for testing and tuning the SC-55 is [88 Edit](https://www.novatone.net/software/88edit.htm). Here you can get very familiar with all the parameters for the SC-55. Another nice thing with 88 Edit is that it works like charm with Wine (Linux & macOS).
 > [!NOTE]
 > 88 Edit program is designed for the SC-88 series. Because of this you will also see some options that are not relevant for the SC-55, such as Delay and equalizer. It will also has knobs to tune parameters from -64 - +63, but keep in mind that the SC-55 is usually limited to values from -50 - +50.
 
