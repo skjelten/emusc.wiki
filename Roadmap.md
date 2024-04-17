@@ -6,23 +6,28 @@ If you think we are missing important elements in this roadmap, please open an i
 ## Future releases
 ⚙️ Indicates that it is currently being worked on
 
-| Description                                           | Target release |
-|-------------------------------------------------------|----------------|
-| Fix proper DPCM decoding ⚙️                           | v0.2.0         |
-| Add support for cubic and/or sinh interpolation       | v0.2.0         |
-| Fix QtMultimedia audio output for all platforms       | v0.2.0         |
-| Fix volume envelope (TVA) timing (partial 83/84)      | v0.3.0         |
-| Add static filtering                                  | v0.3.0         |
-| Add proper filter envelope (TVF)                      |                |
-| Add proper pitch envelope                             |                |
-| Improved ROM recognition (SHA256 -> libemusc?)        |                |
-| Fix pitch wheel to be flexible as other controllers   |                |
-| Add script to generate fully contaioned .app packages (macOS)   |      |
-| Fix Pulse Audio output for Linux                      |                |
-| Fix MIDI input selection in Preferences dialog for Windows and macOS | |
-|                                                       |                |
+### Version 0.2.0
+- [x] Fix proper DPCM decoding
+- [ ] Add support for cubic and/or sinh interpolation ⚙️
+- [ ] Fix QtMultimedia audio output for all platforms ⚙️
+- [ ] Fix issue [#50](/skjelten/emusc/issues/50): MIDI detuning
+- [ ] Add scripts to create macOS app bundle installer
 
--WIP-
+### Version 0.3.0
+- [ ] Fix volume envelope (TVA) timing (partial 83/84?)
+- [ ] Add static filtering
+- [ ] ?
+
+### Version 0.4.0 ->
+- [ ] Add proper filter envelope (TVF)
+- [ ] Add proper pitch envelope
+- [ ] Improved ROM recognition (SHA256 -> libemusc?)
+- [ ] Fix pitch wheel to be flexible as other controllers
+- [ ] Add script to generate fully contaioned .app packages (macOS)
+- [ ] Fix Pulse Audio output for Linux
+- [ ] Fix MIDI input selection in Preferences dialog for Windows and macOS
+
+**This roadmap needs more work**
 
 ## Release 0.1.0 (The very first)
 * Initial release
