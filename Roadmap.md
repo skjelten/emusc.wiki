@@ -16,6 +16,7 @@ If you think we are missing important elements in this roadmap, please open an i
 ### Version 0.3.0
 - [ ] Fix volume envelope (TVA) timing (partial 83/84?)
 - [ ] Add static filtering
+- [ ] Add audio compression to avoid clipping
 - [ ] ?
 
 ### Version 0.4.0 ->
