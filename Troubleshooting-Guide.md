@@ -30,3 +30,9 @@ This depends on which platform you are running:
 **Windows**
 * Run `regedit`
 * Look for `HKEY_CURRENT_USER\Software\emusc\EmuSC\`
+
+## Issue: Cannot open the preferred audio device with ALSA on Linux
+
+The ALSA audio system in EmuSC does not cooperate well with the Pulse Audio server. There are two ways to work around this limitation:
+* On modern Linux distributions it is now common to run the _PipeWire Sound Server_. If that option is available in the device list, then that is normally the preferred audio device to use.
+* If you have more than one sound device you can select another sound device in Pulse Audio settings first. Then EmuSC ALSA output will be able to open the device which is no longer locked by Pulse Audio.
