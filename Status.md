@@ -12,7 +12,7 @@ The status tables below lists the current status on the different parts of the p
 |--------------------------------------|--------|
 | Decoding PCM ROMs                    | ✔️     |
 | Instrument definitions               | ❎ See status table (ADD REF)   |
-| Reading and decoding PCM samples     | ❎ DPCM decoding not complete   |
+| Reading and decoding PCM samples     | ✔️     |
 | Resampling / pitch corrections       | ❎ Only have "nearest neighbor" |
 | Pitch envelope                       | ❌ Framework in place, but lacks full understanding of partial definition for pitch envelopes |
 | Filter envelope (TVF)                | ❌ Framework in place, but lacks full understanding of partial definition for filter envelopes |
