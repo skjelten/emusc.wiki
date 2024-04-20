@@ -3,6 +3,7 @@
 ### [EmuSC](Home)
 * [Current Status](Status)
 * [Roadmap](Roadmap)
+* [[Build Instructions]]
 * [[Troubleshooting Guide]]
 
 #### For Developers
