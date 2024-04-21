@@ -11,7 +11,7 @@ If you think we are missing important elements in this roadmap, please open an i
 - [ ] Add support for cubic and/or sinh interpolation ⚙️
 - [ ] Fix QtMultimedia audio output for all platforms ⚙️
 - [ ] Fix issue [#50](/skjelten/emusc/issues/50): MIDI detuning
-- [ ] Add scripts to create macOS app bundle installer
+- [x] Add scripts to create macOS app bundle installer
 
 ### Version 0.3.0
 - [ ] Fix volume envelope (TVA) timing (partial 83/84?)
