@@ -25,124 +25,126 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 
 | Index | Length | EmuSC | Description |
 | ------| ------ | ----- | ----------- |
-| 0x00  | 12     | ✔️    | Instrument name in ASCII. Padded with space.             |
-| 0x00  | 20     | ❎    | Instrument parameters common between partials.           |
-| 0x20  | 88     | ❎    | Instrument partial 1                                     |
-| 0x78  | 88     | ❎    | Instrument partial 2 (not used for all instruments)      |
+| 0     | 12     | ✔️    | Instrument name in ASCII. Padded with space.             |
+| 12    | 20     | ❎    | Instrument parameters common between partials.           |
+| 32    | 4 + 88 | ❎    | Instrument partial 1                                     |
+| 124   | 4 + 88 | ❎    | Instrument partial 2 (not used for all instruments)      |
 
 
 #### Instrument parameters (20 bytes)
 
-| Index | Length | EmuSC | Description |
-| ----- | ------ | ----- | ----------- |
-|  0    | 1      | ❌    | Unknown     |
-|  1    | 1      | ❌    | Unknown     |
-|  2    | 1      | ❌    | Unknown     |
-|  3    | 1      | ✔️    | LFO 1 Rate. Range: 0 - 127. Rom value * 0.1 = Hz   |
-|  4    | 1      | ✔️    | LFO 1 Delay. Range: 0 -127. See graph. |
-|  5    | 1      | ✔️    | LFO 1 Fade. Range 0-127. See graph     |
-|  6    | 1      | ❌    | Unknown     |
-|  7    | 1      | ❌    | Unknown     |
-|  8    | 2      | ❌    | Unknown. Most likely a 2 byte value           |
-| 10    | 4      | ❌    | Unknown. Seems not to be used (always = 0xff)  |
-| 14    | 2      | ❌    | Unknown. Most likely a 2 byte value           |
-| 16    | 4      | ❌    | Unknown. Seems not to be used (always = 0x00)  |
+| Index | Inst. index | Length | EmuSC | Description |
+| ----- | ----------- | ------ | ----- | ----------- |
+|  0    | 12          | 1      | ❌    | Unknown     |
+|  1    | 13          | 1      | ❌    | Unknown     |
+|  2    | 14          | 1      | ❌    | Unknown     |
+|  3    | 15          | 1      | ✔️    | LFO 1 Rate. Range: 0 - 127. Rom value * 0.1 = Hz   |
+|  4    | 16          | 1      | ✔️    | LFO 1 Delay. Range: 0 -127. See graph. |
+|  5    | 17          | 1      | ✔️    | LFO 1 Fade. Range 0-127. See graph     |
+|  6    | 18          | 1      | ❌    | Unknown     |
+|  7    | 19          | 1      | ❌    | Unknown     |
+|  8    | 20          | 2      | ❌    | Unknown. Most likely a 2 byte value           |
+| 10    | 22          | 4      | ❌    | Unknown. Seems not to be used (always = 0xff)  |
+| 14    | 26          | 2      | ❌    | Unknown. Most likely a 2 byte value           |
+| 16    | 28          | 4      | ❌    | Unknown. Seems not to be used (always = 0x00)  |
 
 Note that values in 8 - 13 and 14 - 19 seems to be linked.
 
 
-#### Instrument partial definition (88 bytes)
+#### Instrument partial definition (2 * (4 + 88) bytes)
 
-| Index | Length | Default | EmuSC | Description |
-| ----- | ------ | ------- | ----- | ----------- |
-|   0   | 1      | 0x00    | ❌    | Unknown     |
-|   1   | 1      | 0x00    | ❌    | Unknown     |
-|   2   | 1      | 0x00    | ❌    | Unknown     |
-|   3   | 1      | 0x00    | ❌    | Unknown     |
-|   4   | 1      | 0xff    | N/A   | Unused      |
-|   5   | 1      | 0x40    | ❎ Missing RND | Panpot      |
-|   6   | 1      | 0x40    | ✔️    | Coarse pitch     |
-|   7   | 1      | 0x40    | ✔️    | Fine pitch       |
-|   8   | 1      | 0x00    | ❌    | Random pitch?    |
-|   9   | 1      | 0x40    | ✔️    | Pitch Key Follow |
-|   0   | 1      | 0x00    | ✔️    | Pitch LFO Depth  |
-|  11   | 1      | 0x00    | ❌    | Unknown          |
-|  12   | 1      | 0x00    | ❌    | Pitch multiplier |
-|  13   | 1      | 0x00    | N/A   | Unused           |
-|  14   | 1      | 0x00    | ❌    | Pitch Envelope Level P0    |
-|  15   | 1      | 0x00    | ❌    | Pitch Envelope Level P1    |
-|  16   | 1      | 0x00    | ❌    | Pitch Envelope Level P2    |
-|  17   | 1      | 0x00    | ❌    | Pitch Envelope Level P3    |
-|  18   | 1      | 0x00    | ❌    | Pitch Envelope Level P4    |
-|  19   | 1      | 0x00    | ❎    | Pitch Envelope Duration P1. Same as for TVA? |
-|  20   | 1      | 0x00    | ❎    | Pitch Envelope Duration P2. Same as for TVA? |
-|  21   | 1      | 0x00    | ❎    | Pitch Envelope Duration P3. Same as for TVA? |
-|  22   | 1      | 0x00    | ❎    | Pitch Envelope Duration P4. Same as for TVA? |
-|  23   | 1      | 0x00    | ❎    | Pitch Envelope Duration P5. Same as for TVA? |
-|  24   | 1      | 0x00    | N/A   | Unused          |
-|  25   | 1      | 0x00    | N/A   | Unused          |
-|  26   | 1      | 0x00    | N/A   | Unused          |
-|  27   | 1      | 0x00    | N/A   | Unused          |
-|  28   | 1      | 0x40    | ❌    | Unknown         |
-|  29   | 1      | 0x40    | ❌    | Unknown         |
-|  30   | 1      | 0x40    | ❌    | Pitch over time disable? |
-|  31   | 1      | 0x40    | ❌    | Unknown         |
-|  32   | 1      | 0x00    | ❌    | Bend pitch      |
-|  33   | 1      | 0x00    | ❎    | TVF base filter |
-|  34   | 1      | 0x00    | ❎    | TVF resonance? |
-|  35   | 1      | 0x03    | ❌    | Low velocity clearer |
-|  36   | 1      | 0x00    | ❌    | Flags?          |
-|  37   | 1      | 0x40    | ❌    | Makes certain keys softer  |
-|  38   | 1      | 0x00    | ❎    | TVF LFO Depth (Growl)      |
-|  39   | 1      | 0x00    | ❌    | Nibbelized data?           |
-|  40   | 1      | 0x00    | ❌    | TVF Envelope Level initial |
-|  41   | 1      | 0x40    | ❌    | TVF Envelope Level P1    |
-|  42   | 1      | 0x40    | ❌    | TVF Envelope Level P2    |
-|  43   | 1      | 0x40    | ❌    | TVF Envelope Level P3    |
-|  44   | 1      | 0x40    | ❌    | TVF Envelope Level P4    |
-|  45   | 1      | 0x40    | ❌    | TVF Envelope Level P5    |
-|  46   | 1      | 0x00    | ❎    | TVF Envelope Duration P1. Same as for TVA? |
-|  47   | 1      | 0x00    | ❎    | TVF Envelope Duration P2. Same as for TVA? |
-|  48   | 1      | 0x00    | ❎    | TVF Envelope Duration P3. Same as for TVA? |
-|  49   | 1      | 0x00    | ❎    | TVF Envelope Duration P4. Same as for TVA? |
-|  50   | 1      | 0x00    | ❎    | TVF Envelope Duration P5. Same as for TVA? |
-|  51   | 1      | 0x40    | N/A   | Unused           |
-|  52   | 1      | 0x00    | ❌    | Space voice?     |
-|  53   | 1      | 0x00    | ❌    | Fr Horn 1?       |
-|  54   | 1      | 0x00    | N/A   | Unused           |
-|  55   | 1      | 0x40    | ❌    | Unknown          |
-|  56   | 1      | 0x40    | ❌    | Unknown          |
-|  57   | 1      | 0x40    | ❌    | Velocity offset? |
-|  58   | 1      | 0x40    | ❌    | Unknown          |
-|  59   | 1      | 0x40    | ❌    | Unknown          |
-|  60   | 1      | 0x00    | ❌    | Breath noise?    |
-|  61   | 1      | 0x00    | N/A   | Unused           |
-|  62   | 1      | 0x00    | ❌    | Pressure sensitivity (A) |
-|  63   | 1      | 0x7F    | N/A   | Unused           |
-|  64   | 1      | 0x7F    | N/A   | Unused           |
-|  65   | 1      | 0x00    | ❌    | Partial volume?  |
-|  66   | 1      | 0x00    | ❌    | Unknown flags?   |
-|  67   | 1      | 0x40    | ❌    | Unknown          |
-|  68   | 1      | 0x00    | ✔️    | TVA LFO Depth    |
-|  69   | 1      | 0x00    | ❌    | Unknown          |
-|  70   | 1      | 0x7F    | ✔️    | TVA Envelope Level P1 |
-|  71   | 1      | 0x7F    | ✔️    | TVA Envelope Level P2 |
-|  72   | 1      | 0x7F    | ✔️    | TVA Envelope Level P3 |
-|  73   | 1      | 0x7F    | ✔️    | TVA Envelope Level P4 |
-|  74   | 1      | 0x00    | ✔️    | TVA Envelope Duration P1. Uses LUT, but we currently using a function to convert to seconds|
-|  75   | 1      | 0x00    | ✔️    | TVA Envelope Duration P2. Uses LUT, but we currently using a function to convert to seconds|
-|  76   | 1      | 0x00    | ✔️    | TVA Envelope Duration P3. Uses LUT, but we currently using a function to convert to seconds|
-|  77   | 1      | 0x00    | ✔️    | TVA Envelope Duration P4. Uses LUT, but we currently using a function to convert to seconds|
-|  78   | 1      | 0x00    | ✔️    | TVA Envelope Duration P5. Uses LUT, but we currently using a function to convert to seconds|
-|  79   | 1      | 0x00    | ❌    | Note high?  |
-|  80   | 1      | 0x00    | ❌    | Note low?   |
-|  81   | 1      | 0x00    | ❌    | Unknown     |
-|  82   | 1      | 0x00    | ❌    | Unknown     |
-|  83   | 1      | 0x40    | ❌    | TVA key follow P1-P3?   |
-|  84   | 1      | 0x40    | ❌    | TVA key follow Release? |
-|  85   | 1      | 0x40    | ❌    | Unknown     |
-|  86   | 1      | 0x40    | ❌    | Unknown     |
-|  87   | 1      | 0x00    | N/A   | Unused      |
+| Index | Inst. index | Length | Default | EmuSC | Description |
+| ----- | ----------- | ------ | ------- | ----- | ----------- |
+|   -   |   32 / 124  | 2      | 0x0040  |       |             |
+|   -   |   34 / 126  | 2      | 0x0000  | ✔️    | Partial #   |
+|   0   |   36 / 128  | 1      | 0x00    | ❌    | Unknown     |
+|   1   |   37 / 129  | 1      | 0x00    | ❌    | Unknown     |
+|   2   |   38 / 130  | 1      | 0x00    | ❌    | Unknown     |
+|   3   |   39 / 131  | 1      | 0x00    | ❌    | Unknown     |
+|   4   |   40 / 132  | 1      | 0xff    | N/A   | Unused      |
+|   5   |   41 / 133  | 1      | 0x40    | ❎ Missing RND | Panpot      |
+|   6   |   42 / 134  | 1      | 0x40    | ✔️    | Coarse pitch     |
+|   7   |   43 / 135  | 1      | 0x40    | ✔️    | Fine pitch       |
+|   8   |   44 / 136  | 1      | 0x00    | ❌    | Random pitch?    |
+|   9   |   45 / 137  | 1      | 0x40    | ✔️    | Pitch Key Follow |
+|   0   |   46 / 138  | 1      | 0x00    | ✔️    | Pitch LFO Depth  |
+|  11   |   47 / 139  | 1      | 0x00    | ❌    | Unknown          |
+|  12   |   48 / 140  | 1      | 0x00    | ❌    | Pitch multiplier |
+|  13   |   49 / 141  | 1      | 0x00    | N/A   | Unused           |
+|  14   |   50 / 142  | 1      | 0x00    | ❌    | Pitch Envelope Level P0    |
+|  15   |   51 / 143  | 1      | 0x00    | ❌    | Pitch Envelope Level P1    |
+|  16   |   52 / 144  | 1      | 0x00    | ❌    | Pitch Envelope Level P2    |
+|  17   |   53 / 145  | 1      | 0x00    | ❌    | Pitch Envelope Level P3    |
+|  18   |   54 / 146  | 1      | 0x00    | ❌    | Pitch Envelope Level P4    |
+|  19   |   55 / 147  | 1      | 0x00    | ❎    | Pitch Envelope Duration P1. Same as for TVA? |
+|  20   |   56 / 148  | 1      | 0x00    | ❎    | Pitch Envelope Duration P2. Same as for TVA? |
+|  21   |   57 / 149  | 1      | 0x00    | ❎    | Pitch Envelope Duration P3. Same as for TVA? |
+|  22   |   58 / 150  | 1      | 0x00    | ❎    | Pitch Envelope Duration P4. Same as for TVA? |
+|  23   |   59 / 151  | 1      | 0x00    | ❎    | Pitch Envelope Duration P5. Same as for TVA? |
+|  24   |   60 / 152  | 1      | 0x00    | N/A   | Unused          |
+|  25   |   61 / 153  | 1      | 0x00    | N/A   | Unused          |
+|  26   |   62 / 154  | 1      | 0x00    | N/A   | Unused          |
+|  27   |   63 / 155  | 1      | 0x00    | N/A   | Unused          |
+|  28   |   64 / 156  | 1      | 0x40    | ❌    | Unknown         |
+|  29   |   65 / 157  | 1      | 0x40    | ❌    | Unknown         |
+|  30   |   66 / 158  | 1      | 0x40    | ❌    | Pitch over time disable? |
+|  31   |   67 / 159  | 1      | 0x40    | ❌    | Unknown         |
+|  32   |   68 / 160  | 1      | 0x00    | ❌    | Bend pitch      |
+|  33   |   69 / 161  | 1      | 0x00    | ❎    | TVF base filter |
+|  34   |   70 / 162  | 1      | 0x00    | ❎    | TVF resonance? |
+|  35   |   71 / 163  | 1      | 0x03    | ❌    | Low velocity clearer |
+|  36   |   72 / 164  | 1      | 0x00    | ❌    | Flags?          |
+|  37   |   73 / 165  | 1      | 0x40    | ❌    | Makes certain keys softer  |
+|  38   |   74 / 166  | 1      | 0x00    | ❎    | TVF LFO Depth (Growl)      |
+|  39   |   75 / 167  | 1      | 0x00    | ❌    | Nibbelized data?           |
+|  40   |   76 / 168  | 1      | 0x00    | ❌    | TVF Envelope Level initial |
+|  41   |   77 / 169  | 1      | 0x40    | ❌    | TVF Envelope Level P1    |
+|  42   |   78 / 170  | 1      | 0x40    | ❌    | TVF Envelope Level P2    |
+|  43   |   79 / 171  | 1      | 0x40    | ❌    | TVF Envelope Level P3    |
+|  44   |   80 / 172  | 1      | 0x40    | ❌    | TVF Envelope Level P4    |
+|  45   |   81 / 173  | 1      | 0x40    | ❌    | TVF Envelope Level P5    |
+|  46   |   82 / 174  | 1      | 0x00    | ❎    | TVF Envelope Duration P1. Same as for TVA? |
+|  47   |   83 / 175  | 1      | 0x00    | ❎    | TVF Envelope Duration P2. Same as for TVA? |
+|  48   |   84 / 176  | 1      | 0x00    | ❎    | TVF Envelope Duration P3. Same as for TVA? |
+|  49   |   85 / 177  | 1      | 0x00    | ❎    | TVF Envelope Duration P4. Same as for TVA? |
+|  50   |   86 / 178  | 1      | 0x00    | ❎    | TVF Envelope Duration P5. Same as for TVA? |
+|  51   |   87 / 179  | 1      | 0x40    | N/A   | Unused           |
+|  52   |   88 / 180  | 1      | 0x00    | ❌    | Space voice?     |
+|  53   |   89 / 181  | 1      | 0x00    | ❌    | Fr Horn 1?       |
+|  54   |   90 / 182  | 1      | 0x00    | N/A   | Unused           |
+|  55   |   91 / 183  | 1      | 0x40    | ❌    | Unknown          |
+|  56   |   92 / 184  | 1      | 0x40    | ❌    | Unknown          |
+|  57   |   93 / 185  | 1      | 0x40    | ❌    | Velocity offset? |
+|  58   |   94 / 186  | 1      | 0x40    | ❌    | Unknown          |
+|  59   |   95 / 187  | 1      | 0x40    | ❌    | Unknown          |
+|  60   |   96 / 188  | 1      | 0x00    | ❌    | Breath noise?    |
+|  61   |   97 / 189  | 1      | 0x00    | N/A   | Unused           |
+|  62   |   98 / 190  | 1      | 0x00    | ❌    | Pressure sensitivity (A) |
+|  63   |   99 / 191  | 1      | 0x7F    | N/A   | Unused           |
+|  64   |  100 / 192  | 1      | 0x7F    | N/A   | Unused           |
+|  65   |  101 / 193  | 1      | 0x00    | ❌    | Partial volume?  |
+|  66   |  102 / 194  | 1      | 0x00    | ❌    | Unknown flags?   |
+|  67   |  103 / 195  | 1      | 0x40    | ❌    | Unknown          |
+|  68   |  104 / 196  | 1      | 0x00    | ✔️    | TVA LFO Depth    |
+|  69   |  105 / 197  | 1      | 0x00    | ❌    | Unknown          |
+|  70   |  106 / 198  | 1      | 0x7F    | ✔️    | TVA Envelope Level P1 |
+|  71   |  107 / 199  | 1      | 0x7F    | ✔️    | TVA Envelope Level P2 |
+|  72   |  108 / 200  | 1      | 0x7F    | ✔️    | TVA Envelope Level P3 |
+|  73   |  109 / 201  | 1      | 0x7F    | ✔️    | TVA Envelope Level P4 |
+|  74   |  110 / 202  | 1      | 0x00    | ✔️    | TVA Envelope Duration P1. Uses LUT, but we currently using a function to convert to seconds|
+|  75   |  111 / 203  | 1      | 0x00    | ✔️    | TVA Envelope Duration P2. Uses LUT, but we currently using a function to convert to seconds|
+|  76   |  112 / 204  | 1      | 0x00    | ✔️    | TVA Envelope Duration P3. Uses LUT, but we currently using a function to convert to seconds|
+|  77   |  113 / 205  | 1      | 0x00    | ✔️    | TVA Envelope Duration P4. Uses LUT, but we currently using a function to convert to seconds|
+|  78   |  114 / 206  | 1      | 0x00    | ✔️    | TVA Envelope Duration P5. Uses LUT, but we currently using a function to convert to seconds|
+|  79   |  115 / 207  | 1      | 0x00    | ❌    | Note high?  |
+|  80   |  116 / 208  | 1      | 0x00    | ❌    | Note low?   |
+|  81   |  117 / 209  | 1      | 0x00    | ❌    | Unknown     |
+|  82   |  118 / 210  | 1      | 0x00    | ❌    | Unknown     |
+|  83   |  119 / 211  | 1      | 0x40    | ❌    | TVA key follow P1-P3?   |
+|  84   |  120 / 212  | 1      | 0x40    | ❌    | TVA key follow Release? |
+|  85   |  121 / 213  | 1      | 0x40    | ❌    | Unknown     |
+|  86   |  122 / 214  | 1      | 0x40    | ❌    | Unknown     |
+|  87   |  123 / 215  | 1      | 0x00    | N/A   | Unused      |
 
 > [!NOTE]
 > Default value of e.g. 0x40 means that the ROM value is a number ranging from -64 - +63 and value 0x40 (decimal 64) = 0.
