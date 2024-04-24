@@ -94,7 +94,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  34   |   70 / 162  | 1      | 0x00    | ❎    | TVF resonance? |
 |  35   |   71 / 163  | 1      | 0x03    | ❌    | Low velocity clearer |
 |  36   |   72 / 164  | 1      | 0x00    | ❌    | Flags?          |
-|  37   |   73 / 165  | 1      | 0x40    | ❌    | Makes certain keys softer  |
+|  37   |   73 / 165  | 1      | 0x40    | ❌    | Level Key Follow. Affects keys above C4. Positive number increases volume, negative decreases volume.  |
 |  38   |   74 / 166  | 1      | 0x00    | ❎    | TVF LFO Depth (Growl)      |
 |  39   |   75 / 167  | 1      | 0x00    | ❌    | Nibbelized data?           |
 |  40   |   76 / 168  | 1      | 0x00    | ❌    | TVF Envelope Level initial |
