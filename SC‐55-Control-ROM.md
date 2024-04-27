@@ -97,17 +97,17 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  37   |   73 / 165  | 1      | 0x40    | ❌    | Level Key Follow. Affects keys above C4. Positive number increases volume, negative decreases volume.  |
 |  38   |   74 / 166  | 1      | 0x00    | ❎    | TVF LFO Depth (Growl)      |
 |  39   |   75 / 167  | 1      | 0x00    | ❌    | Nibbelized data?           |
-|  40   |   76 / 168  | 1      | 0x00    | ❌    | TVF Envelope Level initial |
-|  41   |   77 / 169  | 1      | 0x40    | ❌    | TVF Envelope Level P1    |
-|  42   |   78 / 170  | 1      | 0x40    | ❌    | TVF Envelope Level P2    |
-|  43   |   79 / 171  | 1      | 0x40    | ❌    | TVF Envelope Level P3    |
-|  44   |   80 / 172  | 1      | 0x40    | ❌    | TVF Envelope Level P4    |
-|  45   |   81 / 173  | 1      | 0x40    | ❌    | TVF Envelope Level P5    |
-|  46   |   82 / 174  | 1      | 0x00    | ❎    | TVF Envelope Duration P1. Same as for TVA? |
-|  47   |   83 / 175  | 1      | 0x00    | ❎    | TVF Envelope Duration P2. Same as for TVA? |
-|  48   |   84 / 176  | 1      | 0x00    | ❎    | TVF Envelope Duration P3. Same as for TVA? |
-|  49   |   85 / 177  | 1      | 0x00    | ❎    | TVF Envelope Duration P4. Same as for TVA? |
-|  50   |   86 / 178  | 1      | 0x00    | ❎    | TVF Envelope Duration P5. Same as for TVA? |
+|  40   |   76 / 168  | 1      | 0x00    | ❎    | TVF Envelope Level initial. Factor of the effect of envelope values. |
+|  41   |   77 / 169  | 1      | 0x40    | ❎    | TVF Envelope Level P1. Relative change to filter cutoff value.       |
+|  42   |   78 / 170  | 1      | 0x40    | ❎    | TVF Envelope Level P2. Relative change to filter cutoff value.       |
+|  43   |   79 / 171  | 1      | 0x40    | ❎    | TVF Envelope Level P3. Relative change to filter cutoff value.       |
+|  44   |   80 / 172  | 1      | 0x40    | ❎    | TVF Envelope Level P4. Relative change to filter cutoff value.       |
+|  45   |   81 / 173  | 1      | 0x40    | ❎    | TVF Envelope Level P5. Relative change to filter cutoff value.       |
+|  46   |   82 / 174  | 1      | 0x00    | ✔️    | TVF Envelope Duration P1. Same as for TVA |
+|  47   |   83 / 175  | 1      | 0x00    | ✔️    | TVF Envelope Duration P2. Same as for TVA |
+|  48   |   84 / 176  | 1      | 0x00    | ✔️    | TVF Envelope Duration P3. Same as for TVA |
+|  49   |   85 / 177  | 1      | 0x00    | ✔️    | TVF Envelope Duration P4. Same as for TVA |
+|  50   |   86 / 178  | 1      | 0x00    | ✔️    | TVF Envelope Duration P5. Same as for TVA |
 |  51   |   87 / 179  | 1      | 0x40    | N/A   | Unused           |
 |  52   |   88 / 180  | 1      | 0x00    | ❌    | Space voice?     |
 |  53   |   89 / 181  | 1      | 0x00    | ❌    | Fr Horn 1?       |
@@ -131,11 +131,11 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  71   |  107 / 199  | 1      | 0x7F    | ✔️    | TVA Envelope Level P2 |
 |  72   |  108 / 200  | 1      | 0x7F    | ✔️    | TVA Envelope Level P3 |
 |  73   |  109 / 201  | 1      | 0x7F    | ✔️    | TVA Envelope Level P4 |
-|  74   |  110 / 202  | 1      | 0x00    | ✔️    | TVA Envelope Duration P1. Uses LUT, but we currently using a function to convert to seconds|
-|  75   |  111 / 203  | 1      | 0x00    | ✔️    | TVA Envelope Duration P2. Uses LUT, but we currently using a function to convert to seconds|
-|  76   |  112 / 204  | 1      | 0x00    | ✔️    | TVA Envelope Duration P3. Uses LUT, but we currently using a function to convert to seconds|
-|  77   |  113 / 205  | 1      | 0x00    | ✔️    | TVA Envelope Duration P4. Uses LUT, but we currently using a function to convert to seconds|
-|  78   |  114 / 206  | 1      | 0x00    | ✔️    | TVA Envelope Duration P5. Uses LUT, but we currently using a function to convert to seconds|
+|  74   |  110 / 202  | 1      | 0x00    | ✔️    | TVA Envelope Duration P1. Uses [LUT](https://github.com/skjelten/emusc/wiki/SC%E2%80%9055-Control-ROM#lookup-tables-luts) internally, but EmuSC is currently using a function to convert to seconds |
+|  75   |  111 / 203  | 1      | 0x00    | ✔️    | TVA Envelope Duration P2. See P1 above. |
+|  76   |  112 / 204  | 1      | 0x00    | ✔️    | TVA Envelope Duration P3. See P1 above. |
+|  77   |  113 / 205  | 1      | 0x00    | ✔️    | TVA Envelope Duration P4. See P1 above. |
+|  78   |  114 / 206  | 1      | 0x00    | ✔️    | TVA Envelope Duration P5. See P1 above. |
 |  79   |  115 / 207  | 1      | 0x00    | ❌    | Note high?  |
 |  80   |  116 / 208  | 1      | 0x00    | ❌    | Note low?   |
 |  81   |  117 / 209  | 1      | 0x00    | ❌    | Unknown     |
