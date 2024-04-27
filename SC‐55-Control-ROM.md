@@ -69,18 +69,18 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |   9   |   45 / 137  | 1      | 0x40    | ✔️    | Pitch Key Follow |
 |   0   |   46 / 138  | 1      | 0x00    | ✔️    | Pitch LFO Depth  |
 |  11   |   47 / 139  | 1      | 0x00    | ❌    | Unknown          |
-|  12   |   48 / 140  | 1      | 0x00    | ❌    | Pitch multiplier |
+|  12   |   48 / 140  | 1      | 0x00    | ❎    | Pitch multiplier. Factor to be multiplied to output from pitch envelope |
 |  13   |   49 / 141  | 1      | 0x00    | N/A   | Unused           |
-|  14   |   50 / 142  | 1      | 0x00    | ❌    | Pitch Envelope Level P0    |
-|  15   |   51 / 143  | 1      | 0x00    | ❌    | Pitch Envelope Level P1    |
-|  16   |   52 / 144  | 1      | 0x00    | ❌    | Pitch Envelope Level P2    |
-|  17   |   53 / 145  | 1      | 0x00    | ❌    | Pitch Envelope Level P3    |
-|  18   |   54 / 146  | 1      | 0x00    | ❌    | Pitch Envelope Level P4    |
-|  19   |   55 / 147  | 1      | 0x00    | ❎    | Pitch Envelope Duration P1. Same as for TVA? |
-|  20   |   56 / 148  | 1      | 0x00    | ❎    | Pitch Envelope Duration P2. Same as for TVA? |
-|  21   |   57 / 149  | 1      | 0x00    | ❎    | Pitch Envelope Duration P3. Same as for TVA? |
-|  22   |   58 / 150  | 1      | 0x00    | ❎    | Pitch Envelope Duration P4. Same as for TVA? |
-|  23   |   59 / 151  | 1      | 0x00    | ❎    | Pitch Envelope Duration P5. Same as for TVA? |
+|  14   |   50 / 142  | 1      | 0x00    | ❎    | Pitch Envelope Level P0    |
+|  15   |   51 / 143  | 1      | 0x00    | ❎    | Pitch Envelope Level P1    |
+|  16   |   52 / 144  | 1      | 0x00    | ❎    | Pitch Envelope Level P2    |
+|  17   |   53 / 145  | 1      | 0x00    | ❎    | Pitch Envelope Level P3    |
+|  18   |   54 / 146  | 1      | 0x00    | ❎    | Pitch Envelope Level P4    |
+|  19   |   55 / 147  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P1. Same as for TVA. |
+|  20   |   56 / 148  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P2. Same as for TVA. |
+|  21   |   57 / 149  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P3. Same as for TVA. |
+|  22   |   58 / 150  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P4. Same as for TVA. |
+|  23   |   59 / 151  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P5. Same as for TVA. |
 |  24   |   60 / 152  | 1      | 0x00    | N/A   | Unused          |
 |  25   |   61 / 153  | 1      | 0x00    | N/A   | Unused          |
 |  26   |   62 / 154  | 1      | 0x00    | N/A   | Unused          |
@@ -103,11 +103,11 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  43   |   79 / 171  | 1      | 0x40    | ❎    | TVF Envelope Level P3. Relative change to filter cutoff value.       |
 |  44   |   80 / 172  | 1      | 0x40    | ❎    | TVF Envelope Level P4. Relative change to filter cutoff value.       |
 |  45   |   81 / 173  | 1      | 0x40    | ❎    | TVF Envelope Level P5. Relative change to filter cutoff value.       |
-|  46   |   82 / 174  | 1      | 0x00    | ✔️    | TVF Envelope Duration P1. Same as for TVA |
-|  47   |   83 / 175  | 1      | 0x00    | ✔️    | TVF Envelope Duration P2. Same as for TVA |
-|  48   |   84 / 176  | 1      | 0x00    | ✔️    | TVF Envelope Duration P3. Same as for TVA |
-|  49   |   85 / 177  | 1      | 0x00    | ✔️    | TVF Envelope Duration P4. Same as for TVA |
-|  50   |   86 / 178  | 1      | 0x00    | ✔️    | TVF Envelope Duration P5. Same as for TVA |
+|  46   |   82 / 174  | 1      | 0x00    | ✔️    | TVF Envelope Duration P1. Same as for TVA. |
+|  47   |   83 / 175  | 1      | 0x00    | ✔️    | TVF Envelope Duration P2. Same as for TVA. |
+|  48   |   84 / 176  | 1      | 0x00    | ✔️    | TVF Envelope Duration P3. Same as for TVA. |
+|  49   |   85 / 177  | 1      | 0x00    | ✔️    | TVF Envelope Duration P4. Same as for TVA. |
+|  50   |   86 / 178  | 1      | 0x00    | ✔️    | TVF Envelope Duration P5. Same as for TVA. |
 |  51   |   87 / 179  | 1      | 0x40    | N/A   | Unused           |
 |  52   |   88 / 180  | 1      | 0x00    | ❌    | Space voice?     |
 |  53   |   89 / 181  | 1      | 0x00    | ❌    | Fr Horn 1?       |
