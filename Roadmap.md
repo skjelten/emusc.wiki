@@ -11,20 +11,19 @@ If you think we are missing important elements in this roadmap, please open an i
 - [ ] Add support for cubic and/or sinh interpolation ⚙️
 - [ ] Fix QtMultimedia audio output for all platforms ⚙️
 - [ ] Fix issue [#50](/skjelten/emusc/issues/50): MIDI detuning
-- [x] Add scripts to create macOS app bundle installer
+- [x] Add scripts to create self contained macOS bundles and app installer
+- [x] Add initial support for TVF including filter envelopes
+- [x] Add support for pitch envelopes
 
 ### Version 0.3.0
 - [ ] Fix volume envelope (TVA) timing (partial 83/84?)
-- [ ] Add static filtering
+- [ ] Improve TVF with improved frequency and resonance parameter calculations
+- [ ] Find & implement TVF key follow
 - [ ] Add audio compression to avoid clipping
-- [ ] ?
 
 ### Version 0.4.0 ->
-- [ ] Add proper filter envelope (TVF)
-- [ ] Add proper pitch envelope
 - [ ] Improved ROM recognition (SHA256 -> libemusc?)
 - [ ] Fix pitch wheel to be flexible as other controllers
-- [ ] Add script to generate fully contaioned .app packages (macOS)
 - [ ] Fix Pulse Audio output for Linux
 - [ ] Fix MIDI input selection in Preferences dialog for Windows and macOS
 
