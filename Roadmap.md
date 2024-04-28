@@ -20,12 +20,25 @@ If you think we are missing important elements in this roadmap, please open an i
 - [ ] Improve TVF with improved frequency and resonance parameter calculations
 - [ ] Find & implement TVF key follow
 - [ ] Add audio compression to avoid clipping
+- [ ] Add support for random panpot (value -64)
 
-### Version 0.4.0 ->
+### Version 0.4.0 -> 1.0.0
 - [ ] Improved ROM recognition (SHA256 -> libemusc?)
 - [ ] Fix pitch wheel to be flexible as other controllers
 - [ ] Fix Pulse Audio output for Linux
 - [ ] Fix MIDI input selection in Preferences dialog for Windows and macOS
+- [ ] Add proper support "Panning Delay" reverb mode
+- [ ] Add support for "Plate" reverb mode
+- [ ] Fix correct parameters for all Room and Hall reverb modes
+- [ ] Improve parameters for chorus effect (reuse parts of the newer reverb code?)
+- [ ] Add support for channel aftertouch
+- [ ] Add support for polyphonic aftertouch
+
+
+### Version 1.0.0 ->
+- [ ] Add support for responding to (transmit) SysEX messages
+- [ ] Add support for updating LCD bar display based on SysEX messages [DISPLAY DATA]
+
 
 **This roadmap needs more work**
 
