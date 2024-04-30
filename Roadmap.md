@@ -8,8 +8,7 @@ If you think we are missing important elements in this roadmap, please open an i
 
 ### Version 0.2.0
 - [x] Fix proper DPCM decoding
-- [ ] Add support for cubic and/or sinh interpolation ⚙️
-- [ ] Fix QtMultimedia audio output for all platforms ⚙️
+- [x] Add support for cubic and/or sinh interpolation ⚙️
 - [ ] Fix issue [#50](/skjelten/emusc/issues/50): MIDI detuning
 - [x] Add scripts to create self contained macOS bundles and app installer
 - [x] Add initial support for TVF including filter envelopes
@@ -21,6 +20,8 @@ If you think we are missing important elements in this roadmap, please open an i
 - [ ] Find & implement TVF key follow
 - [ ] Add audio compression to avoid clipping
 - [ ] Add support for random panpot (value -64)
+- [ ] Fix QtMultimedia audio output for all platforms
+- [ ] Reduce CPU usage
 
 ### Version 0.4.0 -> 1.0.0
 - [ ] Improved ROM recognition (SHA256 -> libemusc?)
