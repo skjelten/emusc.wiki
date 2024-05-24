@@ -13,8 +13,8 @@ The status tables below lists the current status on the different parts of the p
 | Decoding PCM ROMs                    | ✔️     |
 | Instrument definitions               | ❎ See status table (ADD REF)   |
 | Reading and decoding PCM samples     | ✔️     |
-| Resampling / pitch corrections       | ❎ Only have "nearest neighbor" |
-| Pitch envelope                       | ❌ Framework in place, but lacks full understanding of partial definition for pitch envelopes |
+| Resampling / pitch corrections       | ✔️ (NN, linear and cubic) |
+| Pitch envelope                       | ✔️     |
 | Filter envelope (TVF)                | ❌ Framework in place, but lacks full understanding of partial definition for filter envelopes |
 | Volume envelope (TVA)                | ❎ Mostly done, is missing key follow adjustments |
 | MIDI CC messages                     | ❎ Mostly implemented, missing AfterTouch++ |
