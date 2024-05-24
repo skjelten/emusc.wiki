@@ -69,13 +69,13 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |   9   |   45 / 137  | 1      | 0x40    | ✔️    | Pitch Key Follow |
 |   0   |   46 / 138  | 1      | 0x00    | ✔️    | Pitch LFO Depth  |
 |  11   |   47 / 139  | 1      | 0x00    | ❌    | Unknown          |
-|  12   |   48 / 140  | 1      | 0x00    | ❎    | Pitch multiplier. Factor to be multiplied to output from pitch envelope |
+|  12   |   48 / 140  | 1      | 0x00    | ✔️    | Pitch multiplier. Coefficient to be multiplied to output from pitch envelope |
 |  13   |   49 / 141  | 1      | 0x00    | N/A   | Unused           |
-|  14   |   50 / 142  | 1      | 0x00    | ❎    | Pitch Envelope Level P0    |
-|  15   |   51 / 143  | 1      | 0x00    | ❎    | Pitch Envelope Level P1    |
-|  16   |   52 / 144  | 1      | 0x00    | ❎    | Pitch Envelope Level P2    |
-|  17   |   53 / 145  | 1      | 0x00    | ❎    | Pitch Envelope Level P3    |
-|  18   |   54 / 146  | 1      | 0x00    | ❎    | Pitch Envelope Level P4    |
+|  14   |   50 / 142  | 1      | 0x00    | ✔️    | Pitch Envelope Level P0. Value * pitch multiplier * 0.3 = pitch change in cents. |
+|  15   |   51 / 143  | 1      | 0x00    | ✔️    | Pitch Envelope Level P1. Value * pitch multiplier * 0.3 = pitch change in cents. |
+|  16   |   52 / 144  | 1      | 0x00    | ✔️    | Pitch Envelope Level P2. Value * pitch multiplier * 0.3 = pitch change in cents. |
+|  17   |   53 / 145  | 1      | 0x00    | ✔️    | Pitch Envelope Level P3. Value * pitch multiplier * 0.3 = pitch change in cents. |
+|  18   |   54 / 146  | 1      | 0x00    | ✔️    | Pitch Envelope Level P4. Value * pitch multiplier * 0.3 = pitch change in cents. |
 |  19   |   55 / 147  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P1. Same as for TVA. |
 |  20   |   56 / 148  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P2. Same as for TVA. |
 |  21   |   57 / 149  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P3. Same as for TVA. |
@@ -170,7 +170,7 @@ The split points dictates which sample to use for different notes (pitch levels)
 | ----- | ------ | ----- | ----------- |
 |  0    | 1      | ✔️    | Coarse volume       |
 |  1    | 3      | ✔️    | Address in PCM ROMs |
-|  4    | 2      | ❌    | Unknown (related to looped samples |
+|  4    | 2      | ❌    | Unknown (related to looped samples) |
 |  6    | 2      | ✔️    | Sample length       |
 |  8    | 2      | ✔️    | Loop length         |
 | 10    | 1      | ✔️    | Loop mode           |
@@ -271,3 +271,6 @@ Plot showing tables from 0x3DEF8 to 0x3DE78.
 <img src="images/Plot_LUTs_3.png">
 
 Plot showing tables from 0x3E4F8 to 0x3F3F8.
+
+## Credits
+Most of the memory structure used in the original SC-55 was reverse-engineered and documented by [Kitrinx](https://github.com/Kitrinx) as part of the [SC55_Soundfont](https://github.com/Kitrinx/SC55_Soundfont) project. SysEx messages and some other parts where found and documented by [shingo45endo](https://github.com/shingo45endo). The remaining details have been found and documented by [skjelten](https://github.com/skjelten) as part of the EmuSC project.
