@@ -6,22 +6,15 @@ If you think we are missing important elements in this roadmap, please open an i
 ## Future releases
 ⚙️ Indicates that it is currently being worked on
 
-### Version 0.2.0
-- [x] Fix proper DPCM decoding
-- [x] Add support for cubic and/or sinh interpolation ⚙️
-- [ ] Fix issue [#50](/skjelten/emusc/issues/50): MIDI detuning
-- [x] Add scripts to create self contained macOS bundles and app installer
-- [x] Add initial support for TVF including filter envelopes
-- [x] Add support for pitch envelopes
-
 ### Version 0.3.0
-- [ ] Fix volume envelope (TVA) timing (partial 83/84?)
+- [ ] Fix volume envelope (TVA) timing
 - [ ] Improve TVF with improved frequency and resonance parameter calculations
 - [ ] Find & implement TVF key follow
-- [ ] Add audio compression to avoid clipping
+- [ ] Fix clipping related to too high volume
 - [ ] Add support for random panpot (value -64)
 - [ ] Fix QtMultimedia audio output for all platforms
 - [ ] Reduce CPU usage
+- [ ] Fix issue [#50](/skjelten/emusc/issues/50): MIDI detuning
 
 ### Version 0.4.0 -> 1.0.0
 - [ ] Improved ROM recognition (SHA256 -> libemusc?)
@@ -39,9 +32,21 @@ If you think we are missing important elements in this roadmap, please open an i
 ### Version 1.0.0 ->
 - [ ] Add support for responding to (transmit) SysEX messages
 - [ ] Add support for updating LCD bar display based on SysEX messages [DISPLAY DATA]
+- [ ] Add support for ASIO drivers in Windows?
 
 
 **This roadmap needs more work**
 
+## Version 0.2.0 (Threadripper edition)
+- [x] Fix proper DPCM decoding
+- [x] Add support for cubic and/or sinh interpolation
+- [x] Add scripts to create self contained macOS bundles and app installer
+- [x] Add support for pitch envelopes
+- [x] Add initial support for TVF including filter envelopes
+
+See [release notes](https://github.com/skjelten/emusc/releases/tag/v0.2.0)
+
 ## Release 0.1.0 (The very first)
 * Initial release
+
+See [release notes](https://github.com/skjelten/emusc/releases/tag/v0.1.0)
