@@ -122,9 +122,9 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  62   |   98 / 190  | 1      | 0x00    | ❌    | Pressure sensitivity (A) |
 |  63   |   99 / 191  | 1      | 0x7F    | N/A   | Unused           |
 |  64   |  100 / 192  | 1      | 0x7F    | N/A   | Unused           |
-|  65   |  101 / 193  | 1      | 0x00    | ❌    | Partial volume?  |
+|  65   |  101 / 193  | 1      | 0x00    | ❌    | Partial volume. 0x7F = no attenuation, 0 = muted  |
 |  66   |  102 / 194  | 1      | 0x00    | ❌    | Unknown flags?   |
-|  67   |  103 / 195  | 1      | 0x40    | ❌    | Unknown          |
+|  67   |  103 / 195  | 1      | 0x40    | ❌    | Level Key follow. Seems to start at C3(?) and increase with frequency |
 |  68   |  104 / 196  | 1      | 0x00    | ✔️    | TVA LFO Depth    |
 |  69   |  105 / 197  | 1      | 0x00    | ❌    | Unknown          |
 |  70   |  106 / 198  | 1      | 0x7F    | ✔️    | TVA Envelope Level P1 |
