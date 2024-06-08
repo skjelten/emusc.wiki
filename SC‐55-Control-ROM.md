@@ -19,6 +19,7 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 | 0x30C00 - 0x3807F | -              | Unknown, mostly unused                             |
 | 0x38000 - 0x3C027 | Drums          | Drum set definitions (128 bytes LUT + 1164 bytes each)  |
 | 0x3CA00 - 0x3D147 | Init           | Initial values of system / patch common and blocks |
+| 0x3D148 - 0x3D167 | GS version     | GS version string                                  |
 | 0x3D1E8 - 0x3FFFF | LUTs           | Lookup tables (LUTs) and other unknown data        |
 
 ### Instrument definitions
@@ -476,4 +477,4 @@ Plot showing tables from 0x3DEF8 to 0x3DE78.
 Plot showing tables from 0x3E4F8 to 0x3F3F8.
 
 ## Credits
-Most of the memory structure used in the original SC-55 was reverse-engineered and documented by [Kitrinx](https://github.com/Kitrinx) as part of the [SC55_Soundfont](https://github.com/Kitrinx/SC55_Soundfont) project. SysEx messages and some other parts where found and documented by [shingo45endo](https://github.com/shingo45endo). The remaining details have been found and documented by [skjelten](https://github.com/skjelten) as part of the EmuSC project.
+Most of the memory structure used in the original SC-55 was reverse-engineered and documented by [Kitrinx](https://github.com/Kitrinx) as part of the [SC55_Soundfont](https://github.com/Kitrinx/SC55_Soundfont) project. Initial values, SysEx messages and some other parts where found and documented by [shingo45endo](https://github.com/shingo45endo). The remaining details have been found and documented by [skjelten](https://github.com/skjelten) as part of the EmuSC project.
