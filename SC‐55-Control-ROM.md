@@ -17,7 +17,7 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 | 0x2DEC0 - 0x2FFFF | Samples 2/2    | Sample definitions (16 bytes each)                 |
 | 0x30000 - 0x30BFF | Variations     | Variation definitions, 128x128 GS instrument table |
 | 0x30C00 - 0x3807F | -              | Unknown, mostly unused                             |
-| 0x38080 - 0x3C027 | Drums          | Drum set definitions (1164 bytes each)             |
+| 0x38000 - 0x3C027 | Drums          | Drum set definitions (128 bytes LUT + 1164 bytes each)  |
 | 0x3C028 - 0x3FFFF | LUTs           | Lookup tables (LUTs) and other unknown data        |
 
 
@@ -188,6 +188,10 @@ The split points dictates which sample to use for different notes (pitch levels)
 |   ..  | 256    | ✔️    | 128 instrument GS variations (many are not used). 2 byte instrument reference. |
 |  127  | 256    | ✔️    | 128 instrument MT-32 variations. 2 byte instrument reference.            |
 
+
+### Drum set LUT (128 bytes)
+
+This is a lookup table used to map drum set index with drum set definitions (see below).
 
 ### Drum set definitions (1164 bytes)
 
