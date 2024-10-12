@@ -36,7 +36,7 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 
 | Index | Inst. index | Length | EmuSC | Description |
 | ----- | ----------- | ------ | ----- | ----------- |
-|  0    | 12          | 1      | ❌    | Unknown     |
+|  0    | 12          | 1      | ✔️    | Volume attenuation (0x7f - 0)     |
 |  1    | 13          | 1      | ❌    | Unknown     |
 |  2    | 14          | 1      | ❌    | Unknown     |
 |  3    | 15          | 1      | ✔️    | LFO 1 Rate. Range: 0 - 127. Rom value * 0.1 = Hz   |
