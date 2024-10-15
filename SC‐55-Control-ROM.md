@@ -36,13 +36,13 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 
 | Index | Inst. index | Length | EmuSC | Description |
 | ----- | ----------- | ------ | ----- | ----------- |
-|  0    | 12          | 1      | ✔️    | Volume attenuation (0x7f - 0)     |
+|  0    | 12          | 1      | ✔️    | **Volume attenuation** <br/>Range: 1 - 127 <br/>Defines volume attenuation on instrument level. The range has the same attenuation level function as all other volume attenuations, see e.g. partial volume attenuation and drum volume attenuation. A good approximation of the function is $0.1 * 2 ^ {value \over 36.7111} - 0.1$. The function is very likely defined in one of the LUTs below. |
 |  1    | 13          | 1      | ❌    | Unknown     |
 |  2    | 14          | 1      | ❌    | Unknown     |
-|  3    | 15          | 1      | ✔️    | LFO 1 Rate. Range: 0 - 127. Rom value * 0.1 = Hz   |
-|  4    | 16          | 1      | ✔️    | LFO 1 Delay. Range: 0 -127. See graph. |
-|  5    | 17          | 1      | ✔️    | LFO 1 Fade. Range 0-127. See graph     |
-|  6    | 18          | 1      | ❌    | Unknown     |
+|  3    | 15          | 1      | ✔️    | **LFO 1 Rate** <br/>Range: 0 - 127 <br/>The modulation rate of the LFO 1. Value is a linear function of frequency defined as 0.1Hz. A value of e.g. 10 = 1Hz.  |
+|  4    | 16          | 1      | ✔️    | **LFO 1 Delay** <br/>Range: 0 -127 <br/>A non-linear function of time from when the start of a note until the LFO Fade starts. The function is very likely defined by one of the LUTs below. |
+|  5    | 17          | 1      | ✔️    | **LFO 1 Fade** <br/>Range: 0 - 127 <br/>A non-linear function of time from when the start of a note until the LFO has maximum amplitude. The function is very likely defined by one of the LUTs below. |
+|  6    | 18          | 1      | ❌    | Unknown <br/>Range: 1 \| 3 <br/>All instruments with 2 partials have this set to 3 (with one exception: Sax2). All instruments with 1 partial has this set to 1. When instruments with two partials have this value set to 1 the partials are played with similar weight which often sounds disharmonious. When set to 3 the combined partials sounds more like one sound and pan is clearly in favor of 1st. partial. Relates to how to mix the sound of two partials. |
 |  7    | 19          | 1      | ❌    | Unknown     |
 |  8    | 20          | 2      | ❌    | Unknown. Most likely a 2 byte value           |
 | 10    | 22          | 4      | ❌    | Unknown. Seems not to be used (always = 0xff)  |
