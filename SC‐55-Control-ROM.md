@@ -40,8 +40,8 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 |  1    | 13          | 1      | ❌    | Unknown     |
 |  2    | 14          | 1      | ❌    | Unknown     |
 |  3    | 15          | 1      | ✔️    | **LFO 1 Rate** <br/>Range: 0 - 127 <br/>The modulation rate of the LFO 1. Value is a linear function of frequency defined as 0.1Hz. A value of e.g. 10 = 1Hz.  |
-|  4    | 16          | 1      | ✔️    | **LFO 1 Delay** <br/>Range: 0 -127 <br/>A non-linear function of time from when the start of a note until the LFO Fade starts. The function is very likely defined by one of the LUTs below. |
-|  5    | 17          | 1      | ✔️    | **LFO 1 Fade** <br/>Range: 0 - 127 <br/>A non-linear function of time from when the start of a note until the LFO has maximum amplitude. The function is very likely defined by one of the LUTs below. |
+|  4    | 16          | 1      | ✔️    | **LFO 1 Delay** <br/>Range: 0 -127 <br/>A non-linear function of time from note on and until the LFO Fade starts. The function is very likely defined by one of the LUTs below. |
+|  5    | 17          | 1      | ✔️    | **LFO 1 Fade** <br/>Range: 0 - 127 <br/>A non-linear function of time from LFO 1 Delay is finished and until the LFO has reached maximum amplitude. The function is very likely defined by one of the LUTs below. |
 |  6    | 18          | 1      | ❌    | Unknown <br/>Range: 1 \| 3 <br/>All instruments with 2 partials have this set to 3 (with one exception: Sax2). All instruments with 1 partial has this set to 1. When instruments with two partials have this value set to 1 the partials are played with similar weight which often sounds disharmonious. When set to 3 the combined partials sounds more like one sound and pan is clearly in favor of 1st. partial. Relates to how to mix the sound of two partials. |
 |  7    | 19          | 1      | ❌    | Unknown     |
 |  8    | 20          | 2      | ❌    | Unknown. Most likely a 2 byte value           |
@@ -63,11 +63,11 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |   2   |   38 / 130  | 1      | 0x00    | ❌    | Unknown     |
 |   3   |   39 / 131  | 1      | 0x00    | ❌    | Unknown     |
 |   4   |   40 / 132  | 1      | 0xff    | N/A   | Unused      |
-|   5   |   41 / 133  | 1      | 0x40    | ❎ Missing RND | Panpot      |
-|   6   |   42 / 134  | 1      | 0x40    | ✔️    | Coarse pitch     |
-|   7   |   43 / 135  | 1      | 0x40    | ✔️    | Fine pitch       |
+|   5   |   41 / 133  | 1      | 0x40    | ❎ Missing RND | **Panpot** <br/>Range: -64 - +63 <br/>Pan, or stereo, position of the partial. -63 is all left, 0 is centered, +63 is all right and -64 is random (RND) which equals a random number between -63 and +63. |
+|   6   |   42 / 134  | 1      | 0x40    | ✔️    | **Coarse pitch** <br/>Range: -64 - +63<br/>Partial pitch correction in semitones.   |
+|   7   |   43 / 135  | 1      | 0x40    | ✔️    | **Fine pitch** <br/>Range: -64 - +63<br/>Partial pitch correction in cents.  |
 |   8   |   44 / 136  | 1      | 0x00    | ❌    | Random pitch?    |
-|   9   |   45 / 137  | 1      | 0x40    | ✔️    | Pitch Key Follow |
+|   9   |   45 / 137  | 1      | 0x4a    | ✔️    | **Pitch Key Follow** <br/>Range: -10 - 0 <br/>A value of 0 gives a natural pitch adjustment with changing note frequencies, while the more negative the pitch key follow the less will the partial pitch scale / follow note frequencies. With a value of -10 there is no change in partial pitch between different keys. |
 |   0   |   46 / 138  | 1      | 0x00    | ✔️    | Pitch LFO Depth  |
 |  11   |   47 / 139  | 1      | 0x00    | ❌    | Unknown          |
 |  12   |   48 / 140  | 1      | 0x00    | ✔️    | Pitch multiplier. Coefficient to be multiplied to output from pitch envelope |
