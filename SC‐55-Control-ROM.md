@@ -59,7 +59,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |   -   |   32 / 124  | 2      | 0x0040  |       |             |
 |   -   |   34 / 126  | 2      | 0x0000  | ✔️    | Partial #   |
 |   0   |   36 / 128  | 1      | 0x00    | ❌    | Unknown     |
-|   1   |   37 / 129  | 1      | 0x00    | ❌    | Unknown     |
+|   1   |   37 / 129  | 1      | 0x00    | ❌    | Minor LFO fluctuations <br/>Range: 0 - ?<br/>Used to create tiny fluctuations in the LFO so that instruments, such as the violin, does not sound mechanically repetitive when note is held over some time. |
 |   2   |   38 / 130  | 1      | 0x00    | ❌    | Unknown     |
 |   3   |   39 / 131  | 1      | 0x00    | ❌    | Unknown     |
 |   4   |   40 / 132  | 1      | 0xff    | N/A   | Unused      |
