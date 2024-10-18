@@ -36,7 +36,7 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 
 | Index | Inst. index | Length | EmuSC | Description |
 | ----- | ----------- | ------ | ----- | ----------- |
-|  0    | 12          | 1      | ✔️    | **Volume attenuation** <br/>Range: 1 - 127 <br/>Defines volume attenuation on instrument level. The range has the same attenuation level function as all other volume attenuations, see e.g. partial volume attenuation and drum volume attenuation. A good approximation of the function is $0.1 * 2 ^ {value \over 36.7111} - 0.1$. The function is very likely defined in one of the LUTs below. |
+|  0    | 12          | 1      | ✔️    | **Volume Attenuation** <br/>Range: 1 - 127 <br/>Defines volume attenuation on instrument level. The range has the same attenuation level function as all other volume attenuations, see e.g. partial volume attenuation and drum volume attenuation. A good approximation of the function is $0.1 * 2 ^ {value \over 36.7111} - 0.1$. The function is very likely defined in one of the LUTs below. |
 |  1    | 13          | 1      | ❌    | Unknown     |
 |  2    | 14          | 1      | ❌    | Unknown     |
 |  3    | 15          | 1      | ✔️    | **LFO 1 Rate** <br/>Range: 0 - 127 <br/>The modulation rate of the LFO 1. Value is a linear function of frequency defined as 0.1Hz. A value of e.g. 10 = 1Hz.  |
@@ -62,7 +62,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |   1   |   37 / 129  | 1      | 0x00    | ❌    | Minor LFO fluctuations <br/>Range: 0 - ?<br/>Used to create tiny fluctuations in the LFO so that instruments, such as the violin, does not sound mechanically repetitive when note is held over some time. |
 |   2   |   38 / 130  | 1      | 0x00    | ❌    | Unknown     |
 |   3   |   39 / 131  | 1      | 0x00    | ❌    | Unknown     |
-|   4   |   40 / 132  | 1      | 0xff    | N/A   | Unused      |
+|   4   |   40 / 132  | 1      | 0xff    | N/A   | _Unused_      |
 |   5   |   41 / 133  | 1      | 0x40    | ❎ Missing RND | **Panpot** <br/>Range: -64 - +63 <br/>Pan, or stereo, position of the partial. -63 is all left, 0 is centered, +63 is all right and -64 is random (RND) which equals a random number between -63 and +63. |
 |   6   |   42 / 134  | 1      | 0x40    | ✔️    | **Coarse pitch** <br/>Range: -64 - +63<br/>Partial pitch correction in semitones.   |
 |   7   |   43 / 135  | 1      | 0x40    | ✔️    | **Fine pitch** <br/>Range: -64 - +63<br/>Partial pitch correction in cents.  |
@@ -70,22 +70,22 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |   9   |   45 / 137  | 1      | 0x4a    | ✔️    | **Pitch Key Follow** <br/>Range: -10 - 0 <br/>A value of 0 gives a natural pitch adjustment with changing note frequencies, while the more negative the pitch key follow the less will the partial pitch scale / follow note frequencies. With a value of -10 there is no change in partial pitch between different keys. |
 |   0   |   46 / 138  | 1      | 0x00    | ✔️    | Pitch LFO Depth  |
 |  11   |   47 / 139  | 1      | 0x00    | ❌    | Unknown          |
-|  12   |   48 / 140  | 1      | 0x00    | ✔️    | Pitch multiplier. Coefficient to be multiplied to output from pitch envelope |
-|  13   |   49 / 141  | 1      | 0x00    | N/A   | Unused           |
-|  14   |   50 / 142  | 1      | 0x00    | ✔️    | Pitch Envelope Level P0. Value * pitch multiplier * 0.3 = pitch change in cents. |
-|  15   |   51 / 143  | 1      | 0x00    | ✔️    | Pitch Envelope Level P1. Value * pitch multiplier * 0.3 = pitch change in cents. |
-|  16   |   52 / 144  | 1      | 0x00    | ✔️    | Pitch Envelope Level P2. Value * pitch multiplier * 0.3 = pitch change in cents. |
-|  17   |   53 / 145  | 1      | 0x00    | ✔️    | Pitch Envelope Level P3. Value * pitch multiplier * 0.3 = pitch change in cents. |
-|  18   |   54 / 146  | 1      | 0x00    | ✔️    | Pitch Envelope Level P4. Value * pitch multiplier * 0.3 = pitch change in cents. |
-|  19   |   55 / 147  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P1. Same as for TVA. |
-|  20   |   56 / 148  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P2. Same as for TVA. |
-|  21   |   57 / 149  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P3. Same as for TVA. |
-|  22   |   58 / 150  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P4. Same as for TVA. |
-|  23   |   59 / 151  | 1      | 0x00    | ✔️    | Pitch Envelope Duration P5. Same as for TVA. |
-|  24   |   60 / 152  | 1      | 0x00    | N/A   | Unused          |
-|  25   |   61 / 153  | 1      | 0x00    | N/A   | Unused          |
-|  26   |   62 / 154  | 1      | 0x00    | N/A   | Unused          |
-|  27   |   63 / 155  | 1      | 0x00    | N/A   | Unused          |
+|  12   |   48 / 140  | 1      | 0x00    | ✔️    | **Pitch Envelope Multiplier**<br/>Range: 0 - 127<br/>Coefficient to be multiplied to output from pitch envelopes (see e.g. _Pitch Envelope Level P0_). |
+|  13   |   49 / 141  | 1      | 0x00    | N/A   | _Unused_ |
+|  14   |   50 / 142  | 1      | 0x40    | ✔️    | **Pitch Envelope Level P0**<br/>Range: -63 - +63<br/>Initial value for pitch envelope. Pitch level transitions to _Pitch Envelope Level P1_ during the time of _Pitch Envelope Duration P1_. Pitch envelope values are calculated as: Envelope value * _Pitch Envelope Multiplier_ * 0.3 => pitch change in cents. |
+|  15   |   51 / 143  | 1      | 0x40    | ✔️    | **Pitch Envelope Level P1**<br/>Range: -63 - +63<br/>Pitch envelope value at end of P1. See _Pitch Envelope Level P0 for more details.|
+|  16   |   52 / 144  | 1      | 0x40    | ✔️    | **Pitch Envelope Level P2**<br/>Range: -63 - +63<br/>Pitch envelope value at end of P2. See _Pitch Envelope Level P0 for more details.|
+|  17   |   53 / 145  | 1      | 0x40    | ✔️    | **Pitch Envelope Level P3**<br/>Range: -63 - +63<br/>Pitch envelope value at end of P3. See _Pitch Envelope Level P0 for more details.|
+|  18   |   54 / 146  | 1      | 0x40    | ✔️    | **Pitch Envelope Level P4**<br/>Range: -63 - +63<br/>Pitch envelope value at end of P4. See _Pitch Envelope Level P4 for more details.|
+|  19   |   55 / 147  | 1      | 0x00    | ✔️    | **Pitch Envelope Duration P1**<br/>Range: 0 - 127<br/> Duration for pitch envelope transition from initial value, P0, to P1 (phase 1). The phase time duration value is a non-linear function similarly to what is used for e.g. TVA and TVF envelopes. This function is defined in a [LUT](https://github.com/skjelten/emusc/wiki/SC%E2%80%9055-Control-ROM#lookup-tables-luts) internally, but EmuSC is currently unable to properly use this LUT. Instead using a pretty accurate approximation to convert to seconds: ${2^{value \over 18.0} \over 5.45} - 0.183$ |
+|  20   |   56 / 148  | 1      | 0x00    | ✔️    | **Pitch Envelope Duration P2**<br/>Range: 0 - 127<br/> Duration for pitch envelope phase 2. See _Pitch Envelope Duration P1_ for more information. |
+|  21   |   57 / 149  | 1      | 0x00    | ✔️    | **Pitch Envelope Duration P3**<br/>Range: 0 - 127<br/> Duration for pitch envelope phase 3. See _Pitch Envelope Duration P1_ for more information. |
+|  22   |   58 / 150  | 1      | 0x00    | ✔️    | **Pitch Envelope Duration P4**<br/>Range: 0 - 127<br/> Duration for pitch envelope phase 4. See _Pitch Envelope Duration P1_ for more information. |
+|  23   |   59 / 151  | 1      | 0x00    | ✔️    | **Pitch Envelope Duration P5**<br/>Range: 0 - 127<br/> Duration for pitch envelope phase 5. See _Pitch Envelope Duration P1_ for more information. |
+|  24   |   60 / 152  | 1      | 0x00    | N/A   | _Unused_          |
+|  25   |   61 / 153  | 1      | 0x00    | N/A   | _Unused_          |
+|  26   |   62 / 154  | 1      | 0x00    | N/A   | _Unused_          |
+|  27   |   63 / 155  | 1      | 0x00    | N/A   | _Unused_          |
 |  28   |   64 / 156  | 1      | 0x40    | ❌    | Unknown         |
 |  29   |   65 / 157  | 1      | 0x40    | ❌    | Unknown         |
 |  30   |   66 / 158  | 1      | 0x40    | ❌    | Pitch over time disable? |
@@ -109,23 +109,23 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  48   |   84 / 176  | 1      | 0x00    | ✔️    | TVF Envelope Duration P3. Same as for TVA. |
 |  49   |   85 / 177  | 1      | 0x00    | ✔️    | TVF Envelope Duration P4. Same as for TVA. |
 |  50   |   86 / 178  | 1      | 0x00    | ✔️    | TVF Envelope Duration P5. Same as for TVA. |
-|  51   |   87 / 179  | 1      | 0x40    | N/A   | Unused           |
+|  51   |   87 / 179  | 1      | 0x40    | N/A   | _Unused_           |
 |  52   |   88 / 180  | 1      | 0x00    | ❌    | Space voice?     |
 |  53   |   89 / 181  | 1      | 0x00    | ❌    | Fr Horn 1?       |
-|  54   |   90 / 182  | 1      | 0x00    | N/A   | Unused           |
+|  54   |   90 / 182  | 1      | 0x00    | N/A   | _Unused_           |
 |  55   |   91 / 183  | 1      | 0x40    | ❌    | Unknown          |
 |  56   |   92 / 184  | 1      | 0x40    | ❌    | Unknown          |
 |  57   |   93 / 185  | 1      | 0x40    | ❌    | Velocity offset? |
 |  58   |   94 / 186  | 1      | 0x40    | ❌    | Unknown          |
 |  59   |   95 / 187  | 1      | 0x40    | ❌    | Unknown          |
 |  60   |   96 / 188  | 1      | 0x00    | ❌    | Breath noise?    |
-|  61   |   97 / 189  | 1      | 0x00    | N/A   | Unused           |
+|  61   |   97 / 189  | 1      | 0x00    | N/A   | _Unused_           |
 |  62   |   98 / 190  | 1      | 0x00    | ❌    | Pressure sensitivity (A) |
-|  63   |   99 / 191  | 1      | 0x7F    | N/A   | Unused           |
-|  64   |  100 / 192  | 1      | 0x7F    | N/A   | Unused           |
-|  65   |  101 / 193  | 1      | 0x00    | ✔️    | Partial volume. 0x7F = no attenuation, 0 = muted  |
-|  66   |  102 / 194  | 1      | 0x00    | ❌    | Unknown flags?   |
-|  67   |  103 / 195  | 1      | 0x40    | ❌    | Level Key follow. Seems to start at C3(?) and increase with frequency |
+|  63   |   99 / 191  | 1      | 0x7F    | N/A   | _Unused_          |
+|  64   |  100 / 192  | 1      | 0x7F    | N/A   | _Unused_           |
+|  65   |  101 / 193  | 1      | 0x00    | ✔️    | **Volume attenuation** <br/>Range: 1 - 127 <br/>Defines volume attenuation for this partial. The range has the same attenuation level function as all other volume attenuations, see _Volume Attenuation_ in _Instrument Parameters_ for more information. |
+|  66   |  102 / 194  | 1      | 0x00    | ❌    | **Bias Position** <br/>Range: 0 - 2<br/>0 => bias centered on note #60(C4)<br/>1 => bias centered on note #0(or nearby)<br/>2 => bias centered on note #120(C9)(or nearby)   |
+|  67   |  103 / 195  | 1      | 0x40    | ❌    | **Bias Level** <br/>Range: -20 - +20<br/>A value of 0 makes no effect. Negative values results in gradually lower volume level for notes of higher frequencies than _Bias Position_, while positive values gives similar effect just on notes of lower frequencies than _Bias Position_ |
 |  68   |  104 / 196  | 1      | 0x00    | ✔️    | TVA LFO Depth    |
 |  69   |  105 / 197  | 1      | 0x00    | ❌    | Unknown          |
 |  70   |  106 / 198  | 1      | 0x7F    | ✔️    | TVA Envelope Level P1 |
