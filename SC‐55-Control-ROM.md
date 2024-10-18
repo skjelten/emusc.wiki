@@ -16,7 +16,7 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 | 0x2BD00 - 0x2DEBF | Partials 2/2   | Partial definitions (60 bytes each)                |
 | 0x2DEC0 - 0x2FFFF | Samples 2/2    | Sample definitions (16 bytes each)                 |
 | 0x30000 - 0x30BFF | Variations     | Variation definitions, 128x128 GS instrument table |
-| 0x30C00 - 0x3807F | -              | Unknown, mostly unused                             |
+| 0x30C00 - 0x37FFF | -              | Unknown, mostly unused                             |
 | 0x38000 - 0x3C027 | Drums          | Drum set definitions (128 bytes LUT + 1164 bytes each)  |
 | 0x3CA00 - 0x3D147 | Init           | Initial values of system / patch common and blocks |
 | 0x3D148 - 0x3D167 | GS version     | GS version string                                  |
