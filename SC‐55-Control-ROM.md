@@ -88,7 +88,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  27   |   63 / 155  | 1      | 0x00    | N/A   | _Unused_          |
 |  28   |   64 / 156  | 1      | 0x40    | ❌    | Unknown         |
 |  29   |   65 / 157  | 1      | 0x40    | ❌    | Unknown         |
-|  30   |   66 / 158  | 1      | 0x40    | ❌    | Pitch over time disable? |
+|  30   |   66 / 158  | 1      | 0x40    | ❌    | ?Pitch factor? <br/>Range: -10? - +10?<br/>Negative values invert pitch changes over time. A negative value of 11 results in static pitch for the entire time of the partial. This setting is controlling the pitch envelope somehow. Unable to notice any difference in audio with positive values so far. |
 |  31   |   67 / 159  | 1      | 0x40    | ❌    | Unknown         |
 |  32   |   68 / 160  | 1      | 0x00    | ❌    | Bend pitch      |
 |  33   |   69 / 161  | 1      | 0x00    | ❎    | TVF base filter |
