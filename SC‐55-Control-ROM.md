@@ -42,7 +42,7 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 |  3    | 15          | 1      | ✔️    | **LFO 1 Rate** <br/>Range: 0 - 127 <br/>The modulation rate of the LFO 1. Value is a linear function of frequency defined as 0.1Hz. A value of e.g. 10 = 1Hz.  |
 |  4    | 16          | 1      | ✔️    | **LFO 1 Delay** <br/>Range: 0 -127 <br/>A non-linear function of time from note on and until the LFO Fade starts. The function is very likely defined by one of the LUTs below. |
 |  5    | 17          | 1      | ✔️    | **LFO 1 Fade** <br/>Range: 0 - 127 <br/>A non-linear function of time from LFO 1 Delay is finished and until the LFO has reached maximum amplitude. The function is very likely defined by one of the LUTs below. |
-|  6    | 18          | 1      | ❌    | Unknown <br/>Range: 1 \| 3 <br/>All instruments with 2 partials have this set to 3 (with one exception: Sax2). All instruments with 1 partial has this set to 1. When instruments with two partials have this value set to 1 the partials are played with similar weight which often sounds disharmonious. When set to 3 the combined partials sounds more like one sound and pan is clearly in favor of 1st. partial. Relates to how to mix the sound of two partials. |
+|  6    | 18          | 1      | ❌    | **Used Partials** <br/>Range: 0 - 3 <br/>0 => No partials used (no audio)<br/>1 => Only 1st. partial is used<br/>2 => Only 2nd. partial is used<br/>3 => Both partials are used |
 |  7    | 19          | 1      | ❌    | Unknown     |
 |  8    | 20          | 2      | ❌    | Unknown. Most likely a 2 byte value           |
 | 10    | 22          | 4      | ❌    | Unknown. Seems not to be used (always = 0xff)  |
