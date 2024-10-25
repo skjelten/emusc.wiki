@@ -91,8 +91,8 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  30   |   66 / 158  | 1      | 0x40    | ❌    | ?Pitch factor? <br/>Range: -10? - +10?<br/>Negative values invert pitch changes over time. A negative value of 11 results in static pitch for the entire time of the partial. This setting is controlling the pitch envelope somehow. Unable to notice any difference in audio with positive values so far. |
 |  31   |   67 / 159  | 1      | 0x40    | ❌    | Unknown         |
 |  32   |   68 / 160  | 1      | 0x00    | ❌    | Bend pitch      |
-|  33   |   69 / 161  | 1      | 0x00    | ❎    | TVF base filter |
-|  34   |   70 / 162  | 1      | 0x00    | ❎    | TVF resonance? |
+|  33   |   69 / 161  | 1      | 0x00    | ❎    | **TVF Cutoff Frequency**<br/>Range: 0 - 127<br/>The cutoff frequency of the 2nd. order low-pass filter applied to all partials. This is applied independently of the filter envelope(?). The exact function translating values into frequencies is not known and WIP. |
+|  34   |   70 / 162  | 1      | 0x00    | ❎    | **TVF Resonance**<br/>Range: 0 - 127<br/>The resonance (Q) of the low-pass filter. The exact function translating values into Q-values is not known and WIP. |
 |  35   |   71 / 163  | 1      | 0x03    | ❌    | Low velocity clearer. If 0 then Level Key Follow work as described in 73 / 165. If != 0, then Level Key Follow is disabled. |
 |  36   |   72 / 164  | 1      | 0x00    | ❌    | Flags?          |
 |  37   |   73 / 165  | 1      | 0x40    | ❌    | Level Key Follow. Affects keys above C4. Positive number increases volume, negative decreases volume.  |
