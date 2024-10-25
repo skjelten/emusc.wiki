@@ -66,9 +66,9 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |   5   |   41 / 133  | 1      | 0x40    | ✔️ | **Panpot** <br/>Range: -64 - +63 <br/>Pan, or stereo, position of the partial:<br/> -64 => all left<br/>0 => centered<br/>+63 => all right<br/>Note that this value is added to the panpot from part settings while the sum is limited to the same range. Exception to this logic is when panpot from part settings is -64 (random / RND), which overrides any partial panpot value and makes new random panpot values for each note. |
 |   6   |   42 / 134  | 1      | 0x40    | ✔️    | **Coarse pitch** <br/>Range: -64 - +63<br/>Partial pitch correction in semitones.   |
 |   7   |   43 / 135  | 1      | 0x40    | ✔️    | **Fine pitch** <br/>Range: -64 - +63<br/>Partial pitch correction in cents.  |
-|   8   |   44 / 136  | 1      | 0x00    | ❌    | Random pitch?    |
+|   8   |   44 / 136  | 1      | 0x00    | ❌    | **Random Pitch Depth**<br/>Range: 0 - 64?<br/>Random pitch that is applied to instrument notes for its entire duration. 0 indicates no random pitch adjustment. Unknown value function, but it is very common for Roland synthesizers to have some kind of exponential curve from 0 to 1200 cents for this parameter.    |
 |   9   |   45 / 137  | 1      | 0x4a    | ✔️    | **Pitch Key Follow** <br/>Range: -10 - 0 <br/>A value of 0 gives a natural pitch adjustment with changing note frequencies, while the more negative the pitch key follow the less will the partial pitch scale / follow note frequencies. With a value of -10 there is no change in partial pitch between different keys. |
-|   0   |   46 / 138  | 1      | 0x00    | ✔️    | Pitch LFO Depth  |
+|   0   |   46 / 138  | 1      | 0x00    | ❎    | **LFO 1 Pitch Depth**<br/>Range: 0 - 127?<br/>Specifies how much the LFO 1 will affect pitch. The parameter has an unknown function and emusc is currently using a crude linear approximation: value * 0.0011. <br/>Note: There are 8-bit values in the ROM indicating that the MSB is some kind of flag. |
 |  11   |   47 / 139  | 1      | 0x00    | ❌    | Unknown          |
 |  12   |   48 / 140  | 1      | 0x00    | ✔️    | **Pitch Envelope Multiplier**<br/>Range: 0 - 127<br/>Coefficient to be multiplied to output from pitch envelopes (see e.g. _Pitch Envelope Level P0_). |
 |  13   |   49 / 141  | 1      | 0x00    | N/A   | _Unused_ |
@@ -96,7 +96,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  35   |   71 / 163  | 1      | 0x03    | ❌    | Low velocity clearer. If 0 then Level Key Follow work as described in 73 / 165. If != 0, then Level Key Follow is disabled. |
 |  36   |   72 / 164  | 1      | 0x00    | ❌    | Flags?          |
 |  37   |   73 / 165  | 1      | 0x40    | ❌    | Level Key Follow. Affects keys above C4. Positive number increases volume, negative decreases volume.  |
-|  38   |   74 / 166  | 1      | 0x00    | ❎    | TVF LFO Depth (Growl)      |
+|  38   |   74 / 166  | 1      | 0x00    | ❎    | **LFO 1 TVF Depth** (Growl)<br/>Range:      |
 |  39   |   75 / 167  | 1      | 0x00    | ❌    | Nibbelized data?           |
 |  40   |   76 / 168  | 1      | 0x00    | ❎    | TVF Envelope Level initial. Factor of the effect of envelope values. |
 |  41   |   77 / 169  | 1      | 0x40    | ❎    | TVF Envelope Level P1. Relative change to filter cutoff value.       |
@@ -126,7 +126,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  65   |  101 / 193  | 1      | 0x00    | ✔️    | **Volume attenuation** <br/>Range: 1 - 127 <br/>Defines volume attenuation for this partial. The range has the same attenuation level function as all other volume attenuations, see _Volume Attenuation_ in _Instrument Parameters_ for more information. |
 |  66   |  102 / 194  | 1      | 0x00    | ❌    | **Bias Position** <br/>Range: 0 - 2<br/>0 => bias centered on note #60(C4)<br/>1 => bias centered on note #0(or nearby)<br/>2 => bias centered on note #120(C9)(or nearby)   |
 |  67   |  103 / 195  | 1      | 0x40    | ❌    | **Bias Level** <br/>Range: -20 - +20<br/>A value of 0 makes no effect. Negative values results in gradually lower volume level for notes of higher frequencies than _Bias Position_, while positive values gives similar effect just on notes of lower frequencies than _Bias Position_ |
-|  68   |  104 / 196  | 1      | 0x00    | ✔️    | TVA LFO Depth    |
+|  68   |  104 / 196  | 1      | 0x00    | ❎    | **LFO 1 TVA Depth**    |
 |  69   |  105 / 197  | 1      | 0x00    | ❌    | Unknown          |
 |  70   |  106 / 198  | 1      | 0x7F    | ✔️    | TVA Envelope Level P1 |
 |  71   |  107 / 199  | 1      | 0x7F    | ✔️    | TVA Envelope Level P2 |
