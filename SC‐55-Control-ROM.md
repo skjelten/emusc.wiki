@@ -42,7 +42,7 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 |  3    | 15          | 1      | ✔️    | **LFO 1 Rate** <br/>Range: 0 - 127 <br/>The modulation rate of the LFO 1. Value is a linear function of frequency defined as 0.1Hz. A value of e.g. 10 = 1Hz.  |
 |  4    | 16          | 1      | ✔️    | **LFO 1 Delay** <br/>Range: 0 -127 <br/>A non-linear function of time from note on and until the LFO Fade starts. The function is very likely defined by one of the LUTs below. |
 |  5    | 17          | 1      | ✔️    | **LFO 1 Fade** <br/>Range: 0 - 127 <br/>A non-linear function of time from LFO 1 Delay is finished and until the LFO has reached maximum amplitude. The function is very likely defined by one of the LUTs below. |
-|  6    | 18          | 1      | ❌    | **Used Partials** <br/>Range: 0 - 3 <br/>0 => No partials used (no audio)<br/>1 => Only 1st. partial is used<br/>2 => Only 2nd. partial is used<br/>3 => Both partials are used |
+|  6    | 18          | 1      | ✔️    | **Partials In Use** <br/>Range: 0 - 3 <br/>The two first bits indicate which of the partials that are being used:<br/>0 => No partials used (no audio)<br/>1 => Only 1st. partial is used<br/>2 => Only 2nd. partial is used<br/>3 => Both partials are used |
 |  7    | 19          | 1      | ❌    | Unknown <br/>Range: 0 - 2 <br/>    |
 |  8    | 20          | 2      | ❌    | Unknown. Most likely a 2 byte value           |
 | 10    | 22          | 4      | ❌    | Unknown. Seems not to be used (always = 0xff)  |
