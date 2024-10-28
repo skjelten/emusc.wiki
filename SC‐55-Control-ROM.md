@@ -58,8 +58,8 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 | ----- | ----------- | ------ | ------- | ----- | ----------- |
 |   -   |   32 / 124  | 2      | 0x0040  |       |             |
 |   -   |   34 / 126  | 2      | 0x0000  | ✔️    | Partial #   |
-|   0   |   36 / 128  | 1      | 0x00    | ❌    | Unknown     |
-|   1   |   37 / 129  | 1      | 0x00    | ❌    | Minor LFO fluctuations <br/>Range: 0 - ?<br/>Used to create tiny fluctuations in the LFO so that instruments, such as the violin, does not sound mechanically repetitive when note is held over some time. |
+|   0   |   36 / 128  | 1      | 0x00    | ❌    | Some kind of random input<br/>Range: 0 - 127? (max 67 used in ROM)<br/>Used in conjunction with analog feel? If 0 => no variation in analog feel (next paramter), -not- LFO 2 rate. WIP. |
+|   1   |   37 / 129  | 1      | 0x00    | ❌    | Analog feel? aka 1/f fluctuation? aka pink noise? <br/>Range: 0 - 127<br/>Used to create tiny pitch fluctuations by using LFO2 modulation (only place LFO2 is used for creating base sounds). Makes instruments, such as the violin, sound a bit random and not mechanically repetitive when note is held over some time. Somehow depends in previous parameter & LFO2 to create random pitch signal. If LFO2 stops (very low freq) the pitch fluctuations stop and instrument pitch stays on current freq => pitch fluctuations are always a multiplicative of the LFO2 value. WIP |
 |   2   |   38 / 130  | 1      | 0x00    | ❌    | Unknown     |
 |   3   |   39 / 131  | 1      | 0x00    | ❌    | Unknown     |
 |   4   |   40 / 132  | 1      | 0xff    | N/A   | _Unused_      |
