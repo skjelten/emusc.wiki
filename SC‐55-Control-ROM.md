@@ -38,10 +38,10 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 | ----- | ----------- | ------ | ----- | ----------- |
 |  0    | 12          | 1      | ✔️    | **Volume Attenuation** <br/>Range: 1 - 127 <br/>Defines volume attenuation on instrument level. The range has the same attenuation level function as all other volume attenuations, see e.g. partial volume attenuation and drum volume attenuation. A good approximation of the function is $0.1 * 2 ^ {value \over 36.7111} - 0.1$. The function is very likely defined in one of the LUTs below. |
 |  1    | 13          | 1      | ❌    | Unknown     |
-|  2    | 14          | 1      | ❌    | Unknown     |
-|  3    | 15          | 1      | ✔️    | **LFO 1 Rate** <br/>Range: 0 - 127 <br/>The modulation rate of the LFO 1. Value is a linear function of frequency defined as 0.1Hz. A value of e.g. 10 = 1Hz.  |
-|  4    | 16          | 1      | ✔️    | **LFO 1 Delay** <br/>Range: 0 -127 <br/>A non-linear function of time from note on and until the LFO Fade starts. The function is very likely defined by one of the LUTs below. |
-|  5    | 17          | 1      | ✔️    | **LFO 1 Fade** <br/>Range: 0 - 127 <br/>A non-linear function of time from LFO 1 Delay is finished and until the LFO has reached maximum amplitude. The function is very likely defined by one of the LUTs below. |
+|  2    | 14          | 1      | ❌    | **LFO1 Waveform** <br/>Range: 0 - 8 (but 0x10 is sometimes used??)<br/>Specifies the waveform used by LFO1:<br/>0 => Sine<br/>1 => Square<br/>2 => Sawtooth<br/>3 => Triangle<br/>8 => Random <br/>There are other values that effects the waveform as well, such as 9 and 16, but waveform is not yet understood. |
+|  3    | 15          | 1      | ✔️    | **LFO1 Rate** <br/>Range: 0 - 127 <br/>The modulation rate of the LFO1. Value is a linear function of frequency defined as 0.1Hz. A value of e.g. 10 = 1Hz.  |
+|  4    | 16          | 1      | ✔️    | **LFO1 Delay** <br/>Range: 0 -127 <br/>A non-linear function of time from note on and until the LFO Fade starts. The function is very likely defined by one of the LUTs below. |
+|  5    | 17          | 1      | ✔️    | **LFO1 Fade** <br/>Range: 0 - 127 <br/>A non-linear function of time from LFO1 Delay is finished and until the LFO has reached maximum amplitude. The function is very likely defined by one of the LUTs below. |
 |  6    | 18          | 1      | ✔️    | **Partials In Use** <br/>Range: 0 - 3 <br/>The two first bits indicate which of the partials that are being used:<br/>0 => No partials used (no audio)<br/>1 => Only 1st. partial is used<br/>2 => Only 2nd. partial is used<br/>3 => Both partials are used |
 |  7    | 19          | 1      | ❌    | Unknown <br/>Range: 0 - 2 <br/>    |
 |  8    | 20          | 2      | ❌    | Unknown. Most likely a 2 byte value           |
