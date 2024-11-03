@@ -59,7 +59,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |   -   |   32 / 124  | 2      | 0x0040  |       |             |
 |   -   |   34 / 126  | 2      | 0x0000  | ✔️    | Partial #   |
 |   0   |   36 / 128  | 1      | 0x00    | ❌    | **LFO2 Waveform**<br/>Range: 0 - 127<br/>Specifies the waveform used by LFO2. See description of _LFO1 Waveform_ above to see details of values and supported waveforms.|
-|   1   |   37 / 129  | 1      | 0x00    | ❌    | Analog feel? aka 1/f fluctuation? aka pink noise? <br/>Range: 0 - 127<br/>Used to create tiny pitch fluctuations by using LFO2 modulation (only place LFO2 is used for creating base sounds). Makes instruments, such as the violin, sound a bit random and not mechanically repetitive when note is held over some time. Somehow depends in previous parameter & LFO2 to create random pitch signal. If LFO2 stops (very low freq) the pitch fluctuations stop and instrument pitch stays on current freq => pitch fluctuations are always a multiplicative of the LFO2 value. WIP |
+|   1   |   37 / 129  | 1      | 0x00    | ❌    | **LFO2 Rate**<br/>Range: 0 - 127<br/>The modulation rate of the LFO2. Value is, similarly to _LFO1 Rate_, a linear function of frequency defined as 0.1Hz. A value of e.g. 10 = 1Hz. |
 |   2   |   38 / 130  | 1      | 0x00    | ❌    | Unknown     |
 |   3   |   39 / 131  | 1      | 0x00    | ❌    | Unknown     |
 |   4   |   40 / 132  | 1      | 0xff    | N/A   | _Unused_      |
