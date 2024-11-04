@@ -58,10 +58,10 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 | ----- | ----------- | ------ | ------- | ----- | ----------- |
 |   -   |   32 / 124  | 2      | 0x0040  |       |             |
 |   -   |   34 / 126  | 2      | 0x0000  | ✔️    | Partial #   |
-|   0   |   36 / 128  | 1      | 0x00    | ❌    | **LFO2 Waveform**<br/>Range: 0 - 127<br/>Specifies the waveform used by LFO2. See description of _LFO1 Waveform_ above to see details of values and supported waveforms.|
-|   1   |   37 / 129  | 1      | 0x00    | ❌    | **LFO2 Rate**<br/>Range: 0 - 127<br/>The modulation rate of the LFO2. Value is, similarly to _LFO1 Rate_, a linear function of frequency defined as 0.1Hz. A value of e.g. 10 = 1Hz. |
-|   2   |   38 / 130  | 1      | 0x00    | ❌    | **LFO2 Delay**<br/>Range: 0 - 127<br/>See description of values in _LFO1 Delay_ above. |
-|   3   |   39 / 131  | 1      | 0x00    | ❌    | **LFO2 Fade**<br/>Range: 0 - 127<br/>See description of values in _LFO1 Fade_ above. |
+|   0   |   36 / 128  | 1      | 0x00    | ❎    | **LFO2 Waveform**<br/>Range: 0 - 127<br/>Specifies the waveform used by LFO2. See description of _LFO1 Waveform_ above to see details of values and supported waveforms.|
+|   1   |   37 / 129  | 1      | 0x00    | ✔️    | **LFO2 Rate**<br/>Range: 0 - 127<br/>The modulation rate of the LFO2. Value is, similarly to _LFO1 Rate_, a linear function of frequency defined as 0.1Hz. A value of e.g. 10 = 1Hz. |
+|   2   |   38 / 130  | 1      | 0x00    | ✔️    | **LFO2 Delay**<br/>Range: 0 - 127<br/>See description of values in _LFO1 Delay_ above. |
+|   3   |   39 / 131  | 1      | 0x00    | ✔️    | **LFO2 Fade**<br/>Range: 0 - 127<br/>See description of values in _LFO1 Fade_ above. |
 |   4   |   40 / 132  | 1      | 0xff    | N/A   | _Unused_      |
 |   5   |   41 / 133  | 1      | 0x40    | ✔️ | **Panpot** <br/>Range: -64 - +63 <br/>Pan, or stereo, position of the partial:<br/> -64 => all left<br/>0 => centered<br/>+63 => all right<br/>Note that this value is added to the panpot from part settings while the sum is limited to the same range. Exception to this logic is when panpot from part settings is -64 (random / RND), which overrides any partial panpot value and makes new random panpot values for each note. |
 |   6   |   42 / 134  | 1      | 0x40    | ✔️    | **Coarse pitch** <br/>Range: -64 - +63<br/>Partial pitch correction in semitones.   |
@@ -69,7 +69,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |   8   |   44 / 136  | 1      | 0x00    | ❌    | **Random Pitch Depth**<br/>Range: 0 - 64?<br/>Random pitch that is applied to instrument notes for its entire duration. 0 indicates no random pitch adjustment. Unknown value function, but it is very common for Roland synthesizers to have some kind of exponential curve from 0 to 1200 cents for this parameter.    |
 |   9   |   45 / 137  | 1      | 0x4a    | ✔️    | **Pitch Key Follow** <br/>Range: -10 - 0 <br/>A value of 0 gives a natural pitch adjustment with changing note frequencies, while the more negative the pitch key follow the less will the partial pitch scale / follow note frequencies. With a value of -10 there is no change in partial pitch between different keys. |
 |  10   |   46 / 138  | 1      | 0x00    | ❎    | **LFO1 Pitch Depth**<br/>Range: 0 - 127?<br/>Specifies how much the LFO1 will affect pitch. The parameter has an unknown function and emusc is currently using a crude linear approximation: value * 0.0011. <br/>Note: There are 8-bit values in the ROM indicating that the MSB is some kind of flag. |
-|  11   |   47 / 139  | 1      | 0x00    | ❌    | **LFO2 Pitch Depth**<br/>Range: 0 - 127?<br/>Specifies how much the LFO2 will affect pitch. The parameter is expected to have the same function as LFO1 Pitch Depth.  |
+|  11   |   47 / 139  | 1      | 0x00    | ❎    | **LFO2 Pitch Depth**<br/>Range: 0 - 127?<br/>Specifies how much the LFO2 will affect pitch. The parameter is expected to have the same function as LFO1 Pitch Depth.  |
 |  12   |   48 / 140  | 1      | 0x00    | ✔️    | **Pitch Envelope Multiplier**<br/>Range: 0 - 127<br/>Coefficient to be multiplied to output from pitch envelopes (see e.g. _Pitch Envelope Level P0_). |
 |  13   |   49 / 141  | 1      | 0x00    | N/A   | _Unused_ |
 |  14   |   50 / 142  | 1      | 0x40    | ✔️    | **Pitch Envelope Level P0**<br/>Range: -63 - +63<br/>Initial value for pitch envelope. Pitch level transitions to _Pitch Envelope Level P1_ during the time of _Pitch Envelope Duration P1_. Pitch envelope values are calculated as: Envelope value * _Pitch Envelope Multiplier_ * 0.3 => pitch change in cents. |
