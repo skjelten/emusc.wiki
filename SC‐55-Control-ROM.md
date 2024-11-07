@@ -45,9 +45,9 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 |  6    | 18          | 1      | ✔️    | **Partials In Use** <br/>Range: 0 - 3 <br/>The two first bits indicate which of the partials that are being used:<br/>0 => No partials used (no audio)<br/>1 => Only 1st. partial is used<br/>2 => Only 2nd. partial is used<br/>3 => Both partials are used |
 |  7    | 19          | 1      | ❌    | Unknown <br/>Range: 0 - 2 <br/>    |
 |  8    | 20          | 2      | ❌    | Unknown. Most likely a 2 byte value           |
-| 10    | 22          | 4      | ❌    | Unknown. Seems not to be used (always = 0xff)  |
+| 10    | 22          | 4      | N/A   | _Unused_    |
 | 14    | 26          | 2      | ❌    | Unknown. Most likely a 2 byte value           |
-| 16    | 28          | 4      | ❌    | Unknown. Seems not to be used (always = 0x00)  |
+| 16    | 28          | 4      | N/A   | _Unused_    |
 
 Note that values in 8 - 13 and 14 - 19 seems to be linked.
 
@@ -63,7 +63,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |   2   |   38 / 130  | 1      | 0x00    | ✔️    | **LFO2 Delay**<br/>Range: 0 - 127<br/>See description of values in _LFO1 Delay_ above. |
 |   3   |   39 / 131  | 1      | 0x00    | ✔️    | **LFO2 Fade**<br/>Range: 0 - 127<br/>See description of values in _LFO1 Fade_ above. |
 |   4   |   40 / 132  | 1      | 0xff    | N/A   | _Unused_      |
-|   5   |   41 / 133  | 1      | 0x40    | ✔️ | **Panpot** <br/>Range: -64 - +63 <br/>Pan, or stereo, position of the partial:<br/> -64 => all left<br/>0 => centered<br/>+63 => all right<br/>Note that this value is added to the panpot from part settings while the sum is limited to the same range. Exception to this logic is when panpot from part settings is -64 (random / RND), which overrides any partial panpot value and makes new random panpot values for each note. |
+|   5   |   41 / 133  | 1      | 0x40    | ✔️    | **Panpot** <br/>Range: -64 - +63 <br/>Pan, or stereo, position of the partial:<br/> -64 => all left<br/>0 => centered<br/>+63 => all right<br/>Note that this value is added to the panpot from part settings while the sum is limited to the same range. Exception to this logic is when panpot from part settings is -64 (random / RND), which overrides any partial panpot value and makes new random panpot values for each note. |
 |   6   |   42 / 134  | 1      | 0x40    | ✔️    | **Coarse pitch** <br/>Range: -64 - +63<br/>Partial pitch correction in semitones.   |
 |   7   |   43 / 135  | 1      | 0x40    | ✔️    | **Fine pitch** <br/>Range: -64 - +63<br/>Partial pitch correction in cents.  |
 |   8   |   44 / 136  | 1      | 0x00    | ❌    | **Random Pitch Depth**<br/>Range: 0 - 64?<br/>Random pitch that is applied to instrument notes for its entire duration. 0 indicates no random pitch adjustment. Unknown value function, but it is very common for Roland synthesizers to have some kind of exponential curve from 0 to 1200 cents for this parameter.    |
@@ -96,19 +96,19 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  35   |   71 / 163  | 1      | 0x03    | ❌    | Low velocity clearer. If 0 then Level Key Follow work as described in 73 / 165. If != 0, then Level Key Follow is disabled. |
 |  36   |   72 / 164  | 1      | 0x00    | ❌    | Flags?          |
 |  37   |   73 / 165  | 1      | 0x40    | ❌    | Level Key Follow. Affects keys above C4. Positive number increases volume, negative decreases volume.  |
-|  38   |   74 / 166  | 1      | 0x00    | ❎    | **LFO 1 TVF Depth** (Growl)<br/>Range:      |
+|  38   |   74 / 166  | 1      | 0x00    | ❎    | **LFO 1 TVF Depth** (Growl)<br/>Range: 1 - 127<br/>      |
 |  39   |   75 / 167  | 1      | 0x00    | ❌    | Nibbelized data?           |
-|  40   |   76 / 168  | 1      | 0x00    | ❎    | TVF Envelope Level initial. Factor of the effect of envelope values. |
-|  41   |   77 / 169  | 1      | 0x40    | ❎    | TVF Envelope Level P1. Relative change to filter cutoff value.       |
-|  42   |   78 / 170  | 1      | 0x40    | ❎    | TVF Envelope Level P2. Relative change to filter cutoff value.       |
-|  43   |   79 / 171  | 1      | 0x40    | ❎    | TVF Envelope Level P3. Relative change to filter cutoff value.       |
-|  44   |   80 / 172  | 1      | 0x40    | ❎    | TVF Envelope Level P4. Relative change to filter cutoff value.       |
-|  45   |   81 / 173  | 1      | 0x40    | ❎    | TVF Envelope Level P5. Relative change to filter cutoff value.       |
-|  46   |   82 / 174  | 1      | 0x00    | ✔️    | TVF Envelope Duration P1. Same as for TVA. |
-|  47   |   83 / 175  | 1      | 0x00    | ✔️    | TVF Envelope Duration P2. Same as for TVA. |
-|  48   |   84 / 176  | 1      | 0x00    | ✔️    | TVF Envelope Duration P3. Same as for TVA. |
-|  49   |   85 / 177  | 1      | 0x00    | ✔️    | TVF Envelope Duration P4. Same as for TVA. |
-|  50   |   86 / 178  | 1      | 0x00    | ✔️    | TVF Envelope Duration P5. Same as for TVA. |
+|  40   |   76 / 168  | 1      | 0x00    | ❎    | **TVF Envelope Level Initial**<br/>Range: 1 - 127<br/>Factor of the effect of envelope values. |
+|  41   |   77 / 169  | 1      | 0x40    | ❎    | **TVF Envelope Level P1**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
+|  42   |   78 / 170  | 1      | 0x40    | ❎    | **TVF Envelope Level P2**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
+|  43   |   79 / 171  | 1      | 0x40    | ❎    | **TVF Envelope Level P3**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
+|  44   |   80 / 172  | 1      | 0x40    | ❎    | **TVF Envelope Level P4**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
+|  45   |   81 / 173  | 1      | 0x40    | ❎    | **TVF Envelope Level P5**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
+|  46   |   82 / 174  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P1**<br/>Range: 1 - 127<br/> Same as for TVA. |
+|  47   |   83 / 175  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P2**<br/>Range: 1 - 127<br/> Same as for TVA. |
+|  48   |   84 / 176  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P3**<br/>Range: 1 - 127<br/> Same as for TVA. |
+|  49   |   85 / 177  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P4**<br/>Range: 1 - 127<br/> Same as for TVA. |
+|  50   |   86 / 178  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P5**<br/>Range: 1 - 127<br/> Same as for TVA. |
 |  51   |   87 / 179  | 1      | 0x40    | N/A   | _Unused_           |
 |  52   |   88 / 180  | 1      | 0x00    | ❌    | Space voice?     |
 |  53   |   89 / 181  | 1      | 0x00    | ❌    | Fr Horn 1?       |
@@ -126,17 +126,17 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  65   |  101 / 193  | 1      | 0x00    | ✔️    | **Volume attenuation** <br/>Range: 1 - 127 <br/>Defines volume attenuation for this partial. The range has the same attenuation level function as all other volume attenuations, see _Volume Attenuation_ in _Instrument Parameters_ for more information. |
 |  66   |  102 / 194  | 1      | 0x00    | ❌    | **Bias Position** <br/>Range: 0 - 2<br/>0 => bias centered on note #60(C4)<br/>1 => bias centered on note #0(or nearby)<br/>2 => bias centered on note #120(C9)(or nearby)   |
 |  67   |  103 / 195  | 1      | 0x40    | ❌    | **Bias Level** <br/>Range: -20 - +20<br/>A value of 0 makes no effect. Negative values results in gradually lower volume level for notes of higher frequencies than _Bias Position_, while positive values gives similar effect just on notes of lower frequencies than _Bias Position_ |
-|  68   |  104 / 196  | 1      | 0x00    | ❎    | **LFO1 TVA Depth** <br/>Range: 1 - 64? <br/> Specifies how much the LFO1 will affect level. Unknown function and is currently using a crude approximation of a linear scale of 0.005 * ROM value. |
+|  68   |  104 / 196  | 1      | 0x00    | ❎    | **LFO1 TVA Depth** <br/>Range: 1 - 64? <br/> Specifies how much the LFO1 will affect level. Exact function is unknown, but a sample multiplication of "value / 100" seems to give a pretty good approximation. |
 |  69   |  105 / 197  | 1      | 0x00    | ❌    | **LFO2 TVA Depth** <br/>Range: 1 - 64? <br/> Specifies how much the LFO2 will affect level. For details, see _LFO1 TVA Depth_ above.   |
-|  70   |  106 / 198  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P1** |
-|  71   |  107 / 199  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P2** |
-|  72   |  108 / 200  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P3** |
-|  73   |  109 / 201  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P4** |
+|  70   |  106 / 198  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P1** <br/>Range: 1 - 127 |
+|  71   |  107 / 199  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P2** <br/>Range: 1 - 127 |
+|  72   |  108 / 200  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P3** <br/>Range: 1 - 127 |
+|  73   |  109 / 201  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P4** <br/>Range: 1 - 127 |
 |  74   |  110 / 202  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P1** <br/>Uses [LUT](https://github.com/skjelten/emusc/wiki/SC%E2%80%9055-Control-ROM#lookup-tables-luts) internally, but EmuSC is currently using a function to convert to seconds |
-|  75   |  111 / 203  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P2** <br/>See P1 above. |
-|  76   |  112 / 204  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P3** <br/>See P1 above. |
-|  77   |  113 / 205  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P4** <br/>See P1 above. |
-|  78   |  114 / 206  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P5** <br/>See P1 above. |
+|  75   |  111 / 203  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P2** <br/>Range: 1 - 127 <br/>See P1 above. |
+|  76   |  112 / 204  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P3** <br/>Range: 1 - 127 <br/>See P1 above. |
+|  77   |  113 / 205  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P4** <br/>Range: 1 - 127 <br/>See P1 above. |
+|  78   |  114 / 206  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P5** <br/>Range: 1 - 127 <br/>See P1 above. |
 |  79   |  115 / 207  | 1      | 0x00    | ❌    | Note high?  |
 |  80   |  116 / 208  | 1      | 0x00    | ❌    | Note low?   |
 |  81   |  117 / 209  | 1      | 0x00    | ❌    | Unknown     |
