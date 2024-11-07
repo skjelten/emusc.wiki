@@ -11,10 +11,11 @@ If you think we are missing important elements in this roadmap, please open an i
 - [ ] Improve TVF with improved frequency and resonance parameter calculations
 - [ ] Find & implement TVF key follow
 - [ ] Fix clipping related to too high volume
-- [ ] Add support for random panpot (value -64)
+- [x] Add support for random panpot (value -64)
 - [ ] Fix QtMultimedia audio output for all platforms
-- [ ] Reduce CPU usage
+- [x] Reduce CPU usage
 - [ ] Fix issue [#50](/skjelten/emusc/issues/50): MIDI detuning
+- [x] Fix bug preventing proper playback of SC-55mkII ROMs
 
 ### Version 0.4.0 -> 1.0.0
 - [ ] Improved ROM recognition (SHA256 -> libemusc?)
