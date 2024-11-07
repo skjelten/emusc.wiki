@@ -126,17 +126,17 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  65   |  101 / 193  | 1      | 0x00    | ✔️    | **Volume attenuation** <br/>Range: 1 - 127 <br/>Defines volume attenuation for this partial. The range has the same attenuation level function as all other volume attenuations, see _Volume Attenuation_ in _Instrument Parameters_ for more information. |
 |  66   |  102 / 194  | 1      | 0x00    | ❌    | **Bias Position** <br/>Range: 0 - 2<br/>0 => bias centered on note #60(C4)<br/>1 => bias centered on note #0(or nearby)<br/>2 => bias centered on note #120(C9)(or nearby)   |
 |  67   |  103 / 195  | 1      | 0x40    | ❌    | **Bias Level** <br/>Range: -20 - +20<br/>A value of 0 makes no effect. Negative values results in gradually lower volume level for notes of higher frequencies than _Bias Position_, while positive values gives similar effect just on notes of lower frequencies than _Bias Position_ |
-|  68   |  104 / 196  | 1      | 0x00    | ❎    | **LFO 1 TVA Depth**    |
-|  69   |  105 / 197  | 1      | 0x00    | ❌    | Unknown          |
-|  70   |  106 / 198  | 1      | 0x7F    | ✔️    | TVA Envelope Level P1 |
-|  71   |  107 / 199  | 1      | 0x7F    | ✔️    | TVA Envelope Level P2 |
-|  72   |  108 / 200  | 1      | 0x7F    | ✔️    | TVA Envelope Level P3 |
-|  73   |  109 / 201  | 1      | 0x7F    | ✔️    | TVA Envelope Level P4 |
-|  74   |  110 / 202  | 1      | 0x00    | ✔️    | TVA Envelope Duration P1. Uses [LUT](https://github.com/skjelten/emusc/wiki/SC%E2%80%9055-Control-ROM#lookup-tables-luts) internally, but EmuSC is currently using a function to convert to seconds |
-|  75   |  111 / 203  | 1      | 0x00    | ✔️    | TVA Envelope Duration P2. See P1 above. |
-|  76   |  112 / 204  | 1      | 0x00    | ✔️    | TVA Envelope Duration P3. See P1 above. |
-|  77   |  113 / 205  | 1      | 0x00    | ✔️    | TVA Envelope Duration P4. See P1 above. |
-|  78   |  114 / 206  | 1      | 0x00    | ✔️    | TVA Envelope Duration P5. See P1 above. |
+|  68   |  104 / 196  | 1      | 0x00    | ❎    | **LFO1 TVA Depth** <br/>Range: 1 - 64? <br/> Specifies how much the LFO1 will affect level. Unknown function and is currently using a crude approximation of a linear scale of 0.005 * ROM value. |
+|  69   |  105 / 197  | 1      | 0x00    | ❌    | **LFO2 TVA Depth** <br/>Range: 1 - 64? <br/> Specifies how much the LFO2 will affect level. For details, see _LFO1 TVA Depth_ above.   |
+|  70   |  106 / 198  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P1** |
+|  71   |  107 / 199  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P2** |
+|  72   |  108 / 200  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P3** |
+|  73   |  109 / 201  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P4** |
+|  74   |  110 / 202  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P1** <br/>Uses [LUT](https://github.com/skjelten/emusc/wiki/SC%E2%80%9055-Control-ROM#lookup-tables-luts) internally, but EmuSC is currently using a function to convert to seconds |
+|  75   |  111 / 203  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P2** <br/>See P1 above. |
+|  76   |  112 / 204  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P3** <br/>See P1 above. |
+|  77   |  113 / 205  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P4** <br/>See P1 above. |
+|  78   |  114 / 206  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P5** <br/>See P1 above. |
 |  79   |  115 / 207  | 1      | 0x00    | ❌    | Note high?  |
 |  80   |  116 / 208  | 1      | 0x00    | ❌    | Note low?   |
 |  81   |  117 / 209  | 1      | 0x00    | ❌    | Unknown     |
