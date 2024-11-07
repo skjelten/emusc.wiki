@@ -96,8 +96,8 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  35   |   71 / 163  | 1      | 0x03    | ❌    | Low velocity clearer. If 0 then Level Key Follow work as described in 73 / 165. If != 0, then Level Key Follow is disabled. |
 |  36   |   72 / 164  | 1      | 0x00    | ❌    | Flags?          |
 |  37   |   73 / 165  | 1      | 0x40    | ❌    | Level Key Follow. Affects keys above C4. Positive number increases volume, negative decreases volume.  |
-|  38   |   74 / 166  | 1      | 0x00    | ❎    | **LFO 1 TVF Depth** (Growl)<br/>Range: 1 - 127<br/>      |
-|  39   |   75 / 167  | 1      | 0x00    | ❌    | Nibbelized data?           |
+|  38   |   74 / 166  | 1      | 0x00    | ❎    | **LFO1 TVF Depth**<br/>Range: 1 - 127<br/> Specifies how much the LFO1 will affect the cutoff filter frequency. Exact function is currently unknown.  |
+|  39   |   75 / 167  | 1      | 0x00    | ❎    | **LFO2 TVF Depth**<br/>Range: 1 - 127<br/> Specifies how much the LFO2 will affect the cutoff filter frequency. See description of _LFO1 TVF Depth_ above.    |
 |  40   |   76 / 168  | 1      | 0x00    | ❎    | **TVF Envelope Level Initial**<br/>Range: 1 - 127<br/>Factor of the effect of envelope values. |
 |  41   |   77 / 169  | 1      | 0x40    | ❎    | **TVF Envelope Level P1**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
 |  42   |   78 / 170  | 1      | 0x40    | ❎    | **TVF Envelope Level P2**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
@@ -127,7 +127,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  66   |  102 / 194  | 1      | 0x00    | ❌    | **Bias Position** <br/>Range: 0 - 2<br/>0 => bias centered on note #60(C4)<br/>1 => bias centered on note #0(or nearby)<br/>2 => bias centered on note #120(C9)(or nearby)   |
 |  67   |  103 / 195  | 1      | 0x40    | ❌    | **Bias Level** <br/>Range: -20 - +20<br/>A value of 0 makes no effect. Negative values results in gradually lower volume level for notes of higher frequencies than _Bias Position_, while positive values gives similar effect just on notes of lower frequencies than _Bias Position_ |
 |  68   |  104 / 196  | 1      | 0x00    | ❎    | **LFO1 TVA Depth** <br/>Range: 1 - 64? <br/> Specifies how much the LFO1 will affect level. Exact function is unknown, but a sample multiplication of "value / 100" seems to give a pretty good approximation. |
-|  69   |  105 / 197  | 1      | 0x00    | ❌    | **LFO2 TVA Depth** <br/>Range: 1 - 64? <br/> Specifies how much the LFO2 will affect level. For details, see _LFO1 TVA Depth_ above.   |
+|  69   |  105 / 197  | 1      | 0x00    | ❎    | **LFO2 TVA Depth** <br/>Range: 1 - 64? <br/> Specifies how much the LFO2 will affect level. For details, see _LFO1 TVA Depth_ above.   |
 |  70   |  106 / 198  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P1** <br/>Range: 1 - 127 |
 |  71   |  107 / 199  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P2** <br/>Range: 1 - 127 |
 |  72   |  108 / 200  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P3** <br/>Range: 1 - 127 |
