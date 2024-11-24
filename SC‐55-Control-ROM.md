@@ -66,7 +66,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |   5   |   41 / 133  | 1      | 0x40    | ✔️    | **Panpot** <br/>Range: -64 - +63 <br/>Pan, or stereo, position of the partial:<br/> -64 => all left<br/>0 => centered<br/>+63 => all right<br/>Note that this value is added to the panpot from part settings while the sum is limited to the same range. Exception to this logic is when panpot from part settings is -64 (random / RND), which overrides any partial panpot value and makes new random panpot values for each note. |
 |   6   |   42 / 134  | 1      | 0x40    | ✔️    | **Coarse pitch** <br/>Range: -64 - +63<br/>Partial pitch correction in semitones.   |
 |   7   |   43 / 135  | 1      | 0x40    | ✔️    | **Fine pitch** <br/>Range: -64 - +63<br/>Partial pitch correction in cents.  |
-|   8   |   44 / 136  | 1      | 0x00    | ❌    | **Random Pitch Depth**<br/>Range: 0 - 100<br/>Random pitch that is calculated at the _note on_ event and constant for the duration of the note. 0 indicates no random pitch adjustment. Exact function is difficult to measure precisely, but is most likely linear ±x cent. A value of 100 seems to create pitch variation between -1 and +1 semitone (100 cents). Values larger than 100 (up to 0xff) seems to calculate larger pitch variations, but are always capped at ±1 semitone. This is quite different than most Roland synths that have a scale from 0 to 1200 cents for this parameter.    |
+|   8   |   44 / 136  | 1      | 0x00    | ❎    | **Random Pitch Depth**<br/>Range: 0 - 100<br/>Random pitch that is calculated at the _note on_ event and constant for the duration of the note. 0 indicates no random pitch adjustment. Exact function is difficult to measure precisely, but is most likely linear ±x cent. A value of 100 seems to create pitch variation between -1 and +1 semitone (100 cents). Values larger than 100 (up to 0xff) seems to calculate larger pitch variations, but are always capped at ±1 semitone. This is quite different than most Roland synths that have a scale from 0 to 1200 cents for this parameter.    |
 |   9   |   45 / 137  | 1      | 0x4a    | ✔️    | **Pitch Key Follow** <br/>Range: -10 - 0 <br/>A value of 0 gives a natural pitch adjustment with changing note frequencies, while the more negative the pitch key follow the less will the partial pitch scale / follow note frequencies. With a value of -10 there is no change in partial pitch between different keys. |
 |  10   |   46 / 138  | 1      | 0x00    | ❎    | **LFO1 Pitch Depth**<br/>Range: 0 - 127?<br/>Specifies how much the LFO1 will affect pitch. The parameter has an unknown function and emusc is currently using a crude linear approximation: value * 0.0011. <br/>Note: There are 8-bit values in the ROM indicating that the MSB is some kind of flag. |
 |  11   |   47 / 139  | 1      | 0x00    | ❎    | **LFO2 Pitch Depth**<br/>Range: 0 - 127?<br/>Specifies how much the LFO2 will affect pitch. The parameter is expected to have the same function as LFO1 Pitch Depth.  |
@@ -115,7 +115,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  54   |   90 / 182  | 1      | 0x00    | N/A   | _Unused_           |
 |  55   |   91 / 183  | 1      | 0x40    | ❌    | Unknown          |
 |  56   |   92 / 184  | 1      | 0x40    | ❌    | Unknown          |
-|  57   |   93 / 185  | 1      | 0x40    | ❌    | Velocity offset? |
+|  57   |   93 / 185  | 1      | 0x40    | ❌    | **TVF Cutoff Velocity Sensitivity**<br/>Range: -64 - +63<br/>Changes TVF cutoff frequency based on key velocity. Function is WIP |
 |  58   |   94 / 186  | 1      | 0x40    | ❌    | Unknown          |
 |  59   |   95 / 187  | 1      | 0x40    | ❌    | Unknown          |
 |  60   |   96 / 188  | 1      | 0x00    | ❌    | Breath noise?    |
@@ -139,12 +139,12 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  78   |  114 / 206  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P5** <br/>Range: 1 - 127 <br/>See P1 above. |
 |  79   |  115 / 207  | 1      | 0x00    | ❌    | Note high?  |
 |  80   |  116 / 208  | 1      | 0x00    | ❌    | Note low?   |
-|  81   |  117 / 209  | 1      | 0x00    | ❌    | Unknown     |
-|  82   |  118 / 210  | 1      | 0x00    | ❌    | Unknown     |
-|  83   |  119 / 211  | 1      | 0x40    | ❌    | TVA key follow P1-P3?   |
-|  84   |  120 / 212  | 1      | 0x40    | ❌    | TVA key follow Release? |
-|  85   |  121 / 213  | 1      | 0x40    | ❌    | Unknown     |
-|  86   |  122 / 214  | 1      | 0x40    | ❌    | Unknown     |
+|  81   |  117 / 209  | 1      | 0x00    | ❌    | Unknown<br/>Range: 0 - 2? Audible changes all the way to 127<br/>High value -> shorter TVA release on very low freq, similar time on C3, longer TVA total for C4 -> (but similar for C8/9?   Maybe 81 & 82 are connected? one is freq, one is func? In Original ROM always equal to next byte parameter. WIP |
+|  82   |  118 / 210  | 1      | 0x00    | ❌    | TVA Extend Release Time?<br/>Range: 0 - 2? 5?<br/> Gives shorter or longer release times. Maybe referring to some kind of TVA release time curves? In original ROM always similar to previous byte parameter. WIP    |
+|  83   |  119 / 211  | 1      | 0x40    | ❌    | TVA key follow P1-P3?<br/>Range: -64 - +63?<br/> WIP  |
+|  84   |  120 / 212  | 1      | 0x40    | ❌    | TVA Decay length?<br/>Range: -40 - +40<br/> TVA key follow Release? Notable shorter decay on low freq. WIP |
+|  85   |  121 / 213  | 1      | 0x40    | ❌    | **TVA Envelope Attack Duration Velocity Sensitivity**<br/>Range: -24 - +24<br/>Higher values gives shorter TVA attack phase duration based on key velocity. Function not known yet. |
+|  86   |  122 / 214  | 1      | 0x40    | ❌    | **TVA Envelope Release Duration Velocity Sensitivity**<br/>Range: -24 - +24<br/>Higher values gives shorter TVA release phase duration based on key velocity. Function not known yet. |
 |  87   |  123 / 215  | 1      | 0x00    | N/A   | Unused      |
 
 > [!NOTE]
