@@ -88,7 +88,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  27   |   63 / 155  | 1      | 0x00    | N/A   | _Unused_          |
 |  28   |   64 / 156  | 1      | 0x40    | ❌    | Unknown         |
 |  29   |   65 / 157  | 1      | 0x40    | ❌    | Unknown         |
-|  30   |   66 / 158  | 1      | 0x40    | ❌    | ?Pitch factor? <br/>Range: -10? - +10?<br/>Negative values invert pitch changes over time. A negative value of 11 results in static pitch for the entire time of the partial. This setting is controlling the pitch envelope somehow. Unable to notice any difference in audio with positive values so far. |
+|  30   |   66 / 158  | 1      | 0x40    | ❌    | Pitch Envelope Velocity Sensitivity?<br/>Range: -64 - +64?<br/>Positive values with low velocity => pitch envelope is almost cancelled out. High positive values flattens out pitch envelope even at full velocity. Value of 0 gives the same pitch envelope independent of velocity => no effect. Negative values seems to invert the pitch envelope somehow. A negative value of 11 results in static pitch for the entire time of the partial independent of velocity. WIP |
 |  31   |   67 / 159  | 1      | 0x40    | ❌    | Unknown         |
 |  32   |   68 / 160  | 1      | 0x00    | ❌    | Bend pitch      |
 |  33   |   69 / 161  | 1      | 0x00    | ❎    | **TVF Cutoff Frequency**<br/>Range: 0 - 127<br/>The cutoff frequency of the 2nd. order low-pass filter applied to all partials. This is applied independently of the filter envelope(?). The exact function translating values into frequencies is not known and WIP. |
@@ -114,8 +114,8 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  53   |   89 / 181  | 1      | 0x00    | ❌    | Fr Horn 1?       |
 |  54   |   90 / 182  | 1      | 0x00    | N/A   | _Unused_           |
 |  55   |   91 / 183  | 1      | 0x40    | ❌    | Unknown          |
-|  56   |   92 / 184  | 1      | 0x40    | ❌    | Unknown          |
-|  57   |   93 / 185  | 1      | 0x40    | ❌    | **TVF Cutoff Velocity Sensitivity**<br/>Range: -64 - +63<br/>Changes TVF cutoff frequency based on key velocity. Function is WIP |
+|  56   |   92 / 184  | 1      | 0x40    | ❌    | Unknown |
+|  57   |   93 / 185  | 1      | 0x40    | ❌    | **TVF Cutoff Velocity Sensitivity**<br/>Range: -64 - +63<br/>Changes TVF cutoff frequency based on key velocity. Stronger effect the lower the key velocity is, and no effect when velocity = 127.  Function is WIP |
 |  58   |   94 / 186  | 1      | 0x40    | ❌    | Unknown          |
 |  59   |   95 / 187  | 1      | 0x40    | ❌    | Unknown          |
 |  60   |   96 / 188  | 1      | 0x00    | ❌    | Breath noise?    |
@@ -142,7 +142,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  81   |  117 / 209  | 1      | 0x00    | ❌    | Unknown<br/>Range: 0 - 2? Audible changes all the way to 127<br/>High value -> shorter TVA release on very low freq, similar time on C3, longer TVA total for C4 -> (but similar for C8/9?   Maybe 81 & 82 are connected? one is freq, one is func? In Original ROM always equal to next byte parameter. WIP |
 |  82   |  118 / 210  | 1      | 0x00    | ❌    | TVA Extend Release Time?<br/>Range: 0 - 2? 5?<br/> Gives shorter or longer release times. Maybe referring to some kind of TVA release time curves? In original ROM always similar to previous byte parameter. WIP    |
 |  83   |  119 / 211  | 1      | 0x40    | ❌    | TVA key follow P1-P3?<br/>Range: -64 - +63?<br/> WIP  |
-|  84   |  120 / 212  | 1      | 0x40    | ❌    | TVA Decay length?<br/>Range: -40 - +40<br/> TVA key follow Release? Notable shorter decay on low freq. WIP |
+|  84   |  120 / 212  | 1      | 0x40    | ❌    | TVA Envelope Time Key Follow Decay variation?<br/>Range: -40 - +40<br/>0 makes all keys / frequencies "equally" long. Negative values gives shorter envelope times for TVA release phase for low and high frequencies, while center frequencies (around C4) gets longer duration. Positive values gives opposite effect. Very similar to TVA Envelope Time Key Follow, but seems to have a V shape instead of the common / or \\. WIP |
 |  85   |  121 / 213  | 1      | 0x40    | ❌    | **TVA Envelope Attack Duration Velocity Sensitivity**<br/>Range: -24 - +24<br/>Higher values gives shorter TVA attack phase duration based on key velocity. Function not known yet. |
 |  86   |  122 / 214  | 1      | 0x40    | ❌    | **TVA Envelope Release Duration Velocity Sensitivity**<br/>Range: -24 - +24<br/>Higher values gives shorter TVA release phase duration based on key velocity. Function not known yet. |
 |  87   |  123 / 215  | 1      | 0x00    | N/A   | Unused      |
