@@ -128,23 +128,23 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  67   |  103 / 195  | 1      | 0x40    | ❌    | **Bias Level** <br/>Range: -20 - +20<br/>A value of 0 makes no effect. Negative values results in gradually lower volume level for notes of higher frequencies than _Bias Position_, while positive values gives similar effect just on notes of lower frequencies than _Bias Position_ |
 |  68   |  104 / 196  | 1      | 0x00    | ❎    | **LFO1 TVA Depth** <br/>Range: 1 - 64? <br/> Specifies how much the LFO1 will affect level. Exact function is unknown, but a sample multiplication of "value / 100" seems to give a pretty good approximation. |
 |  69   |  105 / 197  | 1      | 0x00    | ❎    | **LFO2 TVA Depth** <br/>Range: 1 - 64? <br/> Specifies how much the LFO2 will affect level. For details, see _LFO1 TVA Depth_ above.   |
-|  70   |  106 / 198  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P1** <br/>Range: 1 - 127 |
-|  71   |  107 / 199  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P2** <br/>Range: 1 - 127 |
-|  72   |  108 / 200  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P3** <br/>Range: 1 - 127 |
-|  73   |  109 / 201  | 1      | 0x7F    | ✔️    | **TVA Envelope Level P4** <br/>Range: 1 - 127 |
-|  74   |  110 / 202  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P1** <br/>Uses [LUT](https://github.com/skjelten/emusc/wiki/SC%E2%80%9055-Control-ROM#lookup-tables-luts) internally, but EmuSC is currently using a function to convert to seconds |
-|  75   |  111 / 203  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P2** <br/>Range: 1 - 127 <br/>See P1 above. |
-|  76   |  112 / 204  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P3** <br/>Range: 1 - 127 <br/>See P1 above. |
-|  77   |  113 / 205  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P4** <br/>Range: 1 - 127 <br/>See P1 above. |
-|  78   |  114 / 206  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P5** <br/>Range: 1 - 127 <br/>See P1 above. |
+|  70   |  106 / 198  | 1      | 0x00    | ✔️    | **TVA Envelope Level P1** <br/> Range: 0 - 127 <br/> Volume level for 1st attack phase. |
+|  71   |  107 / 199  | 1      | 0x00    | ✔️    | **TVA Envelope Level P2** <br/> Range: 0 - 127 <br/> Volume level for 2nd attack phase. |
+|  72   |  108 / 200  | 1      | 0x00    | ✔️    | **TVA Envelope Level P3** <br/> Range: 0 - 127 <br/> Volume level for 1st decay phase. |
+|  73   |  109 / 201  | 1      | 0x00    | ✔️    | **TVA Envelope Level P4** <br/> Range: 0 - 127 <br/> Volume level for 2nd decay phase. If this is non-zero, there will be a sustained tone at this level after P4 is complete and until key release. |
+|  74   |  110 / 202  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P1** <br/> Range: 0 - 255 <br/> Time duration for 1st attack phase. The MSB specify the transition curve <br/> 0 => Exponential curve <br/> 1 => Linear curve <br/> Remaining 7 bit describes the time; see __Pitch Envelope Duration P1__ for function description. |
+|  75   |  111 / 203  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P2** <br/> Range: 0 - 255 <br/> Time duration for 2nd attack phase.  See P1 above. |
+|  76   |  112 / 204  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P3** <br/> Range: 0 - 255 <br/> Time duration for 1st decay phase.  See P1 above. |
+|  77   |  113 / 205  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P4** <br/> Range: 0 - 255 <br/> Time duration for 2nd decay phase.  See P1 above. |
+|  78   |  114 / 206  | 1      | 0x00    | ✔️    | **TVA Envelope Duration P5** <br/> Range: 0 - 255 <br/> Time duration for release phase.  See P1 above. |
 |  79   |  115 / 207  | 1      | 0x00    | ❌    | Note high?  |
 |  80   |  116 / 208  | 1      | 0x00    | ❌    | Note low?   |
 |  81   |  117 / 209  | 1      | 0x00    | ❌    | Unknown<br/>Range: 0 - 2? Audible changes all the way to 127<br/>High value -> shorter TVA release on very low freq, similar time on C3, longer TVA total for C4 -> (but similar for C8/9?   Maybe 81 & 82 are connected? one is freq, one is func? In Original ROM always equal to next byte parameter. WIP |
 |  82   |  118 / 210  | 1      | 0x00    | ❌    | TVA Extend Release Time?<br/>Range: 0 - 2? 5?<br/> Gives shorter or longer release times. Maybe referring to some kind of TVA release time curves? In original ROM always similar to previous byte parameter. WIP    |
-|  83   |  119 / 211  | 1      | 0x40    | ❌    | TVA key follow P1-P3?<br/>Range: -64 - +63?<br/> WIP  |
+|  83   |  119 / 211  | 1      | 0x40    | ❌    | **TVA Envelope Time Key Follow**<br/>Range: -20 - +20<br/>Defines how much the TVA envelope duration (all phases) shall be adjusted based on key frequency. Positive values makes notes with key < C4 have shorter TVA envelope duration, while keys > C4 have longer duration. Negative values has the inverted effect. Function unknown. WIP  |
 |  84   |  120 / 212  | 1      | 0x40    | ❌    | TVA Envelope Time Key Follow Decay variation?<br/>Range: -40 - +40<br/>0 makes all keys / frequencies "equally" long. Negative values gives shorter envelope times for TVA release phase for low and high frequencies, while center frequencies (around C4) gets longer duration. Positive values gives opposite effect. Very similar to TVA Envelope Time Key Follow, but seems to have a V shape instead of the common / or \\. WIP |
-|  85   |  121 / 213  | 1      | 0x40    | ❌    | **TVA Envelope Attack Duration Velocity Sensitivity**<br/>Range: -24 - +24<br/>Higher values gives shorter TVA attack phase duration based on key velocity. Function not known yet. |
-|  86   |  122 / 214  | 1      | 0x40    | ❌    | **TVA Envelope Release Duration Velocity Sensitivity**<br/>Range: -24 - +24<br/>Higher values gives shorter TVA release phase duration based on key velocity. Function not known yet. |
+|  85   |  121 / 213  | 1      | 0x40    | ❌    | **TVA Envelope Attack Time Velocity Sensitivity**<br/>Range: -24 - +24<br/>Higher values gives shorter TVA attack phase duration based on key velocity. Function not known yet. |
+|  86   |  122 / 214  | 1      | 0x40    | ❌    | **TVA Envelope Release Time Velocity Sensitivity**<br/>Range: -24 - +24<br/>Higher values gives shorter TVA release phase duration based on key velocity. Function not known yet. |
 |  87   |  123 / 215  | 1      | 0x00    | N/A   | Unused      |
 
 > [!NOTE]
