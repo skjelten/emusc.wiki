@@ -16,10 +16,10 @@ The status tables below lists the current status on the different parts of the p
 | Resampling / pitch corrections       | ✔️ (NN, linear and cubic) |
 | Pitch envelope                       | ✔️     |
 | Filter envelope (TVF)                | ❎ Initial implementation in place, but lacks full understanding of partial definition for filter envelopes |
-| Volume envelope (TVA)                | ❎ Mostly done, is missing key follow adjustments |
+| Volume envelope (TVA)                | ❎ Mostly done, is missing key follow time adjustments and some velocity sensitivity parameters |
 | MIDI CC messages                     | ❎ Mostly implemented, missing AfterTouch++ |
 | MIDI SysEx messages                  | ❎ All SysEx related to setting internal states are supported, but are missing LCD display messages and all send requests |
-| LFO 1 / 2 generation                 | ❎ Basic LFO generation and partial definition in place, missing fade-in/out and all LFO2 ROM definitions |
+| LFO 1 / 2 generation                 | ✔️ LFO1 and LFO2 definitions are mostly known and implemented |
 | Tremolo                              | ✔️       |
 | Vibrato                              | ✔️       |
 | Static filtering (inst. without TVF) | ❎ Code exists, but filter configuration based on ROM definitions needs refinement |
