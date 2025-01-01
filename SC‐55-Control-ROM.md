@@ -116,8 +116,8 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  55   |   91 / 183  | 1      | 0x40    | ❌    | Unknown          |
 |  56   |   92 / 184  | 1      | 0x40    | ❌    | Unknown |
 |  57   |   93 / 185  | 1      | 0x40    | ❌    | **TVF Cutoff Velocity Sensitivity**<br/>Range: -64 - +63<br/>Changes TVF cutoff frequency based on key velocity. Stronger effect the lower the key velocity is, and no effect when velocity = 127.  Function is WIP |
-|  58   |   94 / 186  | 1      | 0x40    | ❌    | Unknown          |
-|  59   |   95 / 187  | 1      | 0x40    | ❌    | Unknown          |
+|  58   |   94 / 186  | 1      | 0x40    | ❌    | **TVF Envelope Time Velocity Sensitivity T1-T2**<br/>Range: -10 - +10<br/>Defines changes in time for the attack phases (T1-T2) for the TVF envelope based on key velocity. Positive parameter value and lower velocity gives longer envelope times. Negative parameter values has the opposite effect. Function unknown. |
+|  59   |   95 / 187  | 1      | 0x40    | ❌    | **TVF Envelope Time Velocity Sensitivity T3-T4**<br/>Range: -10 - +10<br/>Same as _TVF Envelope Time Velocity Sensitivity T1-T2_ above, but for the decay phases (T3-T4) of the TVF envelope.     |
 |  60   |   96 / 188  | 1      | 0x00    | ❌    | Breath noise?    |
 |  61   |   97 / 189  | 1      | 0x00    | N/A   | _Unused_           |
 |  62   |   98 / 190  | 1      | 0x00    | ❌    | Pressure sensitivity (A) |
