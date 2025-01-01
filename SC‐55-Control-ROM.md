@@ -113,8 +113,8 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  52   |   88 / 180  | 1      | 0x00    | ❌    | Space voice?     |
 |  53   |   89 / 181  | 1      | 0x00    | ❌    | Fr Horn 1?       |
 |  54   |   90 / 182  | 1      | 0x00    | N/A   | _Unused_           |
-|  55   |   91 / 183  | 1      | 0x40    | ❌    | Unknown          |
-|  56   |   92 / 184  | 1      | 0x40    | ❌    | Unknown |
+|  55   |   91 / 183  | 1      | 0x40    | ❌    | **TVF Envelope Time Key Follow T1-T4**<br/>Range: -20 - +20<br/>Defines how much the TVF envelope duration for attack and decays phases (T1 - T4) are adjusted based on key / frequency. Positive values makes notes with key < C4 have shorter TVF envelope duration, while keys > C4 have longer duration. Negative values have the inverted effect. Function unknown, but quite possibly the same as for _TVA Envelope Time Follow T1-T4_ (to be verified). |
+|  56   |   92 / 184  | 1      | 0x40    | ❌    | **TVF Envelope Time Key Follow T5**<br/>Range: -20 - +20<br/>Same as _TVF Envelope Time Key Follow T1-T4_ above, but for the TVF release phase. |
 |  57   |   93 / 185  | 1      | 0x40    | ❌    | **TVF Cutoff Velocity Sensitivity**<br/>Range: -64 - +63<br/>Changes TVF cutoff frequency based on key velocity. Stronger effect the lower the key velocity is, and no effect when velocity = 127.  Function is WIP |
 |  58   |   94 / 186  | 1      | 0x40    | ❌    | **TVF Envelope Time Velocity Sensitivity T1-T2**<br/>Range: -10 - +10<br/>Defines changes in time for the attack phases (T1-T2) for the TVF envelope based on key velocity. Positive parameter value and lower velocity gives longer envelope times. Negative parameter values has the opposite effect. Function unknown. |
 |  59   |   95 / 187  | 1      | 0x40    | ❌    | **TVF Envelope Time Velocity Sensitivity T3-T4**<br/>Range: -10 - +10<br/>Same as _TVF Envelope Time Velocity Sensitivity T1-T2_ above, but for the decay phases (T3-T4) of the TVF envelope.     |
