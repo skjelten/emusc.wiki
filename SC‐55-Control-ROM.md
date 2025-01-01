@@ -95,7 +95,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  34   |   70 / 162  | 1      | 0x00    | ❎    | **TVF Resonance**<br/>Range: 0 - 127<br/>The resonance (Q) of the low-pass filter. The exact function translating values into Q-values is not known and WIP. |
 |  35   |   71 / 163  | 1      | 0x03    | ❌    | Low velocity clearer. If 0 then Level Key Follow work as described in 73 / 165. If != 0, then Level Key Follow is disabled. |
 |  36   |   72 / 164  | 1      | 0x00    | ❌    | Flags?          |
-|  37   |   73 / 165  | 1      | 0x40    | ❌    | Level Key Follow. Affects keys above C4. Positive number increases volume, negative decreases volume.  |
+|  37   |   73 / 165  | 1      | 0x40    | ❌    | **TVF Cutoff Frequency Key Follow**<br/>Range: -20 - +20<br/>Changes to TVF cutoff filter frequency based on note value. Negative parameter values increases the cutoff frequency for keys < C4, while decreasing the cutoff frequency for keys > C4. Positive parameter values have the opposite effect. Function: f(p) = p/10 * ((key - 60) / 12), where f(p) is the amount of change to the _TVF Cutoff Frequency_ in octaves.  |
 |  38   |   74 / 166  | 1      | 0x00    | ❎    | **LFO1 TVF Depth**<br/>Range: 1 - 127<br/> Specifies how much the LFO1 will affect the cutoff filter frequency. Exact function is currently unknown.  |
 |  39   |   75 / 167  | 1      | 0x00    | ❎    | **LFO2 TVF Depth**<br/>Range: 1 - 127<br/> Specifies how much the LFO2 will affect the cutoff filter frequency. See description of _LFO1 TVF Depth_ above.    |
 |  40   |   76 / 168  | 1      | 0x00    | ❎    | **TVF Envelope Level Initial**<br/>Range: 1 - 127<br/>Factor of the effect of envelope values. |
