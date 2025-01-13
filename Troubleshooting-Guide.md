@@ -8,11 +8,11 @@ This is usually caused by a device configuration that for some reason is not wor
 
 If EmuSC is running normally you can do change this setting in the Preferences dialog -> **General Settings**. If you are unable to use the preferences dialog for some reason you can start EmuSC from the command line with an extra parameter:
 
-`./emusc --power-off`  (Linux & macOS)
+`./emusc --power off`  (Linux & macOS)
 
 or 
 
-`emusc.exe --power-off`   (Windows)
+`emusc.exe --power off`   (Windows)
 
 If you are unable to run EmuSC from the command line another option is to edit the configuration file directly. See below for a general description for how to edit the configuration file manually. Then search for the key in _[Synth]\auto_power_on_ and set value to _false_.
 
