@@ -7,6 +7,7 @@
 * [[Troubleshooting Guide]]
 
 #### For Developers
+* [SC-55 Overview](SC‐55-Overview)
 * [SC-55 Control ROM](SC‐55-Control-ROM)
 * [SC-55 / SC-55mkII PCM ROMs](SC%E2%80%9055-PCM-ROMs)
 * [[Reverse engineering]]
