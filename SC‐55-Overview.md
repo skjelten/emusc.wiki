@@ -2,7 +2,7 @@
 NOTE: This page is work in progress. Please just ignore it for now.
 
 # Parts
-The original SC-55 line has support for playing 16 different instruments simultaneously. Roland called this Parts and each Part has individual settings for:
+The original SC-55 line has support for playing 16 different instruments simultaneously. Roland called this Parts and each Part defaults to each of the 16 MIDI channels in the General MIDI standard. Each Part has it's own settings for a number of parameters, such as e.g.:
  * Instrument
  * Volume level
  * Pan
@@ -10,11 +10,15 @@ The original SC-55 line has support for playing 16 different instruments simulta
  * Chorus
  * Key shift
  * Midi channel
- * .. and a number of other settings. See ...
- 
- From the introduction of the SC-88 the Sound Canvas has support for 32 parts.
 
+The SC-55 have max polyphony of 24 voices (the SC-55mkII supports 28 voices). This means that it will at maximum support 24 (or 28 for the SC-55mkII) notes at the same time. And this number will be reduced for notes of instruments using two partials (see below). The correct maximum number of simultaneous notes for the SC-55 is therefore between 12 and 24 (or 14 and 28 for the mkII), depending on the instruments being used.
 
+In addition to these Parts and their parameters, the SC-55 have a number of system parameters that affects all parts equally, such as e.g.:
+ * Master level
+ * Master pan
+ * Master key shift
+
+Each of the Parts have an instrument selected which generate a certain audio when notes are played. Each instrument is defined by a number of parameters, and the biggest parameter group is called a Partial. Each instrument have either one or two Partial definitions. On top of this the Instrument sound is affected by LFOs, PCM data, filters, audio level, three envelopes and finally the system effects. See Fig. 1 for an illustration of the system before the system effect.
 
 ```
                      ┌─────────┐   ┌─────────┐            
@@ -38,35 +42,38 @@ Partial 2   └───────┘ │  └───────┘ |  └�
    Fig. 1: System overview
 ```
 
+Note that the SC-88 and newer models of the Sound Canvas have support for 32 Parts, but this was never the case for the SC-55 models.
+
+
 # LFOs
 
-The SoundCanvas line have 2 independent LFOs (Low Frequency Oscillators) for audio modulation. LFO 1 defined in the instrument definition and affects both partials, while LFO2 is defined inside the partial definition and only affect the local partial. It is therefore possible to have up to 3 LFOs per instrument if the instrument have 2 partials and both utilize the LFO2.
+The Sound Canvas line have 2 independent LFOs (Low Frequency Oscillators) for audio modulation. LFO 1 defined in the instrument definition and affects both partials, while LFO2 is defined inside the partial definition and only affect the local partial. It is therefore possible to have up to 3 LFOs per instrument if the instrument have 2 partials and both utilize the LFO2.
 
 Each LFO, have 4 basic parameters:
  * Waveform
  * Rate
- * Dealy
+ * Delay
  * Fade
 
-In addition, all LFOs definitionas also have 3 accompanying depth parameters:
+In addition, all LFOs definitions also have three accompanying depth parameters:
  * Pitch depth (vibrato)
  * TVF depth (wah-wah)
  * TVA depth (tremolo)
 
 
 # Pitch
-The first processing stage after reading the PCM data from the ROM files is the pitch adjustment. The following pitch paramteters must be considered:
+The first processing stage after reading the PCM data from the ROM files is the pitch adjustment. The following pitch parameters must be considered:
 
  * Fine pitch (cents) from partial definition
  * Master pitch
- * In hz
+ * In Hz
  * part pitch?
  * Pitch Key Follow : in partial definition
  * 
 
 
 # Filter (TVF)
-Second processing stage is filtering, known as "Time Variant Filter" (TVF). The Sound Canvas uses low pass or high pass filtering in this stage, even though all official documentation only mentiones low pass filtering. The filters are both biquad 2nd. order filters with a cutoff slope of 12 dB/octave.
+Second processing stage is filtering, known as "Time Variant Filter" (TVF). The Sound Canvas uses low pass or high pass filtering in this stage, even though all official documentation only mentions low pass filtering. The filters are both bi-quad 2nd. order filters with a cutoff slope of 12 dB/octave.
 
 Filtering is defined per partial (P35) and can be either:
  * Turned off
@@ -91,7 +98,7 @@ A summary of all partial parameters affecting TVA (excluding envelope parameters
  * Pxx: 
 
 # Envelopes
-The Sound Canvas line uses a 5 phase envelope with 2 attack phases, 2 decay pahses + sustain, and release. In the official documentation this is just referred to as a standard ADSR envelope.
+The Sound Canvas line uses a 5 phase envelope with 2 attack phases, 2 decay phases + sustain, and release. In the official documentation this is just referred to as a standard ADSR envelope.
 
 Envelopes are defined in the partial definitions so that each partial have independent envelopes. Pitch, TVF and TVA all use the same envelope system, even though only the TVA envelope is required and always defined for every partial.
 
@@ -99,7 +106,7 @@ Envelopes are defined in the partial definitions so that each partial have indep
 The pitch envelope is adjusting the existing pitch over time. Pitch can be both higher or lower than the inital state.
 
 Pitch envelope definition has 1 multiplier, 5 level (L1 - L5) and 5 time (T1 - T5) parameters:
- * Multiplier paramter is factor used for all level calculations
+ * Multiplier parameter is factor used for all level calculations
  * L0, L1 and L2 combined with T1 and T2 defines attack phases
  * L3 and L4 combined with T3 and T4 defines decay phases
  * L4 is also the sustain level
@@ -135,7 +142,7 @@ A list of all partial parameters affecting pitch envelope:
 The TVF envelope is a differential envelope meaning that the envelope output is a modifier for the cutoff frequency of the static filter definition.
 
 TVF envelope definition has 1 init (factor), 5 level (L1 - L5) and 5 time (T1 - T5) parameters:
- * Init paramter is multiplication factor used for all level calculations
+ * Init parameter is multiplication factor used for all level calculations
  * L0, L1 and L2 combined with T1 and T2 defines attack phases
  * L3 and L4 combined with T3 and T4 defines decay phases
  * L4 ≠ 0 => sustain level
@@ -204,7 +211,12 @@ A summary of all partial parameters affecting TVA envelope:
 
 
 # System Effects
-After the pitch / TVF / TVA pipeline is completed for all 16 parts the audio is sent to the System Effects unit; see Fig. 2.
+The SC-55 has support for two system effects:
+ * __Reverb__: Simulates the natural reflections of sound in a space, creating a sense of depth, ambiance, and spatial dimension
+ * __Chorus__: Creates a rich, shimmering effect by duplicating the sound, slightly detuning and delaying the copies, and blending them together to mimic the warmth of multiple instruments playing in unison
+
+The reverb and chorus effects are applied to each part after the pitch -> TVF -> TVA pipeline is completed and right before audio output. The audio signal is first sent to the Chorus unit for processing. The output from Chorus is, if selected, added to the Reverb input for processing. Outputs from the Chorus and Reverb are then added to the original output from the 16 Parts before it is sent to the audio device. See fig. 5 for an illustration of System Effects on the SC-55.
+
 
 ```
         Reverb send level    ┌─────────┐  Reverb level
@@ -223,6 +235,4 @@ Parts │                                                ▼
    Fig. 5: System effects (chorus and reverb) overview
 ```
 
-The audio signal is first sent to the Chorus unit for processing. The output from Chorus is then added to the Reverb input for processing. Output from the Chorus and Reverb is then added to the original output from the 16 Parts before be sent to the speakers.
-
-Both Chorus and Reverb have a number paramters for tuning the effects. See ..
+Note that the SC-88 introduced the additional system effect _Delay_ and a 2-band equalizer, but these are not part of the SC-55 family.
