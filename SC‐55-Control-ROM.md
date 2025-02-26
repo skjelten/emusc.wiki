@@ -88,9 +88,9 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  27   |   63 / 155  | 1      | 0x00    | N/A   | _Unused_          |
 |  28   |   64 / 156  | 1      | 0x40    | ✔️    | **Pitch Envelope Time Key Follow T1-T4** <a name="pitch-envelope-time-key-follow-t1-t4"></a><br/>Range: -20 - +20<br/>Defines how much the pitch envelope duration for attack and decays phases (T1 - T4) are adjusted based on key position. Positive values makes notes with key < 64 have shorter envelope duration, while keys > 64 have longer duration. Negative values have the inverted effect. The time adjustment is found by using the "Time Key Follow Div" and "Time Key Follow" lookup tables in the CPU ROM.   |
 |  29   |   65 / 157  | 1      | 0x40    | ✔️    | **Pitch Envelope Time Key Follow T5**<br/>Range: -20 - +20<br/>Same effect as _Pitch Envelope Time Key Follow T1-T4_ above, but for the release phase. |
-|  30   |   66 / 158  | 1      | 0x40    | ❌    | Pitch Envelope Velocity Sensitivity?<br/>Range: -64 - +64?<br/>Positive values with low velocity => pitch envelope is almost cancelled out. High positive values flattens out pitch envelope even at full velocity. Value of 0 gives the same pitch envelope independent of velocity => no effect. Negative values seems to invert the pitch envelope somehow. A negative value of 11 results in static pitch for the entire time of the partial independent of velocity. WIP |
-|  31   |   67 / 159  | 1      | 0x40    | ❌    | Unknown         |
-|  32   |   68 / 160  | 1      | 0x00    | ❌    | Bend pitch      |
+|  30   |   66 / 158  | 1      | 0x40    | ❌    | Pitch Envelope Velocity Sensitivity?<br/>Range: -10 - +10<br/>Positive values with low velocity => pitch envelope is almost cancelled out. High positive values flattens out pitch envelope even at full velocity. Value of 0 gives the same pitch envelope independent of velocity => no effect. Negative values seems to invert the pitch envelope somehow. A negative value of 11 results in static pitch for the entire time of the partial independent of velocity. WIP |
+|  31   |   67 / 159  | 1      | 0x40    | ❌    | Unknown    <br/>Range: -10 - +10<br/>    |
+|  32   |   68 / 160  | 1      | 0x00    | ❌    | Bend pitch <br/>Range: 0 - +4?<br/>     |
 |  33   |   69 / 161  | 1      | 0x00    | ✔️    | **TVF Base Filter Cutoff Frequency**<br/>Range: 0 - 127<br/>The cutoff frequency of the 2nd. order base filter used for TVF. This is applied independently of the filter envelope. Frequencies are defined in lookup table "TVF Cutoff Freq" in CPU ROM. ROM index is the sum of MIDI keys and output is in Hz. |
 |  34   |   70 / 162  | 1      | 0x00    | ❎    | **TVF Resonance**<br/>Range: 0 - 127<br/>The resonance (Q) of the low-pass filter. The exact function translating values into Q-values is not known and WIP. |
 |  35   |   71 / 163  | 1      | 0x03    | ✔️    | **TVF Filter Type**<br/>Range: -3 - 0<br/>Controls the characteristics of the TVF filter:<br/> &nbsp; -3 => Low pass filter<br/> &nbsp; -2 => High pass filter<br/> &nbsp; -1 => _Unused_<br/> &nbsp; 0 => No filter used |
@@ -110,22 +110,22 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  49   |   85 / 177  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P4**<br/>Range: 1 - 127<br/> Same as for TVA. |
 |  50   |   86 / 178  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P5**<br/>Range: 1 - 127<br/> Same as for TVA. |
 |  51   |   87 / 179  | 1      | 0x40    | N/A   | _Unused_           |
-|  52   |   88 / 180  | 1      | 0x00    | ❌    | Space voice?     |
-|  53   |   89 / 181  | 1      | 0x00    | ❌    | Fr Horn 1?       |
+|  52   |   88 / 180  | 1      | 0x00    | ❌    | Space voice? <br/>Range: 0 - +10<br/>    |
+|  53   |   89 / 181  | 1      | 0x00    | ❌    | Fr Horn 1?   <br/>Range: 0 or 1?<br/>    |
 |  54   |   90 / 182  | 1      | 0x00    | N/A   | _Unused_           |
 |  55   |   91 / 183  | 1      | 0x40    | ✔️    | **TVF Envelope Time Key Follow T1-T4**<br/>Range: -20 - +20<br/>Defines how much the TVF envelope duration for attack and decays phases (T1 - T4) are adjusted based on key position. See [Pitch Envelope Time Key Follow T1-T4](#pitch-envelope-time-key-follow-t1-t4) for more information. |
 |  56   |   92 / 184  | 1      | 0x40    | ✔️    | **TVF Envelope Time Key Follow T5**<br/>Range: -20 - +20<br/>Same as _TVF Envelope Time Key Follow T1-T4_ above, but for the release phase. |
 |  57   |   93 / 185  | 1      | 0x40    | ❌    | **TVF Cutoff Velocity Sensitivity**<br/>Range: -64 - +63<br/>Changes TVF cutoff frequency based on key velocity. Stronger effect the lower the key velocity is, and no effect when velocity = 127.  Function is WIP |
 |  58   |   94 / 186  | 1      | 0x40    | ❌    | **TVF Envelope Time Velocity Sensitivity T1-T2**<br/>Range: -10 - +10<br/>Defines changes in time for the attack phases (T1-T2) for the TVF envelope based on key velocity. Positive parameter value and lower velocity gives longer envelope times. Negative parameter values has the opposite effect. Function unknown. |
 |  59   |   95 / 187  | 1      | 0x40    | ❌    | **TVF Envelope Time Velocity Sensitivity T3-T4**<br/>Range: -10 - +10<br/>Same as _TVF Envelope Time Velocity Sensitivity T1-T2_ above, but for the decay phases (T3-T4) of the TVF envelope.     |
-|  60   |   96 / 188  | 1      | 0x00    | ❌    | Breath noise?    |
+|  60   |   96 / 188  | 1      | 0x00    | ❌    | Breath noise?  <br/>Range: 0 or 1<br/> A flag to turn on/off a feature? |
 |  61   |   97 / 189  | 1      | 0x00    | N/A   | _Unused_           |
-|  62   |   98 / 190  | 1      | 0x00    | ❌    | Pressure sensitivity (A) |
+|  62   |   98 / 190  | 1      | 0x00    | ❌    | Pressure sensitivity (A) <br/>Range: 0 - +100?<br/> |
 |  63   |   99 / 191  | 1      | 0x7F    | N/A   | _Unused_          |
 |  64   |  100 / 192  | 1      | 0x7F    | N/A   | _Unused_           |
 |  65   |  101 / 193  | 1      | 0x00    | ✔️    | **Volume attenuation** <br/>Range: 1 - 127 <br/>Defines volume attenuation for this partial. The range has the same attenuation level function as all other volume attenuations, see _Volume Attenuation_ in _Instrument Parameters_ for more information. |
-|  66   |  102 / 194  | 1      | 0x00    | ❌    | **Bias Position** <br/>Range: 0 - 2<br/> &nbsp; 0 => bias centered on note #60(C4)<br/> &nbsp; 1 => bias centered on note #0(or nearby)<br/> &nbsp; 2 => bias centered on note #120(C9)(or nearby)   |
-|  67   |  103 / 195  | 1      | 0x40    | ❌    | **Bias Level** <br/>Range: -20 - +20<br/>A value of 0 makes no effect. Negative values results in gradually lower volume level for notes of higher frequencies than _Bias Position_, while positive values gives similar effect just on notes of lower frequencies than _Bias Position_ |
+|  66   |  102 / 194  | 1      | 0x00    | ❌    | **TVA Bias Point** <br/>Range: 0 - 2<br/>TVA bias on the Sound Canvas is somewhat simpler than on later models. This parameter sets the key position where volume starts to change:<br/> &nbsp; 0 => Bias centered around key #64<br/> &nbsp; 1 => Bias starts on key #85 (bias only on keys >= #85)<br/> &nbsp; 2 => Static Bias equal for all keys |
+|  67   |  103 / 195  | 1      | 0x40    | ❌    | **TVA Bias Level** <br/>Range: -20 - +20<br/>The rate of change in TVA volume following the distance from _TVA Bias Point_. A value of 0 makes no effect and basically turns the TVA bias feature off. The TVABias lookup table is used for calculating the volume effect.  |
 |  68   |  104 / 196  | 1      | 0x00    | ✔️    | **LFO1 TVA Depth** <br/>Range: 0 - 127, 128 - 255 <br/>Specifies how much the LFO1 will affect volume level.<br/> &nbsp; 7 LSB => Amount of modulation. <br/> &nbsp; 1 MSB => LFO value to be inverted if true.<br/> |
 |  69   |  105 / 197  | 1      | 0x00    | ✔️    | **LFO2 TVA Depth** <br/>Range: 0 - 127, 128 - 255<br/> Specifies how much the LFO2 will affect level. For details, see _LFO1 TVA Depth_ above.   |
 |  70   |  106 / 198  | 1      | 0x00    | ✔️    | **TVA Envelope Level P1** <br/> Range: 0 - 127 <br/> Volume level for 1st attack phase. |
@@ -137,8 +137,8 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  76   |  112 / 204  | 1      | 0x00    | ✔️    | **TVA Envelope Duration T3** <br/> Range: 0 - 255 <br/> Time duration for 1st decay phase.  See P1 above. |
 |  77   |  113 / 205  | 1      | 0x00    | ✔️    | **TVA Envelope Duration T4** <br/> Range: 0 - 255 <br/> Time duration for 2nd decay phase.  See P1 above. |
 |  78   |  114 / 206  | 1      | 0x00    | ✔️    | **TVA Envelope Duration T5** <br/> Range: 0 - 255 <br/> Time duration for release phase.  See P1 above. |
-|  79   |  115 / 207  | 1      | 0x00    | ❌    | Note high?  |
-|  80   |  116 / 208  | 1      | 0x00    | ❌    | Note low?   |
+|  79   |  115 / 207  | 1      | 0x00    | ❌    | Note high? <br/> Range: 0 - 127 <br/> |
+|  80   |  116 / 208  | 1      | 0x00    | ❌    | Note low? <br/> Range: 0 - 127 <br/>  |
 |  81   |  117 / 209  | 1      | 0x00    | ✔️    | **TVA Envelope Time Key Presets T1-T4**<br/>Range: 0 - 2<br/> &nbsp; 0 => Standard key follow found by using lookuptable<br/> &nbsp; 1 => TVA envelope times are inverted by using another lookup table<br/> &nbsp; 2 => TVA envelope times are adjusted as with Preset = 1, but with key number fixed at 127 |
 |  82   |  118 / 210  | 1      | 0x00    | ✔️    | **TVA Envelope Time Key Presets T5**<br/>Range: 0 - 2<br/>Same as effect as _TVA Envelope Time Presets T1-T4_ above, but for the release phase. |
 |  83   |  119 / 211  | 1      | 0x40    | ✔️    | **TVA Envelope Time Key Follow T1-T4**<br/>Range: -20 - +20<br/>Defines how much the TVA envelope duration for attack and decays phases (T1 - T4) are adjusted based on key position. See [Pitch Envelope Time Key Follow T1-T4](#pitch-envelope-time-key-follow-t1-t4) for more information. |
