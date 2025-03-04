@@ -105,84 +105,82 @@ Envelopes are defined in the partial definitions so that each partial have indep
 ## Pitch
 The pitch envelope is adjusting the existing pitch over time. Pitch can be both higher or lower than the inital state.
 
-Pitch envelope definition has 1 multiplier, 5 level (L1 - L5) and 5 time (T1 - T5) parameters:
- * Multiplier parameter is factor used for all level calculations
- * L0, L1 and L2 combined with T1 and T2 defines attack phases
+Pitch envelope definition has depth, 5 level (L0 - L3 + L5) and 5 time (T1 - T5) parameters:
+ * Depth parameter is factor used for all level calculations to scale the envelope's pitch effect
+ * L0, L1 and L2 combined with T1 and T2 defines the attack phases
+ * L3 and L4, which is always 0 (0x40 in the ROM), combined with T3 and T4 defines decay phases
+ * L4 (0) is also the sustain level
+ * L5 and T5 defines release phase
+
+```
+  |  │ T1 │ T2  │   T3    │T4 │ (Sustain)  │ T5 │
+  │  │    │     │         │   │            │    │
+  │  │  L1│_____│L2       │   │            │    │
+  │  │    /     \         │   │            │    │
+  │  │   /       \        |   │            │    │
+  │  │  /         \       │   |            │    │______
+  │  │ /           \      |   |            │   /│L5
+  │  │/             \     |   |            │  / |
+  │  │L0             \    |   |            │ /  |
+  │__│________________\___|___|____________│/___|______\  Time
+  |  ▲                 \  |  /L4=0         ▲           /
+  |Note on              \ | /          Note off
+  |                      \|/                     
+  |                       L3
+
+   Fig. 2 Pitch envelope phases
+```
+
+A list of all partial parameters affecting the pitch envelope:
+ * P12: Pitch Envelope Depth
+ * P14-18: Pitch Envelope Level 0 - 3 and 5
+ * P19-23: Pitch Envelope Time 1 - 5
+ * P28-29: Pitch Envelope Time Key Follow for T1-T4 and T5
+ * P30: ?Pitch Envelope Velocity Sensitivity?
+ * TODO: There are still a few unknown pitch parameters
+
+## TVF
+The TVF envelope is a differential envelope meaning that the envelope output is a modifier for the cutoff frequency of the base filter definition.
+
+TVF envelope definition has depth, 5 level (L1 - L5) and 5 time (T1 - T5) parameters:
+ * Depth parameter is multiplication factor used for all level calculations
+ * L0, which is always 0 (0x40 in the ROM), L1 and L2 combined with T1 and T2 defines attack phases
  * L3 and L4 combined with T3 and T4 defines decay phases
  * L4 is also the sustain level
  * L5 and T5 defines release phase
 
 ```
-  │  │ T1 │ T2  │   T3    │ T4 │ (Sustain)  │ T5 │
-  │  │    │     │         │    │            │    │
-  │  │  L1│_____│L2       │    │            │    │
-  │  │    /     \         │    │            │    │
-  │  │   /       \        |    │            │    │
-  │  │  /         \       │    |            │    │
-  │  │ /           \      |    |            │    │
-  │  │/             \     |  L4|____________│    │
-  │  │L0             \    |    /            │\   |
-  │__│________________\___|___/_____________│_\__|______\  Time
-     ▲                 \  |  /              ▲  \ |      /
-  Note on               \ | /          Note off \|____
-                         \|/                     L5
-                          L3
-
-   Fig. 2 Pitch envelope phases
-```
-
-A list of all partial parameters affecting pitch envelope:
- * P12: Pitch Envelope Multiplier
- * P14-18: Pitch Envelope Level 0 - 5
- * P19-23: Pitch Envelope Time 1 - 5
- * P30: ?Pitch Envelope Velocity Sensitivity?
- * TODO: FIXME
-
-## TVF
-The TVF envelope is a differential envelope meaning that the envelope output is a modifier for the cutoff frequency of the static filter definition.
-
-TVF envelope definition has 1 init (factor), 5 level (L1 - L5) and 5 time (T1 - T5) parameters:
- * Init parameter is multiplication factor used for all level calculations
- * L0, L1 and L2 combined with T1 and T2 defines attack phases
- * L3 and L4 combined with T3 and T4 defines decay phases
- * L4 ≠ 0 => sustain level
- * L5 and T5 defines release phase
-
-```
-  │  │ T1 │ T2  │T3│T4│ (Sustain)        │ T5 │
-  │  │    │     │  │  │                  │    │
-  │  │  L1│_____│L2│  │                  │    │
-  │  │    /     \  │  │__________________│    │
-  │  │   /       \ │ /L4                 │\   │
-  │  │  /         \│/                    │ \  │
-  │  │ /           L3                    │  \ │
-  │  │/                                  │   \│____
-  │  │L0                                 │    │L5
-  │__│___________________________________│____│_____\  Time
-     ▲                                   ▲          /
-  Note on                               Note off
+  │  │  T1  │ T2  │T3│T4│    (Sustain)     │ T5 │
+  │  │      │     │  │  │                  │    │
+  │  │    L1│_____│L2│  │                  │    │
+  │  │      /     \  │  │__________________│    │
+  │  │     /       \ │ /L4                 │\   │
+  │  │    /         \│/                    │ \  │
+  │  │   /           L3                    │  \ │
+  │  │  /                                  │   \│____
+  │  │ /                                   │    │L5
+  │__│/____________________________________│____│_____\  Time
+     ▲ L0=0                                ▲          /
+  Note on                                Note off
 
    Fig. 3 TVF envelope phases
 ```
 
 A list of all partial parameters affecting TVF envelope:
- * P40: TVF Envelope Level Initial
+ * P40: TVF Envelope Depth
  * P41-45: TVF Envelope Level 1 - 5
  * P46-50: TVF Envelope Time 1 - 5
- * P55: TVF Envelope Time Key Follow T1-T4
- * P56: TVF Envelope Time Key Follow T5
- * P57: TVF Cutoff Velocity Sensitivity
- * P58: TVF Envelope Time Velocity Sensitivity T1-T2
- * P59: TVF Envelope Time Velocity Sensitivity T3-T4
+ * P55-56: TVF Envelope Time Key Follow T1-T4 and T5
+ * P58-59: TVF Envelope Time Velocity Sensitivity T1-T2 and T3-T4
 
 ## TVA
 
 The TVA envelope has 4 level (L1 - L4) and 5 time (T1 - T5) parameters:
- * L0 is always assumed to 0
+ * L0 and L5 are always 0
  * L1 and L2 combined with T1 and T2 defines attack phases
  * L3 and L4 combined with T3 and T4 defines decay phases
  * L4 ≠ 0 => sustain level
- * T5 defines release time, L5 is always assumed to be 0
+ * T5 defines release time
 
 ```
   │  │  T1  │ T2  │T3│T4│ (Sustain)        │  T5  │
@@ -195,7 +193,7 @@ The TVA envelope has 4 level (L1 - L4) and 5 time (T1 - T5) parameters:
   │  │  /                                  │   \  │
   │  │ /                                   │    \ │
   │__│/____________________________________│_____\│_____\  Time
-     ▲L0                                   ▲     L5     /
+     ▲L0=0                                 ▲     L5=0   /
   Note on                               Note off
 
    Fig. 4 TVA envelope phases
