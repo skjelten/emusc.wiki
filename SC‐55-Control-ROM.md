@@ -72,11 +72,11 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  11   |   47 / 139  | 1      | 0x00    | ✔️    | **LFO2 Pitch Depth**<br/>Range: 0 - 127<br/>Specifies how much the LFO2 will affect pitch. See description of _LFO1 Pitch Depth_ above. |
 |  12   |   48 / 140  | 1      | 0x00    | ✔️    | **Pitch Envelope Depth**<br/>Range: 0 - 127<br/>Coefficient to be multiplied to output from pitch envelopes (see e.g. _Pitch Envelope Level P0_). |
 |  13   |   49 / 141  | 1      | 0x00    | N/A   | _Unused_ |
-|  14   |   50 / 142  | 1      | 0x40    | ✔️    | **Pitch Envelope Level P0**<br/>Range: -63 - +63<br/>Initial value for pitch envelope. Pitch level transitions to _Pitch Envelope Level L1_ during the time of _Pitch Envelope Duration T1_. Pitch envelope values are calculated as: Envelope value \cdot _Pitch Envelope Depth_ \cdot 0.3 => pitch change in cents. |
-|  15   |   51 / 143  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L1**<br/>Range: -63 - +63<br/>Pitch envelope value at end of T1. See _Pitch Envelope Level P0 for more details.|
-|  16   |   52 / 144  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L2**<br/>Range: -63 - +63<br/>Pitch envelope value at end of T2. See _Pitch Envelope Level P0 for more details.|
-|  17   |   53 / 145  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L3**<br/>Range: -63 - +63<br/>Pitch envelope value at end of T3. See _Pitch Envelope Level P0 for more details.|
-|  18   |   54 / 146  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L5**<br/>Range: -63 - +63<br/>Pitch envelope value at end of T5 (Release). See _Pitch Envelope Level P0 for more details.|
+|  14   |   50 / 142  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L0**<br/>Range: -63 - +63<br/>Initial value for pitch envelope. Pitch level transitions to _Pitch Envelope Level L1_ during the time of _Pitch Envelope Time T1_. Pitch envelope values are calculated as: Envelope value \cdot _Pitch Envelope Depth_ \cdot 0.3 => pitch change in cents. |
+|  15   |   51 / 143  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L1**<br/>Range: -63 - +63<br/>Pitch envelope value at end of T1. See _Pitch Envelope Level L0 for more details.|
+|  16   |   52 / 144  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L2**<br/>Range: -63 - +63<br/>Pitch envelope value at end of T2. See _Pitch Envelope Level L0 for more details.|
+|  17   |   53 / 145  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L3**<br/>Range: -63 - +63<br/>Pitch envelope value at end of T3. See _Pitch Envelope Level L0 for more details.|
+|  18   |   54 / 146  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L5**<br/>Range: -63 - +63<br/>Pitch envelope value at end of T5 (Release). See _Pitch Envelope Level L0 for more details.|
 |  19   |   55 / 147  | 1      | 0x00    | ✔️    | **Pitch Envelope Time T1** <a name="pitch-envelope-duration-p1"></a><br/>Range: 0 - 127<br/> Duration for pitch envelope transition from initial value, L0, to L1 (phase Attack1). All phase time durations, including those for TVF and TVA envelopes, are found by using the "Envelope Time" lookup table found in the CPU ROM. |
 |  20   |   56 / 148  | 1      | 0x00    | ✔️    | **Pitch Envelope Time T2**<br/>Range: 0 - 127<br/>Duration for pitch envelope phase T2 (Attack2). See _Pitch Envelope Time T1_ for more information. |
 |  21   |   57 / 149  | 1      | 0x00    | ✔️    | **Pitch Envelope Time T3**<br/>Range: 0 - 127<br/>Duration for pitch envelope phase T3 (Decay1). See _Pitch Envelope Time T1_ for more information. |
@@ -98,17 +98,17 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  37   |   73 / 165  | 1      | 0x40    | ✔️    | **TVF Cutoff Frequency Key Follow**<br/>Range: -20 - +20<br/>Changes to TVF cutoff filter frequency based on note value. The change per key equals parameter value / 10. The range for keys being affected is specified by _TVF Cutoff Frequency Key Follow Direction_ above. |
 |  38   |   74 / 166  | 1      | 0x00    | ✔️    | **LFO1 TVF Depth**<br/>Range: 1 - 127<br/> Specifies how much the LFO1 will affect the cutoff filter frequency. Function described by lookup table "LFO TVF Depth" in CPU ROM. Table in cents.  |
 |  39   |   75 / 167  | 1      | 0x00    | ✔️    | **LFO2 TVF Depth**<br/>Range: 1 - 127<br/> Specifies how much the LFO2 will affect the cutoff filter frequency. See description of _LFO1 TVF Depth_ above.    |
-|  40   |   76 / 168  | 1      | 0x00    | ❎    | **TVF Envelope Level Initial**<br/>Range: 1 - 127<br/>Factor of the effect of envelope values. |
-|  41   |   77 / 169  | 1      | 0x40    | ❎    | **TVF Envelope Level P1**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
-|  42   |   78 / 170  | 1      | 0x40    | ❎    | **TVF Envelope Level P2**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
-|  43   |   79 / 171  | 1      | 0x40    | ❎    | **TVF Envelope Level P3**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
-|  44   |   80 / 172  | 1      | 0x40    | ❎    | **TVF Envelope Level P4**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
-|  45   |   81 / 173  | 1      | 0x40    | ❎    | **TVF Envelope Level P5**<br/>Range: 1 - 127<br/> Relative change to filter cutoff value.       |
-|  46   |   82 / 174  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P1**<br/>Range: 1 - 127<br/> Same as for TVA. |
-|  47   |   83 / 175  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P2**<br/>Range: 1 - 127<br/> Same as for TVA. |
-|  48   |   84 / 176  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P3**<br/>Range: 1 - 127<br/> Same as for TVA. |
-|  49   |   85 / 177  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P4**<br/>Range: 1 - 127<br/> Same as for TVA. |
-|  50   |   86 / 178  | 1      | 0x00    | ✔️    | **TVF Envelope Duration P5**<br/>Range: 1 - 127<br/> Same as for TVA. |
+|  40   |   76 / 168  | 1      | 0x00    | ❎    | **TVF Envelope Depth**<br/>Range: 1 - 127<br/>Factor of the effect of envelope values. |
+|  41   |   77 / 169  | 1      | 0x40    | ❎    | **TVF Envelope Level L1**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
+|  42   |   78 / 170  | 1      | 0x40    | ❎    | **TVF Envelope Level L2**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
+|  43   |   79 / 171  | 1      | 0x40    | ❎    | **TVF Envelope Level L3**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
+|  44   |   80 / 172  | 1      | 0x40    | ❎    | **TVF Envelope Level L4**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
+|  45   |   81 / 173  | 1      | 0x40    | ❎    | **TVF Envelope Level L5**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
+|  46   |   82 / 174  | 1      | 0x00    | ✔️    | **TVF Envelope Time T1**<br/>Range: 1 - 127<br/> Time for envelope to change from L0 (always 0 or 0x40 in ROM) to L1. See description from TVA envelope. |
+|  47   |   83 / 175  | 1      | 0x00    | ✔️    | **TVF Envelope Time T2**<br/>Range: 1 - 127<br/> Same as for TVA. |
+|  48   |   84 / 176  | 1      | 0x00    | ✔️    | **TVF Envelope Time T3**<br/>Range: 1 - 127<br/> Same as for TVA. |
+|  49   |   85 / 177  | 1      | 0x00    | ✔️    | **TVF Envelope Time T4**<br/>Range: 1 - 127<br/> Same as for TVA. |
+|  50   |   86 / 178  | 1      | 0x00    | ✔️    | **TVF Envelope Time T5**<br/>Range: 1 - 127<br/> Same as for TVA. |
 |  51   |   87 / 179  | 1      | 0x40    | N/A   | _Unused_           |
 |  52   |   88 / 180  | 1      | 0x00    | ❌    | Space voice? <br/>Range: 0 - +10<br/>    |
 |  53   |   89 / 181  | 1      | 0x00    | ❌    | Fr Horn 1?   <br/>Range: 0 or 1?<br/>    |
@@ -128,15 +128,15 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  67   |  103 / 195  | 1      | 0x40    | ❌    | **TVA Bias Level** <br/>Range: -20 - +20<br/>The rate of change in TVA volume following the distance from _TVA Bias Point_. A value of 0 makes no effect and basically turns the TVA bias feature off. The TVABias lookup table is used for calculating the volume effect.  |
 |  68   |  104 / 196  | 1      | 0x00    | ✔️    | **LFO1 TVA Depth** <br/>Range: 0 - 127, 128 - 255 <br/>Specifies how much the LFO1 will affect volume level.<br/> &nbsp; 7 LSB => Amount of modulation. <br/> &nbsp; 1 MSB => LFO value to be inverted if true.<br/> |
 |  69   |  105 / 197  | 1      | 0x00    | ✔️    | **LFO2 TVA Depth** <br/>Range: 0 - 127, 128 - 255<br/> Specifies how much the LFO2 will affect level. For details, see _LFO1 TVA Depth_ above.   |
-|  70   |  106 / 198  | 1      | 0x00    | ✔️    | **TVA Envelope Level P1** <br/> Range: 0 - 127 <br/> Volume level for 1st attack phase. |
-|  71   |  107 / 199  | 1      | 0x00    | ✔️    | **TVA Envelope Level P2** <br/> Range: 0 - 127 <br/> Volume level for 2nd attack phase. |
-|  72   |  108 / 200  | 1      | 0x00    | ✔️    | **TVA Envelope Level P3** <br/> Range: 0 - 127 <br/> Volume level for 1st decay phase. |
-|  73   |  109 / 201  | 1      | 0x00    | ✔️    | **TVA Envelope Level P4** <br/> Range: 0 - 127 <br/> Volume level for 2nd decay phase. If this is non-zero, there will be a sustained tone at this level after P4 is complete and until key release. |
-|  74   |  110 / 202  | 1      | 0x00    | ✔️    | **TVA Envelope Duration T1** <br/> Range: 0 - 255 <br/> Time duration for 1st attack phase. The MSB specify the transition curve <br/> &nbsp; 0 => Exponential curve <br/> &nbsp; 1 => Linear curve <br/> Remaining 7 bit describes the time; see [Pitch Envelope Duration P1](#pitch-envelope-duration-p1) for more information. |
-|  75   |  111 / 203  | 1      | 0x00    | ✔️    | **TVA Envelope Duration T2** <br/> Range: 0 - 255 <br/> Time duration for 2nd attack phase.  See P1 above. |
-|  76   |  112 / 204  | 1      | 0x00    | ✔️    | **TVA Envelope Duration T3** <br/> Range: 0 - 255 <br/> Time duration for 1st decay phase.  See P1 above. |
-|  77   |  113 / 205  | 1      | 0x00    | ✔️    | **TVA Envelope Duration T4** <br/> Range: 0 - 255 <br/> Time duration for 2nd decay phase.  See P1 above. |
-|  78   |  114 / 206  | 1      | 0x00    | ✔️    | **TVA Envelope Duration T5** <br/> Range: 0 - 255 <br/> Time duration for release phase.  See P1 above. |
+|  70   |  106 / 198  | 1      | 0x00    | ✔️    | **TVA Envelope Level L1** <br/> Range: 0 - 127 <br/> Volume level for T1, 1st attack phase. |
+|  71   |  107 / 199  | 1      | 0x00    | ✔️    | **TVA Envelope Level L2** <br/> Range: 0 - 127 <br/> Volume level for T2, the 2nd attack phase. |
+|  72   |  108 / 200  | 1      | 0x00    | ✔️    | **TVA Envelope Level L3** <br/> Range: 0 - 127 <br/> Volume level for T3, 1st decay phase. |
+|  73   |  109 / 201  | 1      | 0x00    | ✔️    | **TVA Envelope Level L4** <br/> Range: 0 - 127 <br/> Volume level for T4, 2nd decay phase. If this is non-zero, there will be a sustained tone at this level after P4 is complete and until key release. |
+|  74   |  110 / 202  | 1      | 0x00    | ✔️    | **TVA Envelope Time T1** <br/> Range: 0 - 255 <br/> Time duration for 1st attack phase. The MSB specify the transition curve <br/> &nbsp; 0 => Exponential curve <br/> &nbsp; 1 => Linear curve <br/> Remaining 7 bit describes the time; see [Pitch Envelope Duration P1](#pitch-envelope-duration-p1) for more information. Note that TVA Envelope Level L0 is always 0. |
+|  75   |  111 / 203  | 1      | 0x00    | ✔️    | **TVA Envelope Time T2** <br/> Range: 0 - 255 <br/> Time duration for 2nd attack phase.  See P1 above. |
+|  76   |  112 / 204  | 1      | 0x00    | ✔️    | **TVA Envelope Time T3** <br/> Range: 0 - 255 <br/> Time duration for 1st decay phase.  See T1 above. |
+|  77   |  113 / 205  | 1      | 0x00    | ✔️    | **TVA Envelope Time T4** <br/> Range: 0 - 255 <br/> Time duration for 2nd decay phase.  See T1 above. |
+|  78   |  114 / 206  | 1      | 0x00    | ✔️    | **TVA Envelope Time T5** <br/> Range: 0 - 255 <br/> Time duration for release phase. Note that TVA Envelope Level L5 is always 0. See T1 above. |
 |  79   |  115 / 207  | 1      | 0x00    | ❌    | Note high? <br/> Range: 0 - 127 <br/> |
 |  80   |  116 / 208  | 1      | 0x00    | ❌    | Note low? <br/> Range: 0 - 127 <br/>  |
 |  81   |  117 / 209  | 1      | 0x00    | ✔️    | **TVA Envelope Time Key Presets T1-T4**<br/>Range: 0 - 2<br/> &nbsp; 0 => Standard key follow found by using lookuptable<br/> &nbsp; 1 => TVA envelope times are inverted by using another lookup table<br/> &nbsp; 2 => TVA envelope times are adjusted as with Preset = 1, but with key number fixed at 127 |
