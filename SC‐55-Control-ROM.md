@@ -20,7 +20,7 @@ This is the memory layout of the SC-55 Control ROM v. 1.20. Total size of ROM is
 | 0x38000 - 0x3C027 | Drums          | Drum set definitions (128 bytes LUT + 1164 bytes each)  |
 | 0x3CA00 - 0x3D147 | Init           | Initial values of system / patch common and blocks |
 | 0x3D148 - 0x3D167 | GS version     | GS version string                                  |
-| 0x3D1E8 - 0x3FFFF | LUTs           | Lookup tables (LUTs) and other unknown data        |
+| 0x3D1E8 - 0x3FFFF | LUTs           | Lookup tables (LUTs)                               |
 
 ### Instrument definitions
 
@@ -414,67 +414,26 @@ Below is a table showing the content of the initial values stored in ROM togethe
 
 
 ### Lookup tables (LUTs)
+Most of the lookup tables are one the CPU ROM, but there are a few tables also in the Control ROM. This is most likely due to the size limitation of the CPU ROM and the Control ROM having free space.
 
-| Address | Length | EmuSC | Description |
-| ------- | ------ | ----- | ----------- |
-| 0x3D1E8 | 128    | ❌    | Unknown      |
-| 0x3D268 | 128    | ❌    | Unknown      |
-| 0x3D2E8 | 128    | ❌    | Unknown      |
-| 0x3D368 | 128    | ❌    | Envelope time values -> seconds |
-| 0x3D3E8 | 128    | ❌    | Unknown      |
-| 0x3D468 | 128    | ❌    | Unknown      |
-| 0x3D4E8 | 128    | ❌    | Unknown      |
-| 0x3D568 | 128    | ❌    | Unknown      |
-| 0x3D5E8 | 128    | ❌    | Unknown      |
-| 0x3D668 | 128    | ❌    | Unknown      |
-| 0x3D6E8 | 128    | ❌    | Unknown      |
-| 0x3D768 | 128    | ❌    | Unknown      |
-| 0x3D7E8 | 130    | ❌    | Unknown 10 * 13 byte table |
-| 0x3D868 | 130    | ❌    | Unknown 10 * 13 byte table |
-| 0x3D8E8 | 130    | ❌    | Unknown 10 * 13 byte table |
-| 0x3D968 | 130    | ❌    | Unknown 10 * 13 byte table |
-| 0x3D9E8 | 130    | ❌    | Unknown 10 * 13 byte table |
-| 0x3DA68 | 130    | ❌    | Unknown 10 * 13 byte table |
-| 0x3DAE8 | 130    | ❌    | Unknown 10 * 13 byte table |
-| 0x3DB68 | 130    | ❌    | Unknown 10 * 13 byte table |
-| 0x3DBE8 | 130    | ❌    | Unknown 10 * 13 byte table |
-| 0x3DC68 | 130    | ❌    | Unknown 10 * 13 byte table |
-| 0x3DCE8 | 130    | ❌    | Unknown 10 * 13 byte table |
-| 0x3DE78 | 128    | ❌    | Unknown      |
-| 0x3DEF8 | 128    | ❌    | Unknown      |
-| 0x3E078 | 128    | ❌    | Unknown      |
-| 0x3E0F8 | 128    | ❌    | Unknown      |
-| 0x3E278 | 128    | ❌    | Unknown      |
-| 0x3E2F8 | 128    | ❌    | Unknown      |
-| 0x3E478 | 128    | ❌    | Unknown      |
-| 0x3E4F8 | 256    | ❌    | Unknown      |
-| 0x3E5F8 | 256    | ❌    | Unknown      |
-| 0x3E6F8 | 256    | ❌    | Unknown      |
-| 0x3E7F8 | 256    | ❌    | Unknown      |
-| 0x3E8F8 | 256    | ❌    | Unknown      |
-| 0x3E9F8 | 256    | ❌    | Unknown      |
-| 0x3EDF8 | 256    | ❌    | Unknown      |
-| 0x3EEF8 | 256    | ❌    | Unknown      |
-| 0x3EFF8 | 256    | ❌    | Unknown      |
-| 0x3F0F8 | 256    | ❌    | Unknown      |
-| 0x3F1F8 | 256    | ❌    | Unknown      |
-| 0x3F2F8 | 256    | ❌    | Unknown      |
-| 0x3F3F8 | 256    | ❌    | Unknown      |
+| Address | Bytes | Unit | EmuSC | Description |
+| ------- | ----- | ---- | ----- | ----------- |
+| 0x3D1E8 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #0      |
+| 0x3D268 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #1      |
+| 0x3D2E8 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #2      |
+| 0x3D368 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #3      |
+| 0x3D3E8 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #4      |
+| 0x3D468 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #5      |
+| 0x3D4E8 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #6      |
+| 0x3D568 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #7      |
+| 0x3D5E8 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #8      |
+| 0x3D668 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #9      |
+| 0x3D6E8 | 1418  |      |       | Unknown / unused               |
+| 0x3DC72 | 272 + <br/> 4608 | 16   | ✔️    | Lookup table map for 9 parameters (only 7 used) <br/> &rarr; LUT Map\[0\](0): TVA Bias Point <br/> &rarr; LUT Map\[1\](16): TVA Envelope Time Key Follow Presets T1-T4 <br/> &rarr; LUT Map\[2\](32): TVA Envelope Time Key Follow Presets T5 <br/> &rarr; LUT Map\[3\](48): TVF Cutoff Frequency Key Follow (dir. = 0 - 4) <br/> &rarr; LUT Map\[4\](64): TVF Envelope Key Follow T1-T4 <br/> &rarr; LUT Map\[5\](80): TVF Envelope Time Key Follow T5 <br/> &rarr; LUT Map\[6\](96): Pitch Correction Curves <br/> &rarr; LUT Map\[7\](104): Not used <br/> &rarr; LUT Map\[8\](120): Not used    |
+| 0x3EF82 | 4002  | 16 |    | Unknown / unused. Does not exist on the SC-55mkII ROM |
+| 0x3FF24 | 212   | |       | Unused |
+| 0x3FFF8 | 8     | |       | Unknown, not related to lookup data |
 
-> [!NOTE]
-> Lookup tables are not used as we have not been able to understand how to use them properly. For calculating the envelope times we can see that the function matches the values in the LUT at address 0x3D368, but the table has only 1 byte values (0-127) giving too imprecise vales to be used for calculating time. There has to be another table to increase the precision somehow.
-
-<img src="images/Plot_LUTs_1.png" width="800">
-
-Plot showing tables from 0x3D1E8 to 0x3D768.
-
-<img src="images/Plot_LUTs_2.png">
-
-Plot showing tables from 0x3DEF8 to 0x3DE78.
-
-<img src="images/Plot_LUTs_3.png">
-
-Plot showing tables from 0x3E4F8 to 0x3F3F8.
 
 ## Credits
 Most of the memory structure used in the original SC-55 was reverse-engineered and documented by [Kitrinx](https://github.com/Kitrinx) as part of the [SC55_Soundfont](https://github.com/Kitrinx/SC55_Soundfont) project. Initial values, SysEx messages and some other parts where found and documented by [shingo45endo](https://github.com/shingo45endo). The remaining details have been found and documented by [skjelten](https://github.com/skjelten) as part of the EmuSC project.
