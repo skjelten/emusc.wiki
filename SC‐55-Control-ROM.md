@@ -416,23 +416,22 @@ Below is a table showing the content of the initial values stored in ROM togethe
 ### Lookup tables (LUTs)
 Most of the lookup tables are one the CPU ROM, but there are a few tables also in the Control ROM. This is most likely due to the size limitation of the CPU ROM and the Control ROM having free space.
 
-| Address | Bytes | Unit | EmuSC | Description |
-| ------- | ----- | ---- | ----- | ----------- |
-| 0x3D1E8 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #0      |
-| 0x3D268 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #1      |
-| 0x3D2E8 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #2      |
-| 0x3D368 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #3      |
-| 0x3D3E8 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #4      |
-| 0x3D468 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #5      |
-| 0x3D4E8 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #6      |
-| 0x3D568 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #7      |
-| 0x3D5E8 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #8      |
-| 0x3D668 | 128   | 8    | ✔️    | TVA/TVF Velocity Curve #9      |
-| 0x3D6E8 | 1418  |      |       | Unknown / unused               |
-| 0x3DC72 | 272 + <br/> 4608 | 16   | ✔️    | Lookup table map for 9 parameters (only 7 used) <br/> &rarr; LUT Map\[0\](0): TVA Bias Point <br/> &rarr; LUT Map\[1\](16): TVA Envelope Time Key Follow Presets T1-T4 <br/> &rarr; LUT Map\[2\](32): TVA Envelope Time Key Follow Presets T5 <br/> &rarr; LUT Map\[3\](48): TVF Cutoff Frequency Key Follow (dir. = 0 - 4) <br/> &rarr; LUT Map\[4\](64): TVF Envelope Key Follow T1-T4 <br/> &rarr; LUT Map\[5\](80): TVF Envelope Time Key Follow T5 <br/> &rarr; LUT Map\[6\](96): Pitch Correction Curves <br/> &rarr; LUT Map\[7\](104): Not used <br/> &rarr; LUT Map\[8\](120): Not used    |
-| 0x3EF82 | 4002  | 16 |    | Unknown / unused. Does not exist on the SC-55mkII ROM |
-| 0x3FF24 | 212   | |       | Unused |
-| 0x3FFF8 | 8     | |       | Unknown, not related to lookup data |
+| Address | Size <br/>(bytes) | Unit <br/>(bits) | EmuSC | Description |
+| ------- | ----------------- | ---------------- | ----- | ----------- |
+| 0x3D1E8 | 128   | 8    | ✔️    | **TVA/TVF Velocity Curve #0** <a href="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf"><img width="128" align="right" alt="Velocity Curves LUT" src="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf" /></a> <br/> &nbsp; Index: MIDI key velocity <br/> &nbsp; Output: Level (volume) |
+| 0x3D268 | 128   | 8    | ✔️    | **TVA/TVF Velocity Curve #1** <a href="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf"><img width="128" align="right" alt="Velocity Curves LUT" src="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf" /></a> <br/> &nbsp; Index: MIDI key velocity <br/> &nbsp; Output: Level (volume) |
+| 0x3D2E8 | 128   | 8    | ✔️    | **TVA/TVF Velocity Curve #2** <a href="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf"><img width="128" align="right" alt="Velocity Curves LUT" src="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf" /></a> <br/> &nbsp; Index: MIDI key velocity <br/> &nbsp; Output: Level (volume) |
+| 0x3D368 | 128   | 8    | ✔️    | **TVA/TVF Velocity Curve #3** <a href="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf"><img width="128" align="right" alt="Velocity Curves LUT" src="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf" /></a> <br/> &nbsp; Index: MIDI key velocity <br/> &nbsp; Output: Level (volume) |
+| 0x3D3E8 | 128   | 8    | ✔️    | **TVA/TVF Velocity Curve #4** <a href="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf"><img width="128" align="right" alt="Velocity Curves LUT" src="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf" /></a> <br/> &nbsp; Index: MIDI key velocity <br/> &nbsp; Output: Level (volume) |
+| 0x3D468 | 128   | 8    | ✔️    | **TVA/TVF Velocity Curve #5** <a href="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf"><img width="128" align="right" alt="Velocity Curves LUT" src="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf" /></a> <br/> &nbsp; Index: MIDI key velocity <br/> &nbsp; Output: Level (volume) |
+| 0x3D4E8 | 128   | 8    | ✔️    | **TVA/TVF Velocity Curve #6** <a href="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf"><img width="128" align="right" alt="Velocity Curves LUT" src="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf" /></a> <br/> &nbsp; Index: MIDI key velocity <br/> &nbsp; Output: Level (volume) |
+| 0x3D568 | 128   | 8    | ✔️    | **TVA/TVF Velocity Curve #7** <a href="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf"><img width="128" align="right" alt="Velocity Curves LUT" src="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf" /></a> <br/> &nbsp; Index: MIDI key velocity <br/> &nbsp; Output: Level (volume) |
+| 0x3D5E8 | 128   | 8    | ✔️    | **TVA/TVF Velocity Curve #8** <a href="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf"><img width="128" align="right" alt="Velocity Curves LUT" src="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf" /></a> <br/> &nbsp; Index: MIDI key velocity <br/> &nbsp; Output: Level (volume) |
+| 0x3D668 | 128   | 8    | ✔️    | **TVA/TVF Velocity Curve #9** <a href="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf"><img width="128" align="right" alt="Velocity Curves LUT" src="https://github.com/user-attachments/assets/cd4506ee-e50f-41ab-b4af-46040ff22aaf" /></a> <br/> &nbsp; Index: MIDI key velocity <br/> &nbsp; Output: Level (volume) |
+| 0x3D6E8 | 1418  |      |       | *Unused*               |
+| 0x3DC72 | 272 + <br/> 4608 | 16   | ✔️    | **Lookup table map for 9 parameters** (only 7 used) <br/>  &nbsp; Index: LUT/function + value <br/>  &nbsp; Output: Depends on LUT <br/> &rarr; LUT Map\[0\](0): TVA Bias Point <br/> &rarr; LUT Map\[1\](16): TVA Envelope Time Key Follow Presets T1-T4 <br/> &rarr; LUT Map\[2\](32): TVA Envelope Time Key Follow Presets T5 <br/> &rarr; LUT Map\[3\](48): TVF Cutoff Frequency Key Follow (dir. = 0 - 4) <br/> &rarr; LUT Map\[4\](64): TVF Envelope Key Follow T1-T4 <br/> &rarr; LUT Map\[5\](80): TVF Envelope Time Key Follow T5 <br/> &rarr; LUT Map\[6\](96): Pitch Correction Curves <br/> &rarr; LUT Map\[7\](104): *Not used* <br/> &rarr; LUT Map\[8\](120): *Not used*    |
+| 0x3EF82 | 4002  | 16   | ❌    | **Unknown** <br/> Seems not to be used, and is also not present in the SC-55mkII ROM |
+| 0x3FF24 | 220   |      |       | *Unused* |
 
 
 ## Credits
