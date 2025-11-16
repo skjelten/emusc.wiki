@@ -12,8 +12,8 @@ There is about 39 lookup tables in the CPU ROM, but a few have also been placed 
 
 | Address | Bytes | Unit | EmuSC | Description |
 | ------- | ----- | ---- | ----- | ----------- |
-| 0x676a  | 48    | 16   | N/A   | **Memory addresses to 24 note ring buffer** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x679a  | 21    | 8    | ✔️    | **Envelope Time Key Follow #1 (fixme: new description)** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
+| 0x676a  | 48    | 16   | N/A   | **Note ring buffer** <br/> A table of 24 memory addresses to where note data is stored <br/><br/> Index: Note number (0 - 23) <br/> &nbsp; Output: Memory address to note data structure |
+| 0x679a  | 21    | 8    | ✔️    | **Envelope Time Key Follow #1 (fixme: new description)** <br/> &nbsp; Index: unknown <br/> Output: unknown |
 | 0x67af  | 11    | 8    | ❌    | *Unknown* |
 | 0x67ba  | 12    | 8    | ❌    | *Unknown* |
 | 0x67c6  | 512   | 16   | ✔️    | **Envelope Time Key Follow #2 (FIXME)** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown|
