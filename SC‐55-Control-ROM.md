@@ -413,8 +413,8 @@ Below is a table showing the content of the initial values stored in ROM togethe
 |         |        | 49 1e 00 |  12 | Drum Setup 2  | Drum Map Name |
 
 
-### Lookup tables (LUTs)
-Most of the lookup tables are one the [CPU ROM](SC‐55-CPU-ROM#lookup-tables-luts), but there are a few tables also in the Control ROM. This is most likely due to the size limitation of the CPU ROM and the Control ROM having free space.
+### Lookup tables
+Most of the lookup tables are one the [CPU ROM](SC‐55-CPU-ROM#lookup-tables), but there are a few tables also in the Control ROM. This is most likely due to the size limitation of the CPU ROM and the Control ROM having free space.
 
 | Address | Size <br/>(bytes) | Unit <br/>(bits) | EmuSC | Description |
 | ------- | ----------------- | ---------------- | ----- | ----------- |
