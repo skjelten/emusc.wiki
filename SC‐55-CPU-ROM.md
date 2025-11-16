@@ -7,7 +7,6 @@ This is the memory layout of the SC-55 CPU ROM v. 1.20. Total size of ROM is 327
 | 0x0000 - 0x6769 | CPU code    | CPU instructions for all audio generation |
 | 0x676a - 0x7FFF | LUTs        | Lookup tables (LUTs)                      |
 
-
 ### Lookup tables
 There is about 39 lookup tables in the CPU ROM, but a few have also been placed at the end of the [Control ROM](SC‐55-Control-ROM#lookup-tables).
 
@@ -24,8 +23,8 @@ There is about 39 lookup tables in the CPU ROM, but a few have also been placed 
 | 0x6ae0  | 24    | 16   | N/A   | **TVA Envelope Change Phase** <br/> &nbsp; Index: Envelope phase number (fixme)<br/> &nbsp; Output: Memory address in CPU ROM to start execute |
 | 0x6af8  | 14    | 16   | N/A   | **TVA Envelope Update Phase** <br/> &nbsp; Index: Envelope phase number (fixme)<br/> &nbsp; Output: Memory address in CPU ROM to start execute |
 | 0x6b06  | 9     | 8    | ❌    | *Unknown*  |
-| 0x6b0f  | 128   | 8    | ✔️    | **TVA Level Index** <br/> Part of the calculation to set level (volume) attenuation based on several parameters: <br/>  &nbsp; - Partial level <br/> &nbsp; - Sample level <br/> &nbsp; - Instrument level <br/> &nbsp; - Key velocity (after [velocity curve](SC‐55-Control-ROM#lookup-tables-luts) is applied <br/> &nbsp; - TVA bias level<br/> &nbsp; - Envelope level (calculated for each envelope phases) <br/><br/> &nbsp; Index: Level for given parameter <br/> &nbsp; Output: Index to *TVA Level* LUT |
-| 0x6b8f  | 256   | 8    |       | **TVA Level** <br/>Used for level (volume) corrections<br/><br/> &nbsp; Index: Output from *TVA Level Index* LUT<br/> &nbsp; Output: Parameter for volume correction (but exact conversion is unknown) |
+| 0x6b0f  | 128   | 8    | ✔️    | **TVA Level Index** <a href="/skjelten/emusc/wiki/images/LUT_TVA_Level_Index.png"><img width="128" align="right" alt="Velocity Curves LUT" src="/skjelten/emusc/wiki/images/LUT_TVA_Level_Index.png" /></a> <br/> Part of the calculation to set level (volume) attenuation based on several parameters: <br/>  &nbsp; - Partial level <br/> &nbsp; - Sample level <br/> &nbsp; - Instrument level <br/> &nbsp; - Key velocity (after [velocity curve](SC‐55-Control-ROM#lookup-tables) is applied <br/> &nbsp; - TVA bias level<br/> &nbsp; - Envelope level (calculated for each envelope phases) <br/><br/> Index: Level for given parameter <br/> Output: Index to *TVA Level* LUT |
+| 0x6b8f  | 256   | 8    |       | **TVA Level** <a href="/skjelten/emusc/wiki/images/LUT_TVA_Level.png"><img width="128" align="right" alt="Velocity Curves LUT" src="/skjelten/emusc/wiki/images/LUT_TVA_Level.png" /></a> <br/>Used for level (volume) corrections<br/><br/> Index: Output from *TVA Level Index* LUT<br/> Output: Parameter for volume correction (but exact conversion is unknown) |
 | 0x6c8f  | 129   | 8    | ✔️    | **Panpot** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x6d10  | 512   | 8    | ✔️    | **TVA Envelope Exponential Decay** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x6f12  | 256   | 16   | ✔️    | **Envelope Times** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
