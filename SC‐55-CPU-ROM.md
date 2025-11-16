@@ -9,7 +9,7 @@ This is the memory layout of the SC-55 CPU ROM v. 1.20. Total size of ROM is 327
 
 
 ### Lookup tables (LUTs)
-There are a high number of lookup tables in the CPU ROM, but a few have also been placed at the end of the [Control ROM](#lookup-tables-luts).
+There is about 39 lookup tables in the CPU ROM, but a few have also been placed at the end of the [Control ROM](SC‐55-Control-ROM#lookup-tables-luts).
 
 | Address | Bytes | Unit | EmuSC | Description |
 | ------- | ----- | ---- | ----- | ----------- |
