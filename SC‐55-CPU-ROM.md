@@ -5,7 +5,7 @@ This is the memory layout of the SC-55 CPU ROM v. 1.20. Total size of ROM is 327
 | Address         | Short name  | Description |
 | --------------- | ----------- | ----------- |
 | 0x0000 - 0x6769 | CPU code    | CPU instructions for all audio generation |
-| 0x676a - 0x7FFF | LUTs        | Lookup tables (LUTs)                      |
+| 0x676a - 0x7FFF | LUTs        | Lookup tables                             |
 
 ### Lookup tables
 There is about 39 lookup tables in the CPU ROM, but a few have also been placed at the end of the [Control ROM](SC‐55-Control-ROM#lookup-tables).
@@ -34,8 +34,8 @@ There is about 39 lookup tables in the CPU ROM, but a few have also been placed 
 | 0x7312  | 256   | 16   | ✔️    | **LFO Pitch Depth** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7412  | 128   | 8    | ✔️    | **Sine** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7492  | 18    | 8    | ❌    | *Unknown* |
-| 0x74a4  | 32    | 16   |       | **Part settings (index = Roland ID)** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x74c4  | 14    | 16   | N/A   | **Waveform (index = waveform from Partial def.)(memory location for CPU instr.)** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
+| 0x74a4  | 32    | 16   | N/A   | **Part settings** <br/> Index: Roland ID <br/> Output: RAM address to Part settings for given part ID |
+| 0x74c4  | 14    | 16   | N/A   | **LFO Waveforms** <br/> Index: Waveform from Partial definition <br/> Output: Memory location to jump to in CPUROM for code generating correct waveform |
 | 0x74d2  | 42    | 16   | ✔️    | **TVF Cutoff Frequency Key Follow (index = ROM)** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x74fc  | 22    | 16   | ✔️    | **TVF Cutoff Velocity Sensitivity** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7512  | 256   | 16   | ✔️    | **TVF Envelope Depth** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
