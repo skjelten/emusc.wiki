@@ -28,11 +28,11 @@ There is about 39 lookup tables in the CPU ROM, but a few have also been placed 
 | 0x6c8f  | 129   | 8    | ✔️    | **Panpot** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x6d10  | 512   | 8    | ✔️    | **TVA Envelope Exponential Decay** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x6f12  | 256   | 16   | ✔️    | **Envelope Times** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x7012  | 256   | 16   | ✔️    | **LFO Rate** <br/>Converting LFO Rate as specified in the instrument [partial] definition to time units. <br><br/>Index: LFO Rate from instrument definition + Vibrato Rate (min: 0) <br/>Output: Number for calculating speed / delay on waveform generation|
-| 0x7112  | 256   | 16   | ✔️    | **LFO Delay & Fade** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x7212  | 256   | 16   | ✔️    | **LFO TVF Depth** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
+| 0x7012  | 256   | 16   | ✔️    | **LFO Rate** <a href="/skjelten/emusc/wiki/images/LUT_LFO_Rate.png" target="_blank"><img width="128" align="right" alt="LFO Rate LUT" src="/skjelten/emusc/wiki/images/LUT_LFO_Rate.png" /></a><br/>Converting LFO Rate as specified in the instrument [partial] definition to time units. <br><br/>Index: LFO Rate from instrument definition + Vibrato Rate (min: 0) <br/>Output: Number for calculating speed / delay on waveform generation|
+| 0x7112  | 256   | 16   | ✔️    | **LFO Delay & Fade** <a href="/skjelten/emusc/wiki/images/LUT_LFO_DelayFade.png" target="_blank"><img width="128" align="right" alt="LFO Delay and Fade-in LUT" src="/skjelten/emusc/wiki/images/LUT_LFO_DelayFade.png" /></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
+| 0x7212  | 256   | 16   | ✔️    | **LFO TVF Depth** <a href="/skjelten/emusc/wiki/images/LUT_LFO_TVF_Depth.png" target="_blank"><img width="128" align="right" alt="LFO TVF Depth LUT" src="/skjelten/emusc/wiki/images/LUT_LFO_TVF_Depth.png" /></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7312  | 256   | 16   | ✔️    | **LFO Pitch Depth** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x7412  | 128   | 8    | ✔️    | **Sine** <br/> Half-sine table for generating LFO sine waveform. The SC-55 uses a 2-point linear interpolation and produces a function with 15-bit amplitude. <br/><br/>Index: Time position on waveform <br/>Output: Amplitude of sine function at given time |
+| 0x7412  | 128   | 8    | ✔️    | **LFO Sine** <a href="/skjelten/emusc/wiki/images/LUT_LFO_Sine.png" target="_blank"><img width="128" align="right" alt="LFO Sine LUT" src="/skjelten/emusc/wiki/images/LUT_LFO_Sine.png" /></a><br/> Half-sine table for generating LFO sine waveform. The SC-55 uses a 2-point linear interpolation and produces a function with 15-bit amplitude. <br/><br/>Index: Time position on waveform <br/>Output: Amplitude of sine function at given time |
 | 0x7492  | 18    | 8    | ❌    | *Unknown* |
 | 0x74a4  | 32    | 16   | N/A   | **Part settings** <br/> Index: Roland ID <br/> Output: RAM address to Part settings for given part ID |
 | 0x74c4  | 14    | 16   | N/A   | **LFO Waveforms** <br/> Index: Waveform from Partial definition <br/> Output: Memory location to jump to in CPUROM for code generating correct waveform |
@@ -45,7 +45,7 @@ There is about 39 lookup tables in the CPU ROM, but a few have also been placed 
 | 0x7896  | 48    | 16   |       | **TVF Envelope Phase** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x78c6  | 22    |      | ❌    | *Unknown  (related to partial def. #30)* <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x78dc  | 22    | 16   | ❌    | *Unknown  (related to partial def. #30, range -10 .. 0 .. 10)* <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x78f2  | 256   | 16   |       | **Pitch Envelope Depth** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
+| 0x78f2  | 256   | 16   |       | **Pitch Envelope Depth** <a href="/skjelten/emusc/wiki/images/LUT_LFO_TVP_Depth.png" target="_blank"><img width="128" align="right" alt="LFO Pitch Depth LUT" src="/skjelten/emusc/wiki/images/LUT_LFO_TVP_Depth.png" /></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x79f2  | 64    | 8    |       | **TVF Envelope (just 2x multiplication)** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7a32  | 256   | 8    | ❌    | *Unknown* |
 | 0x7b32  | 72    |      |       | **TVA Envelope Phase memory address** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
