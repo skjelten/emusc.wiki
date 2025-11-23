@@ -28,11 +28,11 @@ There is about 39 lookup tables in the CPU ROM, but a few have also been placed 
 | 0x6c8f  | 129   | 8    | ✔️    | **Panpot** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x6d10  | 512   | 8    | ✔️    | **TVA Envelope Exponential Decay** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x6f12  | 256   | 16   | ✔️    | **Envelope Times** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x7012  | 256   | 16   | ✔️    | **LFO Rate** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
+| 0x7012  | 256   | 16   | ✔️    | **LFO Rate** <br/>Converting LFO Rate as specified in the instrument [partial] definition to time units. <br><br/>Index: LFO Rate from instrument definition + Vibrato Rate (min: 0) <br/>Output: Number for calculating speed / delay on waveform generation|
 | 0x7112  | 256   | 16   | ✔️    | **LFO Delay & Fade** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7212  | 256   | 16   | ✔️    | **LFO TVF Depth** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7312  | 256   | 16   | ✔️    | **LFO Pitch Depth** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x7412  | 128   | 8    | ✔️    | **Sine** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
+| 0x7412  | 128   | 8    | ✔️    | **Sine** <br/> Half-sine table for generating LFO sine waveform. The SC-55 uses a 2-point linear interpolation and produces a function with 15-bit amplitude. <br/><br/>Index: Time position on waveform <br/>Output: Amplitude of sine function at given time |
 | 0x7492  | 18    | 8    | ❌    | *Unknown* |
 | 0x74a4  | 32    | 16   | N/A   | **Part settings** <br/> Index: Roland ID <br/> Output: RAM address to Part settings for given part ID |
 | 0x74c4  | 14    | 16   | N/A   | **LFO Waveforms** <br/> Index: Waveform from Partial definition <br/> Output: Memory location to jump to in CPUROM for code generating correct waveform |
