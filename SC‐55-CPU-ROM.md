@@ -33,9 +33,9 @@ There is about 39 lookup tables in the CPU ROM, but a few have also been placed 
 | 0x7212  | 256   | 16   | ✔️    | **LFO TVF Depth** <a href="/skjelten/emusc/wiki/images/LUT_LFO_TVF_Depth.png" target="_blank"><img width="128" align="right" alt="LFO TVF Depth LUT" src="/skjelten/emusc/wiki/images/LUT_LFO_TVF_Depth.png" /></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7312  | 256   | 16   | ✔️    | **LFO Pitch Depth** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7412  | 129   | 8    | ✔️    | **LFO Sine** <a href="/skjelten/emusc/wiki/images/LUT_LFO_Sine.png" target="_blank"><img width="128" align="right" alt="LFO Sine LUT" src="/skjelten/emusc/wiki/images/LUT_LFO_Sine.png" /></a><br/> Half-sine table for generating LFO sine waveform. The SC-55 uses a 2-point linear interpolation and produces a function with 15-bit amplitude. <br/><br/>Index: Time position on waveform <br/>Output: Amplitude of sine function at given time |
-| 0x7493  | 16    | 8    | N/A   | **LFO Waveform ID** <br/>Converts the LFO[1,2] waveform as specified in the instrument definition to another 8-bit ID used internally. This also ensures that unused waveform values (between 0 and 16) will default to sine output. <br/><br/>Index: LFO waveform from instrument partial definition<br/>Output: LFO waveform ID used internally |
+| 0x7493  | 16    | 8    | N/A   | **LFO Waveform ID** <br/>Converts the LFO[1,2] waveform as specified in the instrument definition to another 8-bit ID used internally. This also ensures that unused waveform values (between 0 and 16) will default to sine output. <br/><br/>Index: LFO waveform from instrument definition in the control ROM<br/>Output: LFO waveform ID used internally |
 | 0x74a4  | 32    | 16   | N/A   | **Part settings** <br/> Index: Roland ID <br/> Output: RAM address to Part settings for given part ID |
-| 0x74c4  | 14    | 16   | N/A   | **LFO Waveform Generation** <br/>Used to set the MCUs program counter (PC) to the ROM address for function generating correct LFO waveform.<br/><br/>Index: Waveform from Partial definition <br/> Output: Memory address to jump to in the CPUROM for code generating correct waveform |
+| 0x74c4  | 14    | 16   | N/A   | **LFO Waveform Generation** <br/>Used to set the MCUs program counter (PC) to the ROM address for function generating correct LFO waveform.<br/><br/>Index: LFO waveform from instrument definition in the control ROM<br/> Output: Memory address to jump to in the CPUROM for code generating correct waveform |
 | 0x74d2  | 42    | 16   | ✔️    | **TVF Cutoff Frequency Key Follow (index = ROM)** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x74fc  | 22    | 16   | ✔️    | **TVF Cutoff Velocity Sensitivity** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7512  | 256   | 16   | ✔️    | **TVF Envelope Depth** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
@@ -47,8 +47,10 @@ There is about 39 lookup tables in the CPU ROM, but a few have also been placed 
 | 0x78dc  | 22    | 16   | ❌    | **Pitch Envelope Velocity Sensitivity #2** <br/>Used during note initialization to calculate the correct adjustment of the pitch envelope based on the instrument partial's _Pitch Envelope Velocity Sensitivity_ parameter.<br/><br/>Index: Pitch Envelope Velocity Sensitivity <br/>Output: Part of calculation used to modify Pitch Envelope Depth |
 | 0x78f2  | 256   | 16   |       | **Pitch Envelope Depth** <a href="/skjelten/emusc/wiki/images/LUT_LFO_TVP_Depth.png" target="_blank"><img width="128" align="right" alt="LFO Pitch Depth LUT" src="/skjelten/emusc/wiki/images/LUT_LFO_TVP_Depth.png" /></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x79f2  | 64    | 8    |       | **TVF Envelope (just 2x multiplication)** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x7a32  | 256   | 8    | ❌    | *Unknown* |
-| 0x7b32  | 72    |      |       | **TVA Envelope Phase memory address** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
+| 0x7a32  | 256   | 8    | ❌    | *Unknown* <br/>Related to pitch adjustment|
+| 0x7b32  | 24    | 16   | N/A   | **TVA Envelope Phase memory address#1** <br/> &nbsp; Index: unknown <br/>Output: Memory address to jump to in the CPUROM for continuing TVA initialization |
+| 0x7b4a  | 24    | 16   | N/A   | **TVA Envelope Phase memory address#2** <br/> &nbsp; Index: unknown <br/>Output: Memory address to jump to in the CPUROM for continuing TVA initialization |
+| 0x7b62  | 24    | 16   | N/A   | **TVA Envelope Phase memory address#3** <br/> &nbsp; Index: unknown <br/>Output: Memory address to jump to in the CPUROM for continuing TVA initialization |
 | 0x7b7a  | 512   | 16   | ❌    | **Fine Pitch Correction** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7d7a  | 94    | 16   | ❌    | **Coarse Pitch Correction** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 
