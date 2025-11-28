@@ -43,8 +43,8 @@ There is about 39 lookup tables in the CPU ROM, but a few have also been placed 
 | 0x7714  | 256   | 8    | ✔️    | **TVF Resonance From Frequency (FIXME)** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7816  | 128   | 8    | ✔️    | **TVF Resonance** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7896  | 48    | 16   |       | **TVF Envelope Phase** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x78c6  | 22    |      | ❌    | *Unknown  (related to partial def. #30)* <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x78dc  | 22    | 16   | ❌    | *Unknown  (related to partial def. #30, range -10 .. 0 .. 10)* <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
+| 0x78c6  | 22    | 16   | ❌    | **Pitch Envelope Velocity Sensitivity #1** <br/>Index: Pitch Envelope Velocity Sensitivity <br/>Output: Part of calculation used to modify Pitch Envelope Depth |
+| 0x78dc  | 22    | 16   | ❌    | **Pitch Envelope Velocity Sensitivity #2** <br/>Index: Pitch Envelope Velocity Sensitivity <br/>Output: Part of calculation used to modify Pitch Envelope Depth |
 | 0x78f2  | 256   | 16   |       | **Pitch Envelope Depth** <a href="/skjelten/emusc/wiki/images/LUT_LFO_TVP_Depth.png" target="_blank"><img width="128" align="right" alt="LFO Pitch Depth LUT" src="/skjelten/emusc/wiki/images/LUT_LFO_TVP_Depth.png" /></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x79f2  | 64    | 8    |       | **TVF Envelope (just 2x multiplication)** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7a32  | 256   | 8    | ❌    | *Unknown* |
