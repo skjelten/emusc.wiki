@@ -18,8 +18,8 @@ There is about 39 lookup tables in the CPU ROM, but a few have also been placed 
 | 0x67ba  | 12    | 8    | ❌    | *Unknown* |
 | 0x67c6  | 512   | 16   | ✔️    | **Envelope Time Key Follow #2 (FIXME)** <br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown|
 | 0x69c6  | 129   | 8    | ✔️    | **TVA Bias Level** <a name="TVABiasLevelLUT"></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x676a  | 128   | 8    | ❌    | *Unknown* |
-| 0x676a  | 24    | 16   |       | **Envelope Phase Index** <a name="EnvelopePhaseIndexLUT"></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
+| 0x6a47  | 128   | 8    | ❌    | *Unknown* |
+| 0x6ac8  | 24    | 16   |       | **Envelope Phase Index** <a name="EnvelopePhaseIndexLUT"></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x6ae0  | 24    | 16   | N/A   | **TVA Envelope Change Phase** <br/> &nbsp; Index: Envelope phase number (fixme)<br/> &nbsp; Output: Memory address in CPU ROM to start execute |
 | 0x6af8  | 14    | 16   | N/A   | **TVA Envelope Update Phase** <br/> &nbsp; Index: Envelope phase number (fixme)<br/> &nbsp; Output: Memory address in CPU ROM to start execute |
 | 0x6b06  | 9     | 8    | ❌    | *Unknown*  |
