@@ -1,7 +1,7 @@
-When analyzing the machine code on the CPU and Control ROMs, the memory map is important to understand which values are used where. Below are the most important memory structures, such as the Note Partial, and their data and memory locations.
+When analyzing the machine code on the CPU and Control ROMs, the memory map is important to understand which values are used where. Below are the most important memory structures, such as the Note Partial, and their data and memory locations. The memory map is based on the SC-55 CPU ROM v. 1.20.
 
 ## Note Partial memory structure
-The Note Partial is the main building block of the SC-55 synth and contains all calculations needed to play a Partial. These are ordered in a ring buffer of 24 (the SC-55 have a maximum polyphony of 24 Partials) structs with data. The memory location for each of these Note Partials are defined in the Note Partials lookup table, with each Note Partial having 0x12a (298) bytes of memory index from -0x80 to 0xaa.
+The Note Partial is the main building block of the SC-55 synth and contains all calculations needed to play a Partial. These are ordered in a ring buffer of 24 (the SC-55 have a maximum polyphony of 24 Note Partials) structs with data. The memory location for each of these Note Partials are defined in the Note Partials lookup table, with each Note Partial having 0x12a (298) bytes of memory, indexed from -0x80 to 0xaa.
 
 | Offset | Size | Description |
 | -----: | :--: | :---------- |
@@ -10,7 +10,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   -0x7c| Word | LFO1 Pitch Depth corrected for Vibrato Depth etc. and after LUT.LFOPitchDepth[] |
 |   -0x7a| Word | LFO1 TVA Depth including LFO1 fade (after -0x80) ready for applying |
 |   -0x78| Word | LFO1 TVF Depth including LFO1 fade (after -0x7e), ready for applying in TVFApply_sub |
-|   -0x76| Word | LFO1 Pitch Depth including LFO1 fade (after -0x7c), ready for applyingv
+|   -0x76| Word | LFO1 Pitch Depth including LFO1 fade (after -0x7c), ready for applying
 |   -0x74| Byte | Total rate of LFO1: sum of LFO1 rate and Vibrato rate |
 |   -0x72| Word | Controller Value: LFO1 Rate |
 |   -0x70| Word | LFO1 Fade-in (from LUT) LFO2 perhaps? |
@@ -164,9 +164,14 @@ Part Settings consists of 16 buffers, one for each available part, and all their
 
 | Offset | Size | Description |
 | -----: | :--: | :---------- |
-|   0x10 | Byte | Vibrato rate |
-|   0x11 | Byte | Vibrato depth |
+|   0x10 | Byte | Tone Modify 1: Vibrato rate |
+|   0x11 | Byte | Tone Modify 2: Vibrato depth |
 |   0x12 | Byte | Tone Modify 3: TVF Cutoff Frequency |
+|   0x13 | Byte | Tone Modify 4: TVF Resonance |
+|   0x14 | Byte | Tone Modify 5: TVF & TVA Envelope Attack |
+|   0x15 | Byte | Tone Modify 6: TVF & TVA Envelope Decay |
+|   0x16 | Byte | Tone Modify 7: TVF & TVA Envelope Release |
+|   0x17 | Byte | Tone Modify 8: Vibrato delay |
 
 
 ## Absolute addresses used to access data
