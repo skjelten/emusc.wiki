@@ -61,11 +61,11 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   -0x0e| Word |  |
 |   -0x0c| Word |  |
 |   -0x0a| Word | ? Used during note partial init stuff |
-|   -0x08|      | 0 or 4, depending on 8th bit on TVA? Envelope Time T1 (exp vs lin) |
-|   -0x07|      | 0 or 4, depending on 8th bit on TVA? Envelope Time T2 (exp vs lin) |
-|   -0x06|      | 0 or 4, depending on 8th bit on TVA? Envelope Time T3 (exp vs lin) |
-|   -0x05|      | 0 or 4, depending on 8th bit on TVA? Envelope Time T4 (exp vs lin) |
-|   -0x04|      | 0 or 4, depending on 8th bit on TVA? Envelope Time T5 (exp vs lin) |
+|   -0x08| Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time |
+|   -0x07| Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T2 (exp vs lin) |
+|   -0x06| Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T3 (exp vs lin) |
+|   -0x05| Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T4 (exp vs lin) |
+|   -0x04| Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T5 (exp vs lin) |
 |   -0x02|      | Memory offset (usually r1) for data at 0xcaXX belonging to that note |
 |    0x00|      | Index & content of LUT.EnvelopPhases[] 2=Atatck1, 4=Attack2, 6=Decay1, 8=Decay2, a=Sustain, c=Release??? |
 |    0x02|      | Index in LUT.EnvelopePhases. Index update from same table. |
@@ -78,12 +78,12 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |    0x16| Word | Magic word added to the magic word in 0xAC5A. Related to 0x12. Simul. notes!?  |
 |    0x18| Word | LSB Accumulated volume, including mster vol, part vol, expr, etc. |
 |    0x1a| Word | LSB Accumulated volume defined as: MSB=MSB from +0x18 LSB=0xba |
-|    0x1c| Word | TVA output in release phase |
-|    0x1e| Word | TVA output in attack, decay and release phases |
+|    0x1c| Word | Internal TVA envelope value used for calculating changes between iterations |
+|    0x1e| Word | TVA envelope output |
 |    0x20| Word | TVF variable in the TVFUpdate sub. Copy of 0x56 and other place of W0x54 |
 |    0x22| Word | Complete TVF Depth including LFO modulation |
 |    0x24|      | Cleared if TVF is disabled, and in TVF init |
-|    0x26|      | Cleared if TVF is disabled, and in TVF init. Output from LUT.67ba_unknown[] |
+|    0x26| Word | TVF envelope output |
 |    0x28| Byte | Coarse pitch offset (8 bit) |
 |    0x29| Byte | Original Key from Sample definition + some minor adjustment (see 0x48a3) |
 |    0x2b|      | Pitch related somehow - related to 0x42 |
@@ -118,7 +118,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |    0x5a| Word | TVF Level L3 init |
 |    0x5c| Word | TVF Level L4 init |
 |    0x5e| Word | TVF Level L5 init |
-|    0x61| Byte | Relatert til ukjent LUT i 0x6b06 + TVA envelope og 0x1c over |
+|    0x60| Byte | TVA Phase start value |
+|    0x61| Byte | TVA Phase end value |
 |    0x65| Byte | Set to 0xff if TVF disabled, and 0 in TVF init |
 |    0x66| Byte | Set to 3 if TVF is disabled, 1 if lowpass and 3 if highpass |
 |    0x67| Byte | TVF Resonance |
