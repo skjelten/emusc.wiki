@@ -49,7 +49,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   -0x2a|      | TVF Envelope Time Key Follow T5 |
 |   -0x28|      | TVF Envelope Time Velocity Sensitivtty T1&T2 |
 |   -0x26|      | TVF Envelope Time Velocity Sensitivity T3-> |
-|   -0x22|      | ? Envelope related (multiplier) somehow |
+|   -0x22| Word | TVA Envelope Time Key Follow #2 LUT |
 |   -0x20| Word | Envelope Time Key Follow? |
 |   -0x1a| Byte | Set to 0xff as the first step in every note update (125 Hz). All notes cleared (->0) in some loop when all notes are complete?. 
 |   -0x19| Byte | LFO1 Rate from Instrument definition in Control ROM |
