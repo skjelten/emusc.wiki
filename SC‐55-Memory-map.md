@@ -49,9 +49,9 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   -0x2a|      | TVF Envelope Time Key Follow T5 |
 |   -0x28|      | TVF Envelope Time Velocity Sensitivtty T1&T2 |
 |   -0x26|      | TVF Envelope Time Velocity Sensitivity T3-> |
-|   -0x22|      | ? Envelope related (multiplier) somehow |
+|   -0x22| Word | TVA Envelope Time Key Follow #2 LUT |
 |   -0x20| Word | Envelope Time Key Follow? |
-|   -0x1a| Byte | Set to 0xff as the first step in every note update (125 Hz). All notes cleared (->0) in some loop when all notes are complete?. 
+|   -0x1a| Byte | Used as flag to indicate that a Note Partial is being processed 
 |   -0x19| Byte | LFO1 Rate from Instrument definition in Control ROM |
 |   -0x18|      | Cleared if TVF disabled, and in TVF init, 0x26 (MSB) 0xBAr2 (LSB) |
 |   -0x16|      | Cleared if TVF disabled, and in TVF init, set to 0x24 in Vsens (16 bit) |
@@ -67,8 +67,9 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   -0x05| Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T4 (exp vs lin) |
 |   -0x04| Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T5 (exp vs lin) |
 |   -0x02|      | Memory offset (usually r1) for data at 0xcaXX belonging to that note |
-|    0x00|      | Index & content of LUT.EnvelopPhases[] 2=Atatck1, 4=Attack2, 6=Decay1, 8=Decay2, a=Sustain, c=Release??? |
-|    0x02|      | Index in LUT.EnvelopePhases. Index update from same table. |
+|    0x00| Word | TVA envelope phase. Used as index for e.g. LUT.EnvelopPhases[] <br/> &nbsp; 0x0 => Ready to be started <br/> &nbsp; 0x2 => Atatck 1 <br/> &nbsp; 0x4 => Attack 2 <br/> &nbsp; 0x6 => Decay 1 <br/> &nbsp; 0x8 => Decay 2 <br/> &nbsp; 0xa => Sustain <br/> &nbsp; 0xc => Release <br/> &nbsp; 0xe => Termination? <br/> &nbsp; 0x10 => Variation of termination? <br/> &nbsp; 0x12 => Variation of termination? |
+|    0x02| Word | TVF envelope phase (to be verified!) |
+|    0x04| Word | Pitch envelope phase (to be verified!) |
 |    0x06| Word | Some kind of TVA counter (0-0xffff) working as fade-in? Unable to trigger, always 0xffff |
 |    0x08| Word | Normalized phase accumulator for TVA envelope AD&R phases (0 - 0xffff) |
 |    0x0a| Word | Normalized phase accumulator for TVF envelope AD&R phases (0 - 0xffff) Not verified!|
@@ -82,7 +83,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |    0x1e| Word | TVA envelope output |
 |    0x20| Word | TVF variable in the TVFUpdate sub. Copy of 0x56 and other place of W0x54 |
 |    0x22| Word | Complete TVF Depth including LFO modulation |
-|    0x24|      | Cleared if TVF is disabled, and in TVF init |
+|    0x24| Word | Cleared if TVF is disabled, and in TVF init. TVF internal envelope value similarly to 0x1c for TVA? |
 |    0x26| Word | TVF envelope output |
 |    0x28| Byte | Coarse pitch offset (8 bit) |
 |    0x29| Byte | Original Key from Sample definition + some minor adjustment (see 0x48a3) |
@@ -121,7 +122,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |    0x60| Byte | TVA Phase start value |
 |    0x61| Byte | TVA Phase end value |
 |    0x65| Byte | Set to 0xff if TVF disabled, and 0 in TVF init |
-|    0x66| Byte | Set to 3 if TVF is disabled, 1 if lowpass and 3 if highpass |
+|    0x66| Byte | TVF filter type <br/> &nbsp; 0 => No filter <br/> &nbsp; 1 => Low-pass filter <br/> &nbsp; 3 => High-pass filter|
 |    0x67| Byte | TVF Resonance |
 |    0x68| Byte | Set to 0x40 if TVF is disabled, and in TVF init |
 |    0x6a| Byte | Pitch Envelope Level L0 -> Pitch Envelope Level L0 ADJUSTED |
@@ -180,7 +181,7 @@ These addresses are used to access data without any relative index.
 
 | Address | Size | Description |
 | ------: | :--: | :---------- |
-|  0xac42 |      | Set in NewNote to 0xff if 0xc9d4 bit 7 = 0 |
+|  0xac42 |      | Related to TVA output. Extremely noisy signal, but fixed at phase end value during sustain phase. Used many places, inc. in MainLoop. Set in NewNote to 0xff if 0xc9d4 bit 7 = 0. Set to 0 whenever TVA phase is set beyond release (-> termination) |
 |  0xc914 |      | Init to? |
 |  0xc92c |      | Init to? (0xa1b6) |
 |  0xc95c |      | Key velocity |
@@ -197,6 +198,8 @@ These addresses are used to access data without any relative index.
 |  0xcaf4 |      | Unknown. Some memory offset used with notes. 0x54e4 from 0xcaf4 = memory address jump in ROM:54DE |
 |  0xcb0c |      | Init ? |
 |  0xcb48 |      | Observed used for storing r1 in relation to LUT.676a and cac4 & cadc |
+|  0xcb4a |      | Memory offset for partial 1 in a Note |
+|  0xcb4c |      | Memory offset for partial 2 in a Note with 2 partials |
 |  0xcb4e |      | Used for storing memory offset for active Part for a Note Partial (output from LUT.PartSettings[]) |
 |  0xcb50 | Byte | Used as some index for controller value inputs, but seems always = 0 |
 |  0xcb51 | Byte | Reverb character |
