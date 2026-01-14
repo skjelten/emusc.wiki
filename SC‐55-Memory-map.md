@@ -177,56 +177,78 @@ Part Settings consists of 16 buffers, one for each available part, and all their
 
 
 ## Absolute addresses used to access data
-These addresses are used to access data without any relative index.
+These addresses are used to access data without any relative index. Typically used for reading external events such as note information from a new note. Typically read from an absolute address and then immediately placed in a new memory position that is offset to the dedicated Note Partial for that note (see next table below).
 
 | Address | Size | Description |
 | ------: | :--: | :---------- |
 |  0xac42 |      | Related to TVA output. Extremely noisy signal, but fixed at phase end value during sustain phase. Used many places, inc. in MainLoop. Set in NewNote to 0xff if 0xc9d4 bit 7 = 0. Set to 0 whenever TVA phase is set beyond release (-> termination) |
-|  0xc914 |      | Init to? |
-|  0xc92c |      | Init to? (0xa1b6) |
-|  0xc95c |      | Key velocity |
-|  0xc98c |      | Some value directly related to Pitch Key Follow. <br/>MSB = inst.index somehow (Piano 1/2 = 0), LSB = MIDI key |
-|  0xc9d4 |      | MSB = inst.index somehow (Piano 1/2 = 0), LSB = ? Always 0xff?(0xa1b1) |
-|  0xc9ec |      | Some kind of memory index. 0 at Piano1 and increase 0xd8 per instr. (0xa1c2) |
-|  0xca1c |      | Init to? = 0xca64 (0xa1d2) |
-|  0xca34 |      | Init to? (0xa1c4) |
-|  0xca64 |      | Init to? = 0xca1c (0xa1d2) |
-|  0xca7c |      | Cr.Pitch related. Changes when changing both Key Shifts, but not tune |
-|  0xcaac |      | Init to? (0xa1d3) |
-|  0xcac4 |      | Used as index for LUT.NoteRingBuf[]. Used both with r1 and r3 i ||. Def 0xff |
-|  0xcadc |      | Seems always used similarly and together with 0xcac4. Partials? |
-|  0xcaf4 |      | Unknown. Some memory offset used with notes. 0x54e4 from 0xcaf4 = memory address jump in ROM:54DE |
-|  0xcb0c |      | Init ? |
-|  0xcb48 |      | Observed used for storing r1 in relation to LUT.676a and cac4 & cadc |
-|  0xcb4a |      | Memory offset for partial 1 in a Note |
-|  0xcb4c |      | Memory offset for partial 2 in a Note with 2 partials |
-|  0xcb4e |      | Used for storing memory offset for active Part for a Note Partial (output from LUT.PartSettings[]) |
-|  0xcb50 | Byte | Used as some index for controller value inputs, but seems always = 0 |
-|  0xcb51 | Byte | Reverb character |
-|  0xcb52 | Byte | Reverb Pre-LPF |
-|  0xcb53 | Byte | Reverb Level |
-|  0xcb54 | Byte | Reverb Time |
-|  0xcb55 | Byte | Reverb Delay Feedback |
-|  0xcb56 | Byte | shlr - Reverb Send Level to Chorus |
-|  0xcb57 | Byte | Chorus Pre-LPF |
-|  0xcb58 | Byte | Chorus Level |
-|  0xcb59 | Byte | Chorus Feedback |
-|  0xcb5a | Byte | shlr - Chorus Delay |
-|  0xcb5b | Byte | Chorus Rate |
-|  0xcb5c | Byte | Chorus Depth |
-|  0xcb5d | Byte | shlr - Chorus Send Level to Reverb |
-|  0xcb6c |      | Reverb something. Reverb macro? |
-|  0xcv6e |      | Chorus related. Chorus macro |
+|  0xa090 | Word | |
+|  0xa1b0 | Byte | Unknown. See ROM:121f |
+|  0xa1b1 | Byte | Unknown. See ROM:125d |
+|  0xa1b2 | Byte | Unknown. See ROM:134e |
+|  0xa1b3 | Byte | Unknown. See ROM:1352 |
+|  0xa1b4 | Byte | Unknown. See ROM:13ad |
+|  0xa1b9 | Byte | Slightly processed Key Velocity (moved to -> 0xc944,r1) |
+|  0xa1bc | Byte | Key velocity (moved to -> 0xc95c,r1) |
+|  0xa1be | Byte | Unknown |
+|  0xa1c2 | Word | Unknown. See ROM:1226 |
+|  0xa1c6 | Word | Unknown. See ROM:1346 |
+|  0xa1c8 | Word | Unknown. See ROM:15df |
+|  0xa1ca | Word | Unknown. See ROM:13d1 |
+|  0xa1cc | Byte | Portamento Control |
 
 
-## Commonly used address offsets
-This is just a loose list of offsets that are typically used in combination with r1 or r3 to access common parameters.
+## Relative addresses used to place data inside a Note Partial
+After data has been received from e.g. an interrupt handler in the event of a _note on_ event, and this has been read from an absolute address (see above), it is typically placed inside a Note Partial buffer. This is done by using the following offsets together with an integer address in the range of 0 - 0x17 (the 24 Note Partials available on an SC-55). This is also why each address offset increases with 24 bytes for each variable.
 
 | Offset | Size | Description |
 | -----: | :--: | :---------- |
 | 0xc8e4 |      | Roland Part ID. Used as index to LUT.PartSettings[] |
 | 0xc8fc |      | MIDI key |
-| 0xc98c | Byte | Related to Pitch key follow and Pitch correction curve |
+| 0xc914 | Byte | Init to? |
+| 0xc92c | Byte | Init to? (0xa1b6) |
+| 0xc944 | Byte | Slightly processed Key Velocity |
+| 0xc95c | Byte | Key Velocity |
+| 0xc974 | Byte | Portamento Control |
+| 0xc98c | Byte | Some value directly related to Pitch Key Follow and pitch correction curve. <br/>MSB = inst.index somehow (Piano 1/2 = 0), LSB = MIDI key |
+| 0xc9d4 | Byte | MSB = inst.index somehow (Piano 1/2 = 0), LSB = ? Always 0xff?(0xa1b1) |
+| 0xc9ec | Byte | Some kind of memory index. 0 at Piano1 and increase 0xd8 per instr. (0xa1c2) |
+| 0xca1c | Byte | Init to? = 0xca64 (0xa1d2) |
+| 0xca34 | Byte | Init to? (0xa1c4) |
+| 0xca64 | Byte | Init to? = 0xca1c (0xa1d2) |
+| 0xca7c | Byte | Cr.Pitch related. Changes when changing both Key Shifts, but not tune |
+| 0xcaac | Byte | Init to? (0xa1d3) |
+| 0xcac4 | Byte | Used as index for LUT.NoteRingBuf[]. Used both with r1 and r3 i ||. Def 0xff |
+| 0xcadc | Byte | Seems always used similarly and together with 0xcac4. Partials? |
+| 0xcaf4 | Byte | Unknown. Some memory offset used with notes. 0x54e4 from 0xcaf4 = memory address jump in ROM:54DE |
+| 0xcb0c | Byte | Init ? |
+| 0xcb48 | Byte | Observed used for storing r1 in relation to LUT.676a and cac4 & cadc |
+| 0xcb4a | Byte | Memory offset for partial 1 in a Note |
+| 0xcb4c | Byte | Memory offset for partial 2 in a Note with 2 partials |
+| 0xcb4e | Byte | Used for storing memory offset for active Part for a Note Partial (output from LUT.PartSettings[]) |
+| 0xcb50 | Byte | Used as some index for controller value inputs, but seems always = 0 |
+| 0xcb51 | Byte | Reverb character |
+| 0xcb52 | Byte | Reverb Pre-LPF |
+| 0xcb53 | Byte | Reverb Level |
+| 0xcb54 | Byte | Reverb Time |
+| 0xcb55 | Byte | Reverb Delay Feedback |
+| 0xcb56 | Byte | shlr - Reverb Send Level to Chorus |
+| 0xcb57 | Byte | Chorus Pre-LPF |
+| 0xcb58 | Byte | Chorus Level |
+| 0xcb59 | Byte | Chorus Feedback |
+| 0xcb5a | Byte | shlr - Chorus Delay |
+| 0xcb5b | Byte | Chorus Rate |
+| 0xcb5c | Byte | Chorus Depth |
+| 0xcb5d | Byte | shlr - Chorus Send Level to Reverb |
+| 0xcb6c | Byte | Reverb something. Reverb macro? |
+| 0xcv6e | Byte | Chorus related. Chorus macro |
+
+
+## Other commonly used address offsets
+This is just a loose list of offsets that are typically used in combination with r1 or r3 to access common parameters.
+
+| Offset | Size | Description |
+| -----: | :--: | :---------- |
 | 0x9060 | Word | Pitch Control controller value from ModWheel |
 | 0x91c0 | Word | Pitch Control controller value from PitchBend |
 | 0x9320 | Word | Pitch Control controller value from AfterTouch (not verified) |
