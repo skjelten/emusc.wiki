@@ -5,160 +5,160 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 
 | Offset | Size | Description |
 | -----: | :--: | :---------- |
-|   -0x80| Word | LFO1 TVA Depth corrected for neg. value and byte swap |
-|   -0x7e| Word | LFO1 TVF Depth corrected for neg. value and after LUT.LFOTVFDepth[] |
-|   -0x7c| Word | LFO1 Pitch Depth corrected for Vibrato Depth etc. and after LUT.LFOPitchDepth[] |
-|   -0x7a| Word | LFO1 TVA Depth including LFO1 fade (after -0x80) ready for applying |
-|   -0x78| Word | LFO1 TVF Depth including LFO1 fade (after -0x7e), ready for applying in TVFApply_sub |
-|   -0x76| Word | LFO1 Pitch Depth including LFO1 fade (after -0x7c), ready for applying
-|   -0x74| Byte | Total rate of LFO1: sum of LFO1 rate and Vibrato rate |
-|   -0x72| Word | Controller Value: LFO1 Rate |
-|   -0x70| Word | LFO1 Fade-in (from LUT) LFO2 perhaps? |
-|   -0x6e| Word | LFO1 Fade-in from LUT?? LFO2? LFO Delay? Just after LUT.LFODelayFade[] |
-|   -0x6c| Word | LFO1 Waveform Roland ID |
-|   -0x6a| Word | LFO1 Waveform from inst. def. in Control ROM |
-|   -0x68| Word | LFO2? related counter? if 0xffff we are running, if not we have not initialized all yet!? LFO TVA/F |
-|   -0x66| Word | LFO1 fade used when calc. TVA/F Depth. When 0xffff -> -0x7a = 0x80 and -0x78 = 0x7e |
-|   -0x64| Word | Random number related to LFO stuff (same as -0x62) |
-|   -0x62| Word | Random number related to LFO stuff (same as -0x64) |
-|   -0x60| Word | LFO1 output |
-|   -0x5e| Word | LFO2 TVA Depth |
-|   -0x5c| Word | LFO TVF Depth (after LUT) |
-|   -0x5a| Word | LFO2 Pitch Depth after LUT.PitchDepth[] |
-|   -0x58| Word | LFO2 TVA Depth |
-|   -0x56| Word | LFO but what? |
-|   -0x54| Word | LFO but what? |
-|   -0x52| Byte | LFO2 rate from partial definition (PD#1) |
-|   -0x51| Byte | Tested against every LFO update as a check to see we if have LFO at all. Rate from ROM? |
-|   -0x50| Word | Controller Value: LFO2 Rate |
-|   -0x4e| Word | LFO2 delay from LUT |
-|   -0x4c| Word | LFO2 fade from LUT |
-|   -0x4a| Word | LFO2 waveform ID from WaveformLUT |
-|   -0x48| Word | LFO2 phase shift (the two most significant bits in waveform byte from ROM) |
-|   -0x46| Word | LFO2 but what? |
-|   -0x44| Word | LFO2 but what? |
-|   -0x42| Word | Random number. Same as -0x40. Related to LFO2. |
-|   -0x40| Word | Random number. Same as -0x42. Related to LFO2. |
-|   -0x3e| Word | LFO2 output |
-|   -0x3c| Word | Random number used for random pitch (word_34 + swap) |
-|   -0x3b|      | Initialized at NewNote from 0xc9d4. Tst bit 7 -> 0xac42 = 0xff. |
-|   -0x38|      | Pitch Envelope Depth from LUT |
-|   -0x30|      | 8 if TVF envelope length (calculated in TVFApply sub) > 8 |
-|   -0x2e|      | TVF Cutoff Velocity Sensitivity OR Part Settings???!? |
-|   -0x2c|      | TVF Envelope Time Key Follow T1 |
-|   -0x2a|      | TVF Envelope Time Key Follow T5 |
-|   -0x28|      | TVF Envelope Time Velocity Sensitivtty T1&T2 |
-|   -0x26|      | TVF Envelope Time Velocity Sensitivity T3-> |
-|   -0x22| Word | TVA Envelope Time Key Follow #2 LUT |
-|   -0x20| Word | Envelope Time Key Follow? |
-|   -0x1a| Byte | Used as flag to indicate that a Note Partial is being processed 
-|   -0x19| Byte | LFO1 Rate from Instrument definition in Control ROM |
-|   -0x18|      | Cleared if TVF disabled, and in TVF init, 0x26 (MSB) 0xBAr2 (LSB) |
-|   -0x16|      | Cleared if TVF disabled, and in TVF init, set to 0x24 in Vsens (16 bit) |
-|   -0x14| Byte | 1st. byte in the 3 byte memory address to Note Partial's sample. Byte 2 & 3 are in offset -0x10. |
-|   -0x13| Byte |
-|   -0x10| Word | 2nd. and 3rd. byte in the memory address to Note Partial's sample |
-|   -0x0e| Word |  |
-|   -0x0c| Word |  |
-|   -0x0a| Word | ? Used during note partial init stuff |
-|   -0x08| Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time |
-|   -0x07| Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T2 (exp vs lin) |
-|   -0x06| Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T3 (exp vs lin) |
-|   -0x05| Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T4 (exp vs lin) |
-|   -0x04| Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T5 (exp vs lin) |
-|   -0x02|      | Memory offset (usually r1) for data at 0xcaXX belonging to that note |
-|    0x00| Word | TVA envelope phase. Used as index for e.g. LUT.EnvelopPhases[] <br/> &nbsp; 0x0 => Ready to be started <br/> &nbsp; 0x2 => Atatck 1 <br/> &nbsp; 0x4 => Attack 2 <br/> &nbsp; 0x6 => Decay 1 <br/> &nbsp; 0x8 => Decay 2 <br/> &nbsp; 0xa => Sustain <br/> &nbsp; 0xc => Release <br/> &nbsp; 0xe => Termination? <br/> &nbsp; 0x10 => Variation of termination? <br/> &nbsp; 0x12 => Variation of termination? |
-|    0x02| Word | TVF envelope phase (to be verified!) |
-|    0x04| Word | Pitch envelope phase (to be verified!) |
-|    0x06| Word | Some kind of TVA counter (0-0xffff) working as fade-in? Unable to trigger, always 0xffff |
-|    0x08| Word | Normalized phase accumulator for TVA envelope AD&R phases (0 - 0xffff) |
-|    0x0a| Word | Normalized phase accumulator for TVF envelope AD&R phases (0 - 0xffff) Not verified!|
-|    0x12| Word | TVA Envelope fractional time remainder. Stores leftover fractions from previous divisions. |
-|    0x14| Word | 0. Used and cleared for each TVF update. Releated to time step size. Same as above, but for TVF? |
-|    0x14| Word | Also used for storing waveform on LFO waveform (index to LUT) Only LFO1? |
-|    0x16| Word | Magic word added to the magic word in 0xAC5A. Related to 0x12. Simul. notes!?  |
-|    0x18| Word | LSB Accumulated volume, including mster vol, part vol, expr, etc. |
-|    0x1a| Word | LSB Accumulated volume defined as: MSB=MSB from +0x18 LSB=0xba |
-|    0x1c| Word | Internal TVA envelope value used for calculating changes between iterations |
-|    0x1e| Word | TVA envelope output |
-|    0x20| Word | TVF variable in the TVFUpdate sub. Copy of 0x56 and other place of W0x54 |
-|    0x22| Word | Complete TVF Depth including LFO modulation |
-|    0x24| Word | Cleared if TVF is disabled, and in TVF init. TVF internal envelope value similarly to 0x1c for TVA? |
-|    0x26| Word | TVF envelope output |
-|    0x28| Byte | Coarse pitch offset (8 bit) |
-|    0x29| Byte | Original Key from Sample definition + some minor adjustment (see 0x48a3) |
-|    0x2b|      | Pitch related somehow - related to 0x42 |
-|    0x2c| Byte | Pitch env releated? Observed initialized to same as 0x6b and 0x2d |
-|    0x2d| Byte | Pitch env releated? Observed initialized to same as 0x6b and 0x2c |
-|    0x2e| Word | Memory address to the active Part Settings |
-|    0x30| Word | Instrument drum reference (drumset[key]). Always 0 if not a drum. |
-|    0x34| Word | Calculated left and right pan (one byte each) |
-|    0x36| Word | Current PAN value in Part (only LSB in use) |
-|    0x38| Word | Panpot from partial definition |
-|    0x3a| Word | Seems to store (LSB) Chorus + (MSB) Reverb |
-|    0x3c|      | Fine pitch offset. Overflow goes to 0x28. (16 bit + 8 bit 0x28) |
-|    0x3e| Word | Some Pitch related stuff (changes with e.g. pitch key follow)(16 bit). See 0x29. |
-|    0x40| Word | Same as 0x3e, but with Fine Volume from Sample definition subtracted (more or less?) |
-|    0x42|      | Pitch related somehow (see 0x2b) |
-|    0x44| Word | Related to 0x6b, same as 0x46 in certain scenario. Related to envelopes somehow |
-|    0x46| Word | Related to 0x6b, same as 0x44 in certain scenario. Related to envelopes somehow |
-|    0x48| Word | Used when updating ext chip? |
-|    0x4a| Byte | TVF Envelope Time T1 |
-|    0x4b| Byte | TVF Envelope Time T2 |
-|    0x4c| Byte | TVF Envelope Time T3 |
-|    0x4d| Byte | TVF Envelope Time T4 |
-|    0x4e| Byte | TVF Envelope Time T5 |
-|    0x4f| Byte | TVF Envelope Time T1 & 0x7f  TVA?????????? |
-|    0x50| Byte | TVF Envelope Time T2 & 0x7f |
-|    0x51| Byte | TVF Envelope Time T3 & 0x7f |
-|    0x52| Byte | TVF Envelope Time T4 & 0x7f |
-|    0x53| Byte | TVF Envelope Time T5 & 0x7f |
-|    0x54| Byte | TVF Freq Key Follow calculation (but different for some release!?) |
-|    0x56| Word | TVF Level L1 init |
-|    0x58| Word | TVF Level L2 init |
-|    0x5a| Word | TVF Level L3 init |
-|    0x5c| Word | TVF Level L4 init |
-|    0x5e| Word | TVF Level L5 init |
-|    0x60| Byte | TVA Phase start value |
-|    0x61| Byte | TVA Phase end value |
-|    0x65| Byte | Set to 0xff if TVF disabled, and 0 in TVF init |
-|    0x66| Byte | TVF filter type <br/> &nbsp; 0 => No filter <br/> &nbsp; 1 => Low-pass filter <br/> &nbsp; 3 => High-pass filter|
-|    0x67| Byte | TVF Resonance |
-|    0x68| Byte | Set to 0x40 if TVF is disabled, and in TVF init |
-|    0x6a| Byte | Pitch Envelope Level L0 -> Pitch Envelope Level L0 ADJUSTED |
-|    0x6b| Byte | Pitch Envelope Level L1 -> Pitch Envelope Level L1 ADJUSTED |
-|    0x6c| Byte | Pitch Envelope Level L2 -> Pitch Envelope Level L2 ADJUSTED |
-|    0x6d| Byte | Pitch Envelope Level L3 -> Pitch Envelope Level L3 ADJUSTED |
-|    0x6e| Byte | Coarse pitch offset (8 bit) |
-|    0x6f| Byte | Pitch Envelope Level L4 -> Pitch Envelope Level L4 ADJUSTED |
-|    0x70|      | Related to 0x6a |
-|    0x72|      | Related to 0x6b, same as 0x44 and 0x46 |
-|    0x74|      | Related to 0x6c |
-|    0x76|      | Related to 0x6d |
-|    0x78|      | Fine pitch offset (16 bit) |
-|    0x7a|      | Related to 0x6f |
-|    0x7c| Word | Magic stuff for the 0xAC5A RAM variable. Very much related to e.g. +0x16 |
-|    0x86| Word | Used but unknown |
-|    0x88| Word | Controller Value: TVF Cutoff |
-|    0x8a| Word | Controller Value: Amplitude |
-|    0x8c| Word | Controller Value: LFO1 TVF Depth |
-|    0x8e| Word | Controller Value: LFO1 TVA Depth |
-|    0x90| Word | Controller Value: LFO1 Pitch Depth |
-|    0x92| Word | Controller Value: LFO2 Pitch Depth |
-|    0x94| Word | Controller Value: LFO2 TVF Depth |
-|    0x96| Word | Controller Value: LFO2 TVA Depth |
-|    0x98| Byte | Used with +0x9c to reach extended RAM (Control ROM). Initialized at NewNote to 0xca1c. |
-|    0x99| Byte | Used with +0x9e to reach extended RAM (Control ROM). Initialized at NewNote to 0xca64. |
-|    0x9a| Byte | Used with +0xa0 to reach extended RAM (Control ROM). Initialized at NewNote to 0xcaac. |
-|    0x9b| Byte | Seems to active Part ID (in Roland ID format) |
-|    0x9c| Word | Memory offset to Instrument Parameters in the Control ROM. Used with +0x98. |
-|    0x9e| Word | Memory offset to Instrument Partial definitions in the Control ROM. Used with +0x99. |
-|    0xa0| Word | Memory offset to Sample definitions in the Control ROM. Used with +0x9a. |
-|    0xa2| Byte | Instrument Partial definition byte 8. Always unused in Control ROM for v1.21 and always 0xff. |
-|    0xa3| Byte | TVF Base Filter Cutoff Frequency |
-|    0xa4| Byte | Unknown |
-|    0xa6| Word | A calculated vale (sub and 32bit divide) of +0xa4 (byte) |
-|    0xa8|      | LFO1 Pitch Depth from Control ROM (before using LUT). Needs Vibrato Depth before LUT! See -0x7c |
+|  -0x80 | Word | LFO1 TVA Depth corrected for neg. value and byte swap |
+|  -0x7e | Word | LFO1 TVF Depth corrected for neg. value and after LUT.LFOTVFDepth[] |
+|  -0x7c | Word | LFO1 Pitch Depth corrected for Vibrato Depth etc. and after LUT.LFOPitchDepth[] |
+|  -0x7a | Word | LFO1 TVA Depth including LFO1 fade (after -0x80) ready for applying |
+|  -0x78 | Word | LFO1 TVF Depth including LFO1 fade (after -0x7e), ready for applying in TVFApply_sub |
+|  -0x76 | Word | LFO1 Pitch Depth including LFO1 fade (after -0x7c), ready for applying
+|  -0x74 | Byte | Total rate of LFO1: sum of LFO1 rate and Vibrato rate |
+|  -0x72 | Word | Controller Value: LFO1 Rate |
+|  -0x70 | Word | LFO1 Fade-in (from LUT) LFO2 perhaps? |
+|  -0x6e | Word | LFO1 Fade-in from LUT?? LFO2? LFO Delay? Just after LUT.LFODelayFade[] |
+|  -0x6c | Word | LFO1 Waveform Roland ID |
+|  -0x6a | Word | LFO1 Waveform from inst. def. in Control ROM |
+|  -0x68 | Word | LFO2? related counter? if 0xffff we are running, if not we have not initialized all yet!? LFO TVA/F |
+|  -0x66 | Word | LFO1 fade used when calc. TVA/F Depth. When 0xffff -> -0x7a = 0x80 and -0x78 = 0x7e |
+|  -0x64 | Word | Random number related to LFO stuff (same as -0x62) |
+|  -0x62 | Word | Random number related to LFO stuff (same as -0x64) |
+|  -0x60 | Word | LFO1 output |
+|  -0x5e | Word | LFO2 TVA Depth |
+|  -0x5c | Word | LFO TVF Depth (after LUT) |
+|  -0x5a | Word | LFO2 Pitch Depth after LUT.PitchDepth[] |
+|  -0x58 | Word | LFO2 TVA Depth |
+|  -0x56 | Word | LFO but what? |
+|  -0x54 | Word | LFO but what? |
+|  -0x52 | Byte | LFO2 rate from partial definition (PD#1) |
+|  -0x51 | Byte | Tested against every LFO update as a check to see we if have LFO at all. Rate from ROM? |
+|  -0x50 | Word | Controller Value: LFO2 Rate |
+|  -0x4e | Word | LFO2 delay from LUT |
+|  -0x4c | Word | LFO2 fade from LUT |
+|  -0x4a | Word | LFO2 waveform ID from WaveformLUT |
+|  -0x48 | Word | LFO2 phase shift (the two most significant bits in waveform byte from ROM) |
+|  -0x46 | Word | LFO2 but what? |
+|  -0x44 | Word | LFO2 but what? |
+|  -0x42 | Word | Random number. Same as -0x40. Related to LFO2. |
+|  -0x40 | Word | Random number. Same as -0x42. Related to LFO2. |
+|  -0x3e | Word | LFO2 output |
+|  -0x3c | Word | Random number used for random pitch (word_34 + swap) |
+|  -0x3b |      | Initialized at NewNote from 0xc9d4. Tst bit 7 -> 0xac42 = 0xff. |
+|  -0x38 |      | Pitch Envelope Depth from LUT |
+|  -0x30 |      | 8 if TVF envelope length (calculated in TVFApply sub) > 8 |
+|  -0x2e |      | TVF Cutoff Velocity Sensitivity OR Part Settings???!? |
+|  -0x2c |      | TVF Envelope Time Key Follow T1 |
+|  -0x2a |      | TVF Envelope Time Key Follow T5 |
+|  -0x28 |      | TVF Envelope Time Velocity Sensitivtty T1&T2 |
+|  -0x26 |      | TVF Envelope Time Velocity Sensitivity T3-> |
+|  -0x22 | Word | TVA Envelope Time Key Follow #2 LUT |
+|  -0x20 | Word | Envelope Time Key Follow? |
+|  -0x1a | Byte | Used as flag to indicate that a Note Partial is being processed 
+|  -0x19 | Byte | LFO1 Rate from Instrument definition in Control ROM |
+|  -0x18 |      | Cleared if TVF disabled, and in TVF init, 0x26 (MSB) 0xBAr2 (LSB) |
+|  -0x16 |      | Cleared if TVF disabled, and in TVF init, set to 0x24 in Vsens (16 bit) |
+|  -0x14 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample. Byte 2 & 3 are in offset -0x10. |
+|  -0x13 | Byte |
+|  -0x10 | Word | 2nd. and 3rd. byte in the memory address to Note Partial's sample |
+|  -0x0e | Word |  |
+|  -0x0c | Word |  |
+|  -0x0a | Word | ? Used during note partial init stuff |
+|  -0x08 | Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time |
+|  -0x07 | Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T2 (exp vs lin) |
+|  -0x06 | Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T3 (exp vs lin) |
+|  -0x05 | Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T4 (exp vs lin) |
+|  -0x04 | Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T5 (exp vs lin) |
+|  -0x02 |      | Note Partial ID, integer from 0 - 0x17. Used as memory offset (usually r1) for storing dynamic data for a Note Partial |
+|   0x00 | Word | TVA envelope phase. Used as index for e.g. LUT.EnvelopPhases[] <br/> &nbsp; 0x0 => Ready to be started <br/> &nbsp; 0x2 => Atatck 1 <br/> &nbsp; 0x4 => Attack 2 <br/> &nbsp; 0x6 => Decay 1 <br/> &nbsp; 0x8 => Decay 2 <br/> &nbsp; 0xa => Sustain <br/> &nbsp; 0xc => Release <br/> &nbsp; 0xe => Termination? <br/> &nbsp; 0x10 => Variation of termination? <br/> &nbsp; 0x12 => Variation of termination? |
+|   0x02 | Word | TVF envelope phase (to be verified!) |
+|   0x04 | Word | Pitch envelope phase (to be verified!) |
+|   0x06 | Word | Some kind of TVA counter (0-0xffff) working as fade-in? Unable to trigger, always 0xffff |
+|   0x08 | Word | Normalized phase accumulator for TVA envelope AD&R phases (0 - 0xffff) |
+|   0x0a | Word | Normalized phase accumulator for TVF envelope AD&R phases (0 - 0xffff) Not verified!|
+|   0x12 | Word | TVA Envelope fractional time remainder. Stores leftover fractions from previous divisions. |
+|   0x14 | Word | 0. Used and cleared for each TVF update. Releated to time step size. Same as above, but for TVF? |
+|   0x14 | Word | Also used for storing waveform on LFO waveform (index to LUT) Only LFO1? |
+|   0x16 | Word | Magic word added to the magic word in 0xAC5A. Related to 0x12. Simul. notes!?  |
+|   0x18 | Word | LSB Accumulated volume, including mster vol, part vol, expr, etc. |
+|   0x1a | Word | LSB Accumulated volume defined as: MSB=MSB from +0x18 LSB=0xba |
+|   0x1c | Word | Internal TVA envelope value used for calculating changes between iterations |
+|   0x1e | Word | TVA envelope output |
+|   0x20 | Word | TVF variable in the TVFUpdate sub. Copy of 0x56 and other place of W0x54 |
+|   0x22 | Word | Complete TVF Depth including LFO modulation |
+|   0x24 | Word | Cleared if TVF is disabled, and in TVF init. TVF internal envelope value similarly to 0x1c for TVA? |
+|   0x26 | Word | TVF envelope output |
+|   0x28 | Byte | Coarse pitch offset (8 bit) |
+|   0x29 | Byte | Original Key from Sample definition + some minor adjustment (see 0x48a3) |
+|   0x2b |      | Pitch related somehow - related to 0x42 |
+|   0x2c | Byte | Pitch env releated? Observed initialized to same as 0x6b and 0x2d |
+|   0x2d | Byte | Pitch env releated? Observed initialized to same as 0x6b and 0x2c |
+|   0x2e | Word | Memory address to the active Part Settings |
+|   0x30 | Word | Instrument drum reference (drumset[key]). Always 0 if not a drum. |
+|   0x34 | Word | Calculated left and right pan (one byte each) |
+|   0x36 | Word | Current PAN value in Part (only LSB in use) |
+|   0x38 | Word | Panpot from partial definition |
+|   0x3a | Word | Seems to store (LSB) Chorus + (MSB) Reverb |
+|   0x3c |      | Fine pitch offset. Overflow goes to 0x28. (16 bit + 8 bit 0x28) |
+|   0x3e | Word | Some Pitch related stuff (changes with e.g. pitch key follow)(16 bit). See 0x29. |
+|   0x40 | Word | Same as 0x3e, but with Fine Volume from Sample definition subtracted (more or less?) |
+|   0x42 |      | Pitch related somehow (see 0x2b) |
+|   0x44 | Word | Related to 0x6b, same as 0x46 in certain scenario. Related to envelopes somehow |
+|   0x46 | Word | Related to 0x6b, same as 0x44 in certain scenario. Related to envelopes somehow |
+|   0x48 | Word | Pitch (details unknown) |
+|   0x4a | Byte | TVF Envelope Time T1 |
+|   0x4b | Byte | TVF Envelope Time T2 |
+|   0x4c | Byte | TVF Envelope Time T3 |
+|   0x4d | Byte | TVF Envelope Time T4 |
+|   0x4e | Byte | TVF Envelope Time T5 |
+|   0x4f | Byte | TVF Envelope Time T1 & 0x7f  TVA?????????? |
+|   0x50 | Byte | TVF Envelope Time T2 & 0x7f |
+|   0x51 | Byte | TVF Envelope Time T3 & 0x7f |
+|   0x52 | Byte | TVF Envelope Time T4 & 0x7f |
+|   0x53 | Byte | TVF Envelope Time T5 & 0x7f |
+|   0x54 | Byte | TVF Freq Key Follow calculation (but different for some release!?) |
+|   0x56 | Word | TVF Level L1 init |
+|   0x58 | Word | TVF Level L2 init |
+|   0x5a | Word | TVF Level L3 init |
+|   0x5c | Word | TVF Level L4 init |
+|   0x5e | Word | TVF Level L5 init |
+|   0x60 | Byte | TVA Phase start value |
+|   0x61 | Byte | TVA Phase end value |
+|   0x65 | Byte | Set to 0xff if TVF disabled, and 0 in TVF init |
+|   0x66 | Byte | TVF filter type <br/> &nbsp; 0 => No filter <br/> &nbsp; 1 => Low-pass filter <br/> &nbsp; 3 => High-pass filter|
+|   0x67 | Byte | TVF Resonance |
+|   0x68 | Byte | Set to 0x40 if TVF is disabled, and in TVF init |
+|   0x6a | Byte | Pitch Envelope Level L0 -> Pitch Envelope Level L0 ADJUSTED |
+|   0x6b | Byte | Pitch Envelope Level L1 -> Pitch Envelope Level L1 ADJUSTED |
+|   0x6c | Byte | Pitch Envelope Level L2 -> Pitch Envelope Level L2 ADJUSTED |
+|   0x6d | Byte | Pitch Envelope Level L3 -> Pitch Envelope Level L3 ADJUSTED |
+|   0x6e | Byte | Coarse pitch offset (8 bit) |
+|   0x6f | Byte | Pitch Envelope Level L4 -> Pitch Envelope Level L4 ADJUSTED |
+|   0x70 |      | Related to 0x6a |
+|   0x72 |      | Related to 0x6b, same as 0x44 and 0x46 |
+|   0x74 |      | Related to 0x6c |
+|   0x76 |      | Related to 0x6d |
+|   0x78 |      | Fine pitch offset (16 bit) |
+|   0x7a |      | Related to 0x6f |
+|   0x7c | Word | Magic stuff for the 0xAC5A RAM variable. Very much related to e.g. +0x16 |
+|   0x86 | Word | Used but unknown |
+|   0x88 | Word | Controller Value: TVF Cutoff |
+|   0x8a | Word | Controller Value: Amplitude |
+|   0x8c | Word | Controller Value: LFO1 TVF Depth |
+|   0x8e | Word | Controller Value: LFO1 TVA Depth |
+|   0x90 | Word | Controller Value: LFO1 Pitch Depth |
+|   0x92 | Word | Controller Value: LFO2 Pitch Depth |
+|   0x94 | Word | Controller Value: LFO2 TVF Depth |
+|   0x96 | Word | Controller Value: LFO2 TVA Depth |
+|   0x98 | Byte | Used with +0x9c to reach extended RAM (Control ROM). Initialized at NewNote to 0xca1c. |
+|   0x99 | Byte | Used with +0x9e to reach extended RAM (Control ROM). Initialized at NewNote to 0xca64. |
+|   0x9a | Byte | Used with +0xa0 to reach extended RAM (Control ROM). Initialized at NewNote to 0xcaac. |
+|   0x9b | Byte | Seems to active Part ID (in Roland ID format) |
+|   0x9c | Word | Memory offset to Instrument Parameters in the Control ROM. Used with +0x98. |
+|   0x9e | Word | Memory offset to Instrument Partial definitions in the Control ROM. Used with +0x99. |
+|   0xa0 | Word | Memory offset to Sample definitions in the Control ROM. Used with +0x9a. |
+|   0xa2 | Byte | Instrument Partial definition byte 8. Always unused in Control ROM for v1.21 and always 0xff. |
+|   0xa3 | Byte | TVF Base Filter Cutoff Frequency |
+|   0xa4 | Byte | Unknown |
+|   0xa6 | Word | A calculated vale (sub and 32bit divide) of +0xa4 (byte) |
+|   0xa8 |      | LFO1 Pitch Depth from Control ROM (before using LUT). Needs Vibrato Depth before LUT! See -0x7c |
 
 
 ## Part Settings memory structure
@@ -182,13 +182,16 @@ These addresses are used to access data without any relative index. Typically us
 | Address | Size | Description |
 | ------: | :--: | :---------- |
 |  0xac42 |      | Related to TVA output. Extremely noisy signal, but fixed at phase end value during sustain phase. Used many places, inc. in MainLoop. Set in NewNote to 0xff if 0xc9d4 bit 7 = 0. Set to 0 whenever TVA phase is set beyond release (-> termination) |
-|  0xa090 | Word | |
+|  0xa090 | Word | Unknown |
 |  0xa1b0 | Byte | Unknown. See ROM:121f |
 |  0xa1b1 | Byte | Unknown. See ROM:125d |
 |  0xa1b2 | Byte | Unknown. See ROM:134e |
 |  0xa1b3 | Byte | Unknown. See ROM:1352 |
 |  0xa1b4 | Byte | Unknown. See ROM:13ad |
+|  0xa1b8 | Byte | Unknown. Used to replace value in 0xa1ba |
 |  0xa1b9 | Byte | Slightly processed Key Velocity (moved to -> 0xc944,r1) |
+|  0xa1ba | Byte | Unknown |
+|  0xa1bb | Byte | Unknown |
 |  0xa1bc | Byte | Key velocity (moved to -> 0xc95c,r1) |
 |  0xa1be | Byte | Unknown |
 |  0xa1c2 | Word | Unknown. See ROM:1226 |
@@ -196,13 +199,42 @@ These addresses are used to access data without any relative index. Typically us
 |  0xa1c8 | Word | Unknown. See ROM:15df |
 |  0xa1ca | Word | Unknown. See ROM:13d1 |
 |  0xa1cc | Byte | Portamento Control |
+|  0xa3d4 | Byte | Unknown |
+|  0xcb4a | Word | Memory location for active Note Partial 1 struct |
+|  0xcb4c | Word | Memory location for active Note Partial 2 struct (only used for Notes with 2 partials) |
+|  0xcb4e | Byte | Used for storing memory offset for active Part for a Note Partial (output from LUT.PartSettings[]) |
+|  0xcb50 | Byte | Used as some index for controller value inputs, but seems always = 0 |
+|  0xcb51 | Byte | Reverb character |
+|  0xcb52 | Byte | Reverb Pre-LPF |
+|  0xcb53 | Byte | Reverb Level |
+|  0xcb54 | Byte | Reverb Time |
+|  0xcb55 | Byte | Reverb Delay Feedback |
+|  0xcb56 | Byte | shlr - Reverb Send Level to Chorus |
+|  0xcb57 | Byte | Chorus Pre-LPF |
+|  0xcb58 | Byte | Chorus Level |
+|  0xcb59 | Byte | Chorus Feedback |
+|  0xcb5a | Byte | shlr - Chorus Delay |
+|  0xcb5b | Byte | Chorus Rate |
+|  0xcb5c | Byte | Chorus Depth |
+|  0xcb5d | Byte | shlr - Chorus Send Level to Reverb |
+|  0xcb6c | Byte | Reverb something. Reverb macro? |
+|  0xcb6e | Byte | Chorus related. Chorus macro |
+|  0xe010 | Word | Pitch (unknown details) (0x48,NP) |
+|  0xe012 | Word | Pan level left / right (0x34,NP) |
+|  0xe014 | Word | Reverb (MSB) and Chorus (LSB) (0x3a,NP) |
+|  0xe016 | Word | Accumulated volume (0x1a,NP) |
+|  0xe018 | Word | TVA Envelope output (0x1e,NP) |
+|  0xe01a | Word | TVF output from EnvelopePhaseSegment[] LUT (0x26,NP) |
+|  0xe01c | Word | LSB=TVF something (0x68,NP)  MSB=TVF Filter type (0x66,NP)|
+|  0xe03e | Word | Note Partial ID |
 
 
 ## Relative addresses used to place data inside a Note Partial
-After data has been received from e.g. an interrupt handler in the event of a _note on_ event, and this has been read from an absolute address (see above), it is typically placed inside a Note Partial buffer. This is done by using the following offsets together with an integer address in the range of 0 - 0x17 (the 24 Note Partials available on an SC-55). This is also why each address offset increases with 24 bytes for each variable.
+After data has been received from e.g. an interrupt handler in the event of a _note on_ event, and this has been read from an absolute address (see above), it is typically placed inside a Note Partial buffer. This is done by using the following offsets together with an integer address in the range of 0 - 0x17 (the index is found in Note Partial offset -0x02). This is also why each address offset increases with 24 bytes for each variable.
 
 | Offset | Size | Description |
 | -----: | :--: | :---------- |
+| 0xac2a | Byte | Used to check the state or envelope phase of the Note Partial |
 | 0xc8e4 |      | Roland Part ID. Used as index to LUT.PartSettings[] |
 | 0xc8fc |      | MIDI key |
 | 0xc914 | Byte | Init to? |
@@ -223,25 +255,6 @@ After data has been received from e.g. an interrupt handler in the event of a _n
 | 0xcaf4 | Byte | Unknown. Some memory offset used with notes. 0x54e4 from 0xcaf4 = memory address jump in ROM:54DE |
 | 0xcb0c | Byte | Init ? |
 | 0xcb48 | Byte | Observed used for storing r1 in relation to LUT.676a and cac4 & cadc |
-| 0xcb4a | Byte | Memory offset for partial 1 in a Note |
-| 0xcb4c | Byte | Memory offset for partial 2 in a Note with 2 partials |
-| 0xcb4e | Byte | Used for storing memory offset for active Part for a Note Partial (output from LUT.PartSettings[]) |
-| 0xcb50 | Byte | Used as some index for controller value inputs, but seems always = 0 |
-| 0xcb51 | Byte | Reverb character |
-| 0xcb52 | Byte | Reverb Pre-LPF |
-| 0xcb53 | Byte | Reverb Level |
-| 0xcb54 | Byte | Reverb Time |
-| 0xcb55 | Byte | Reverb Delay Feedback |
-| 0xcb56 | Byte | shlr - Reverb Send Level to Chorus |
-| 0xcb57 | Byte | Chorus Pre-LPF |
-| 0xcb58 | Byte | Chorus Level |
-| 0xcb59 | Byte | Chorus Feedback |
-| 0xcb5a | Byte | shlr - Chorus Delay |
-| 0xcb5b | Byte | Chorus Rate |
-| 0xcb5c | Byte | Chorus Depth |
-| 0xcb5d | Byte | shlr - Chorus Send Level to Reverb |
-| 0xcb6c | Byte | Reverb something. Reverb macro? |
-| 0xcv6e | Byte | Chorus related. Chorus macro |
 
 
 ## Other commonly used address offsets
