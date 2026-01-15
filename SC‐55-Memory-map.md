@@ -123,8 +123,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x61 | Byte | TVA Phase end value |
 |   0x65 | Byte | Set to 0xff if TVF disabled, and 0 in TVF init |
 |   0x66 | Byte | TVF filter type <br/> &nbsp; 0 => No filter <br/> &nbsp; 1 => Low-pass filter <br/> &nbsp; 3 => High-pass filter|
-|   0x67 | Byte | TVF Resonance |
-|   0x68 | Byte | Set to 0x40 if TVF is disabled, and in TVF init |
+|   0x67 | Byte | TVF Resonance from Control ROM |
+|   0x68 | Byte | TVF Resonance calculated and used in filter |
 |   0x6a | Byte | Pitch Envelope Level L0 -> Pitch Envelope Level L0 ADJUSTED |
 |   0x6b | Byte | Pitch Envelope Level L1 -> Pitch Envelope Level L1 ADJUSTED |
 |   0x6c | Byte | Pitch Envelope Level L2 -> Pitch Envelope Level L2 ADJUSTED |
