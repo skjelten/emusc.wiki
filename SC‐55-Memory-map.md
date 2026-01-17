@@ -56,10 +56,11 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x18 |      | Cleared if TVF disabled, and in TVF init, 0x26 (MSB) 0xBAr2 (LSB) |
 |  -0x16 |      | Cleared if TVF disabled, and in TVF init, set to 0x24 in Vsens (16 bit) |
 |  -0x14 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample. Byte 2 & 3 are in offset -0x10. |
-|  -0x13 | Byte |
-|  -0x10 | Word | 2nd. and 3rd. byte in the memory address to Note Partial's sample |
-|  -0x0e | Word |  |
-|  -0x0c | Word |  |
+|  -0x13 | Byte | 1st. byte in the 3 byte memory address to sample close (2 steps away?) to current sample |
+|  -0x12 | Byte | 1st. byte in the 3 byte memory address to sample very close (neighbor sample?) to current sample |
+|  -0x10 | Word | 2nd. and 3rd. byte in the memory address to Note Partial's sample (linked to -0x14) |
+|  -0x0e | Word | 2nd. and 3rd. byte in the memory address to sample close (2 steps away?) to current sample (linked to -0x13) |
+|  -0x0c | Word | 2nd. and 3rd. byte in the memory address to sample very close (neighbor sample?) to current sample (linked to -0x12) |
 |  -0x0a | Word | ? Used during note partial init stuff |
 |  -0x08 | Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time |
 |  -0x07 | Byte | 0 or 4, depending on 8th bit on TVA Envelope Time T2 (exp vs lin) |
@@ -73,6 +74,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x06 | Word | Some kind of TVA counter (0-0xffff) working as fade-in? Unable to trigger, always 0xffff |
 |   0x08 | Word | Normalized phase accumulator for TVA envelope AD&R phases (0 - 0xffff) |
 |   0x0a | Word | Normalized phase accumulator for TVF envelope AD&R phases (0 - 0xffff) Not verified!|
+|   0x0e | Word | Tested for 0 during Note Partial initialization. If 0 -> start in Envelope phase 0x00 |
 |   0x12 | Word | TVA Envelope fractional time remainder. Stores leftover fractions from previous divisions. |
 |   0x14 | Word | 0. Used and cleared for each TVF update. Releated to time step size. Same as above, but for TVF? |
 |   0x14 | Word | Also used for storing waveform on LFO waveform (index to LUT) Only LFO1? |
@@ -177,7 +179,7 @@ Part Settings consists of 16 buffers, one for each available part, and all their
 
 
 ## Absolute addresses used to access data
-These addresses are used to access data without any relative index. Typically used for reading external events such as note information from a new note. Typically read from an absolute address and then immediately placed in a new memory position that is offset to the dedicated Note Partial for that note (see next table below).
+These addresses are used to access data without any relative index. Typically used for reading external events such as note information from a new note. Often read from an absolute address and then immediately placed in a new memory position that is offset to the dedicated Note Partial for that note (see next table below).
 
 | Address | Size | Description |
 | ------: | :--: | :---------- |
@@ -200,6 +202,10 @@ These addresses are used to access data without any relative index. Typically us
 |  0xa1ca | Word | Unknown. See ROM:13d1 |
 |  0xa1cc | Byte | Portamento Control |
 |  0xa3d4 | Byte | Unknown |
+|  0xcb24 | Word | Unknown. See sub_582e |
+|  0xcb26 | Word | Unknown. See sub_582e |
+|  0xcb28 | Word | Unknown. See sub_582e |
+|  0xcb2a | Word | Unknown. See sub_582e |
 |  0xcb4a | Word | Memory location for active Note Partial 1 struct |
 |  0xcb4c | Word | Memory location for active Note Partial 2 struct (only used for Notes with 2 partials) |
 |  0xcb4e | Byte | Used for storing memory offset for active Part for a Note Partial (output from LUT.PartSettings[]) |
@@ -219,6 +225,8 @@ These addresses are used to access data without any relative index. Typically us
 |  0xcb5d | Byte | shlr - Chorus Send Level to Reverb |
 |  0xcb6c | Byte | Reverb something. Reverb macro? |
 |  0xcb6e | Byte | Chorus related. Chorus macro |
+|  0xe000 | Word | Unknown. See sub_582e |
+|  0xe002 | Word | Unknown. See sub_582e |
 |  0xe010 | Word | Pitch (unknown details) (0x48,NP) |
 |  0xe012 | Word | Pan level left / right (0x34,NP) |
 |  0xe014 | Word | Reverb (MSB) and Chorus (LSB) (0x3a,NP) |
