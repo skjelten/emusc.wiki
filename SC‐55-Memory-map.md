@@ -43,18 +43,19 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x3c | Word | Random number used for random pitch (word_34 + swap) |
 |  -0x3b |      | Initialized at NewNote from 0xc9d4. Tst bit 7 -> 0xac42 = 0xff. |
 |  -0x38 |      | Pitch Envelope Depth from LUT |
-|  -0x30 |      | 8 if TVF envelope length (calculated in TVFApply sub) > 8 |
+|  -0x30 |      | TVF Phase Duration. 8 if TVF envelope length (calculated in TVFApply sub) > 8 |
 |  -0x2e |      | TVF Cutoff Velocity Sensitivity OR Part Settings???!? |
 |  -0x2c |      | TVF Envelope Time Key Follow T1 |
 |  -0x2a |      | TVF Envelope Time Key Follow T5 |
 |  -0x28 |      | TVF Envelope Time Velocity Sensitivtty T1&T2 |
 |  -0x26 |      | TVF Envelope Time Velocity Sensitivity T3-> |
+|  -0x24 | Word | TVF related. Unknown |
 |  -0x22 | Word | TVA Envelope Time Key Follow #2 LUT |
 |  -0x20 | Word | Envelope Time Key Follow? |
 |  -0x1a | Byte | Used as flag to indicate that a Note Partial is being processed 
 |  -0x19 | Byte | LFO1 Rate from Instrument definition in Control ROM |
-|  -0x18 |      | Cleared if TVF disabled, and in TVF init, 0x26 (MSB) 0xBAr2 (LSB) |
-|  -0x16 |      | Cleared if TVF disabled, and in TVF init, set to 0x24 in Vsens (16 bit) |
+|  -0x18 |      | Cleared if TVF disabled, and in TVF init, 0x26 (MSB) 0xBAr2 (LSB). Copy of TVF Envelope output MSB and 0xba LSB |
+|  -0x16 |      | Cleared if TVF disabled, and in TVF init, set to 0x24 in Vsens (16 bit). Copy of TVF Envelope internal value |
 |  -0x14 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample. Byte 2 & 3 are in offset -0x10. |
 |  -0x13 | Byte | 1st. byte in the 3 byte memory address to sample close (2 steps away?) to current sample |
 |  -0x12 | Byte | 1st. byte in the 3 byte memory address to sample very close (neighbor sample?) to current sample |
@@ -81,11 +82,11 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x16 | Word | Magic word added to the magic word in 0xAC5A. Related to 0x12. Simul. notes!?  |
 |   0x18 | Word | LSB Accumulated volume, including mster vol, part vol, expr, etc. |
 |   0x1a | Word | LSB Accumulated volume defined as: MSB=MSB from +0x18 LSB=0xba |
-|   0x1c | Word | Internal TVA envelope value used for calculating changes between iterations |
+|   0x1c | Word | TVA internal envelope value (TVA output is derived from this value) |
 |   0x1e | Word | TVA envelope output |
-|   0x20 | Word | TVF variable in the TVFUpdate sub. Copy of 0x56 and other place of W0x54 |
+|   0x20 | Word | TVF variable in the TVFUpdate sub. Copy of 0x56 (TVF L1 Init value) and other place of W0x54 |
 |   0x22 | Word | Complete TVF Depth including LFO modulation |
-|   0x24 | Word | Cleared if TVF is disabled, and in TVF init. TVF internal envelope value similarly to 0x1c for TVA? |
+|   0x24 | Word | TVF internal envelope value (TVF output is derived from this value) |
 |   0x26 | Word | TVF envelope output |
 |   0x28 | Byte | Coarse pitch offset (8 bit) |
 |   0x29 | Byte | Original Key from Sample definition + some minor adjustment (see 0x48a3) |
