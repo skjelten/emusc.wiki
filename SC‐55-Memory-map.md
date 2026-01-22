@@ -84,7 +84,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x1a | Word | LSB Accumulated volume defined as: MSB=MSB from +0x18 LSB=0xba |
 |   0x1c | Word | TVA internal envelope value (TVA output is derived from this value) |
 |   0x1e | Word | TVA envelope output |
-|   0x20 | Word | TVF variable in the TVFUpdate sub. Copy of 0x56 (TVF L1 Init value) and other place of W0x54 |
+|   0x20 | Word | Interpolation of previous and current TVF Level Init used in TVF envelope phase calculations |
 |   0x22 | Word | Complete TVF Depth including LFO modulation |
 |   0x24 | Word | TVF internal envelope value (TVF output is derived from this value) |
 |   0x26 | Word | TVF envelope output |
@@ -106,18 +106,18 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x44 | Word | Related to 0x6b, same as 0x46 in certain scenario. Related to envelopes somehow |
 |   0x46 | Word | Related to 0x6b, same as 0x44 in certain scenario. Related to envelopes somehow |
 |   0x48 | Word | Pitch (details unknown) |
-|   0x4a | Byte | TVF Envelope Time T1 |
-|   0x4b | Byte | TVF Envelope Time T2 |
-|   0x4c | Byte | TVF Envelope Time T3 |
-|   0x4d | Byte | TVF Envelope Time T4 |
-|   0x4e | Byte | TVF Envelope Time T5 |
+|   0x4a | Byte | TVF Envelope Time T1 from Control ROM (updated in phase 2 -> to current phase TVF Envelope Time) |
+|   0x4b | Byte | TVF Envelope Time T2 from Control ROM |
+|   0x4c | Byte | TVF Envelope Time T3 from Control ROM |
+|   0x4d | Byte | TVF Envelope Time T4 from Control ROM |
+|   0x4e | Byte | TVF Envelope Time T5 from Control ROM |
 |   0x4f | Byte | TVF Envelope Time T1 & 0x7f  TVA?????????? |
 |   0x50 | Byte | TVF Envelope Time T2 & 0x7f |
 |   0x51 | Byte | TVF Envelope Time T3 & 0x7f |
 |   0x52 | Byte | TVF Envelope Time T4 & 0x7f |
 |   0x53 | Byte | TVF Envelope Time T5 & 0x7f |
-|   0x54 | Byte | TVF Freq Key Follow calculation (but different for some release!?) |
-|   0x56 | Word | TVF Level L1 init |
+|   0x54 | Word | Temporary variable for previous TVF Level LX init value |
+|   0x56 | Word | TVF Level L1 init (updated in phase 2 -> to current phase TVF Level LX init value) |
 |   0x58 | Word | TVF Level L2 init |
 |   0x5a | Word | TVF Level L3 init |
 |   0x5c | Word | TVF Level L4 init |
