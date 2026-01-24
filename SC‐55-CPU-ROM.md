@@ -39,7 +39,7 @@ There is about 39 lookup tables in the CPU ROM, but a few have also been placed 
 | 0x74d2  | 42    | 16   | ✔️    | **TVF Cutoff Frequency Key Follow (index = ROM)** <a name="TVFCutoffFreqKeyFollowLUT"></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x74fc  | 22    | 16   | ✔️    | **TVF Cutoff Velocity Sensitivity** <a name="TVFCutoffVelSensLUT"></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7512  | 256   | 16   | ✔️    | **TVF Envelope Depth** <a name="TVFEnvelopeDepthLUT"></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
-| 0x7612  | 256   | 16   | ✔️    | **TVF Cutoff Frequency** <a name="TVFCutoffFreqLUT"></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
+| 0x7612  | 258   | 16   | ✔️    | **TVF Cutoff Frequency** <a name="TVFCutoffFreqLUT"></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7714  | 256   | 8    | ✔️    | **TVF Resonance From Frequency (FIXME)** <a name="TVFResonanceFromFreqLUT"></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7816  | 128   | 8    | ✔️    | **TVF Resonance** <a name="TVFResonmanceLUT"></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
 | 0x7896  | 48    | 16   |       | **TVF Envelope Phase** <a name="TVFEnvelopePhaseLUT"></a><br/> &nbsp; Index: unknown <br/> &nbsp; Output: unknown |
