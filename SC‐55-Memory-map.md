@@ -8,8 +8,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x80 | Word | LFO1 TVA Depth corrected for neg. value and byte swap |
 |  -0x7e | Word | LFO1 TVF Depth corrected for neg. value and after LUT.LFOTVFDepth[] |
 |  -0x7c | Word | LFO1 Pitch Depth corrected for Vibrato Depth etc. and after LUT.LFOPitchDepth[] |
-|  -0x7a | Word | LFO1 TVA Depth including LFO1 fade (after -0x80) ready for applying |
-|  -0x78 | Word | LFO1 TVF Depth including LFO1 fade (after -0x7e), ready for applying in TVFApply_sub |
+|  -0x7a | Word | LFO1 TVA Depth including LFO1 fade (after -0x80) |
+|  -0x78 | Word | LFO1 TVF Depth including LFO1 fade (after -0x7e) |
 |  -0x76 | Word | LFO1 Pitch Depth including LFO1 fade (after -0x7c), ready for applying
 |  -0x74 | Byte | Total rate of LFO1: sum of LFO1 rate and Vibrato rate |
 |  -0x72 | Word | Controller Value: LFO1 Rate |
@@ -25,8 +25,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x5e | Word | LFO2 TVA Depth |
 |  -0x5c | Word | LFO TVF Depth (after LUT) |
 |  -0x5a | Word | LFO2 Pitch Depth after LUT.PitchDepth[] |
-|  -0x58 | Word | LFO2 TVA Depth |
-|  -0x56 | Word | LFO but what? |
+|  -0x58 | Word | LFO2 TVA Depth (including LFO2 fade) |
+|  -0x56 | Word | LFO2 TVF Depth (including LFO2 fade) |
 |  -0x54 | Word | LFO but what? |
 |  -0x52 | Byte | LFO2 rate from partial definition (PD#1) |
 |  -0x51 | Byte | Tested against every LFO update as a check to see we if have LFO at all. Rate from ROM? |
@@ -43,11 +43,11 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x3c | Word | Random number used for random pitch (word_34 + swap) |
 |  -0x3b |      | Initialized at NewNote from 0xc9d4. Tst bit 7 -> 0xac42 = 0xff. |
 |  -0x38 |      | Pitch Envelope Depth from LUT |
-|  -0x30 |      | TVF Phase Duration. 8 if TVF envelope length (calculated in TVFApply sub) > 8 |
+|  -0x30 |      | TVF Phase Segments used in Envelope Segments LUT and derived from phase duration |
 |  -0x2e |      | TVF Cutoff Velocity Sensitivity OR Part Settings???!? |
 |  -0x2c |      | TVF Envelope Time Key Follow T1 |
 |  -0x2a |      | TVF Envelope Time Key Follow T5 |
-|  -0x28 |      | TVF Envelope Time Velocity Sensitivtty T1&T2 |
+|  -0x28 |      | TVF Envelope Time Velocity Sensitivity T1&T2 |
 |  -0x26 |      | TVF Envelope Time Velocity Sensitivity T3-> |
 |  -0x24 | Word | TVF related. Unknown |
 |  -0x22 | Word | TVA Envelope Time Key Follow #2 LUT |
@@ -55,7 +55,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x1a | Byte | Used as flag to indicate that a Note Partial is being processed 
 |  -0x19 | Byte | LFO1 Rate from Instrument definition in Control ROM |
 |  -0x18 |      | Cleared if TVF disabled, and in TVF init, 0x26 (MSB) 0xBAr2 (LSB). Copy of TVF Envelope output MSB and 0xba LSB |
-|  -0x16 |      | Cleared if TVF disabled, and in TVF init, set to 0x24 in Vsens (16 bit). Copy of TVF Envelope internal value |
+|  -0x16 |      | Cleared if TVF disabled, and in TVF init, set to 0x24 in Vsens (16 bit). Copy of TVF Envelope internal value (0x24) |
 |  -0x14 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample. Byte 2 & 3 are in offset -0x10. |
 |  -0x13 | Byte | 1st. byte in the 3 byte memory address to sample close (2 steps away?) to current sample |
 |  -0x12 | Byte | 1st. byte in the 3 byte memory address to sample very close (neighbor sample?) to current sample |
@@ -74,7 +74,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x04 | Word | Pitch envelope phase (to be verified!) |
 |   0x06 | Word | Some kind of TVA counter (0-0xffff) working as fade-in? Unable to trigger, always 0xffff |
 |   0x08 | Word | Normalized phase accumulator for TVA envelope AD&R phases (0 - 0xffff) |
-|   0x0a | Word | Normalized phase accumulator for TVF envelope AD&R phases (0 - 0xffff) Not verified!|
+|   0x0a | Word | Normalized phase accumulator for TVF envelope AD&R phases (0 - 0xffff) |
+|   0x0c | Word | Normalized phase accumulator for Pitch envelope AD&R phases (0 - 0xffff) |
 |   0x0e | Word | Tested for 0 during Note Partial initialization. If 0 -> start in Envelope phase 0x00 |
 |   0x12 | Word | TVA Envelope fractional time remainder. Stores leftover fractions from previous divisions. |
 |   0x14 | Word | 0. Used and cleared for each TVF update. Releated to time step size. Same as above, but for TVF? |
@@ -85,8 +86,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x1c | Word | TVA internal envelope value (TVA output is derived from this value) |
 |   0x1e | Word | TVA envelope output |
 |   0x20 | Word | Interpolation of previous and current TVF Level Init used in TVF envelope phase calculations |
-|   0x22 | Word | Complete TVF Depth including LFO modulation |
-|   0x24 | Word | TVF internal envelope value (TVF output is derived from this value) |
+|   0x22 | Word | TVF accumulated depth (used as index for the TVF Cutoff Frequency LUT) |
+|   0x24 | Word | TVF envelope ResonanceFromFreq LUT index |
 |   0x26 | Word | TVF envelope output |
 |   0x28 | Byte | Coarse pitch offset (8 bit) |
 |   0x29 | Byte | Original Key from Sample definition + some minor adjustment (see 0x48a3) |
@@ -99,7 +100,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x36 | Word | Current PAN value in Part (only LSB in use) |
 |   0x38 | Word | Panpot from partial definition |
 |   0x3a | Word | Seems to store (LSB) Chorus + (MSB) Reverb |
-|   0x3c |      | Fine pitch offset. Overflow goes to 0x28. (16 bit + 8 bit 0x28) |
+|   0x3c | Word | Fine pitch offset. Overflow goes to 0x28. (16 bit + 8 bit 0x28) |
 |   0x3e | Word | Some Pitch related stuff (changes with e.g. pitch key follow)(16 bit). See 0x29. |
 |   0x40 | Word | Same as 0x3e, but with Fine Volume from Sample definition subtracted (more or less?) |
 |   0x42 |      | Pitch related somehow (see 0x2b) |
@@ -124,10 +125,11 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x5e | Word | TVF Level L5 init |
 |   0x60 | Byte | TVA Phase start value |
 |   0x61 | Byte | TVA Phase end value |
-|   0x65 | Byte | Set to 0xff if TVF disabled, and 0 in TVF init |
+|   0x65 | Byte | TVF status, 0 => enabled, 0xff => disabled |
 |   0x66 | Byte | TVF filter type <br/> &nbsp; 0 => No filter <br/> &nbsp; 1 => Low-pass filter <br/> &nbsp; 3 => High-pass filter|
 |   0x67 | Byte | TVF Resonance from Control ROM |
 |   0x68 | Byte | TVF Resonance calculated and used in filter |
+|   0x69 | Byte | TVF Resonance output from TVFResonanceFromFreq LUT calculated in TVF initialization |
 |   0x6a | Byte | Pitch Envelope Level L0 -> Pitch Envelope Level L0 ADJUSTED |
 |   0x6b | Byte | Pitch Envelope Level L1 -> Pitch Envelope Level L1 ADJUSTED |
 |   0x6c | Byte | Pitch Envelope Level L2 -> Pitch Envelope Level L2 ADJUSTED |
