@@ -9,10 +9,12 @@ This is the memory layout of the SC-55 CPU ROM v. 1.20. Total size of ROM is 327
 | 0x7dd8 - 0x7fff | CPU code    | CPU instructions                          |
 
 ### Lookup tables
-There is about 39 lookup tables in the CPU ROM, but a few have also been placed at the end of the [Control ROM](SC‐55-Control-ROM#lookup-tables).
+There is about 41 lookup tables in the CPU ROM, but a few have also been placed at the end of the [Control ROM](SC‐55-Control-ROM#lookup-tables).
 
 | Address | Bytes | Unit | EmuSC | Description |
 | ------- | ----- | ---- | ----- | ----------- |
+| 0x14c8  | 20    | 16   | ✔️    | **Key Follow Curve** <a name="KeyFollowCurveLUT"></a><br/> This is a non-linear scale factor used to find how strongly pitch calculations should respond to key distance from center key. Only used in pitch calculations. <br/><br/> Index: Pitch Key Follow value from partial definition in Control ROM <br/> Output: Scale factor to use due to Pitch Key Follow |
+| 0x14dc  | 20    | 16   | ❌    | Unknown <a name="LUT"></a><br/><br/> Index: Unknown <br/> Output: Unknown
 | 0x676a  | 48    | 16   | N/A   | **Note Partial Buffer** <a name="NotePartialBufferLUT"></a><br/> A table of 24 memory addresses to where Note Partial data is stored. See Memory map for exact layout. <br/><br/> Index: Note ID / number (0 - 23) <br/> Output: Memory address to note data structure |
 | 0x679a  | 21    | 8    | ✔️    | **Envelope Time Key Follow Sensitivity** <br/> Used to map an Envelope Time Key Follow parameter to a non-linear sensitivity value. The sensitivity determines how strongly key position influences envelope timing. The table shapes user control values into a musically useful response curve and is shared by Pitch, TVF, and TVA envelopes. <br/><br/> Index: Key Follow parameter from Control ROM <br/> Output: Key follow sensitivity for use in calculation of index to *Envelope Time Scale* LUT |
 | 0x67af  | 11    | 8    | ❌    | *Unknown* |
