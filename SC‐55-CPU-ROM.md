@@ -9,7 +9,7 @@ This is the memory layout of the SC-55 CPU ROM v. 1.20. Total size of ROM is 327
 | 0x7dd8 - 0x7fff | CPU code    | CPU instructions                          |
 
 ### Lookup tables
-There is about 41 lookup tables in the CPU ROM, but a few have also been placed at the end of the [Control ROM](SC‐55-Control-ROM#lookup-tables).
+There is about 40 lookup tables in the CPU ROM, but a few have also been placed at the end of the [Control ROM](SC‐55-Control-ROM#lookup-tables).
 
 | Address | Bytes | Unit | EmuSC | Description |
 | ------- | ----- | ---- | ----- | ----------- |
