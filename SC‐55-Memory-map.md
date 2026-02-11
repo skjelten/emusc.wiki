@@ -93,9 +93,9 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x22 | Word | TVF accumulated depth (used as index for the TVF Cutoff Frequency LUT) |
 |   0x24 | Word | TVF envelope ResonanceFromFreq LUT index |
 |   0x26 | Word | TVF envelope output |
-|   0x28 | Byte | Coarse pitch offset used during calculations, final value &rarr; 0x6e |
+|   0x28 | Byte | Temporary coarse pitch offset (paired with 0x3c), final value &rarr; 0x6e?? This is wrong.. |
 |   0x29 | Byte | Original Key from Sample definition + some minor adjustment (see 0x48a3) |
-|   0x2a | Byte | Unknown |
+|   0x2a | Byte | Volume value based on Fine Volume in Sample definition |
 |   0x2b | Byte | Pitch related somehow - related to 0x42 |
 |   0x2c | Byte | Working variable for calculating coarse pitch in Pitch Envelope |
 |   0x2d | Byte | Final coarse pitch in Pitch Envelope |
@@ -105,7 +105,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x36 | Word | Current PAN value in Part (only LSB in use) |
 |   0x38 | Word | Panpot from partial definition |
 |   0x3a | Word | Seems to store (LSB) Chorus + (MSB) Reverb |
-|   0x3c | Word | Fine pitch offset (overflow goes to 0x28), final value &rarr; 0x78 |
+|   0x3c | Word | Temporary fine pitch offset (paired with 0x28), final value &rarr; 0x78 |
 |   0x3e | Word | Some Pitch related stuff (changes with e.g. pitch key follow)(16 bit). See 0x29. |
 |   0x40 | Word | Same as 0x3e, but with Fine Volume from Sample definition subtracted (more or less?) |
 |   0x42 |      | Pitch related somehow (see 0x2b) |
@@ -135,18 +135,18 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x67 | Byte | TVF Resonance from Control ROM |
 |   0x68 | Byte | TVF Resonance calculated and used in filter |
 |   0x69 | Byte | TVF Resonance output from TVFResonanceFromFreq LUT calculated in TVF initialization |
-|   0x6a | Byte | Coarse Pitch Envelope Level L0 from Control ROM; also used in Attack2 &rarr; as storge for current phase start Level |
-|   0x6b | Byte | Coarse Pitch Envelope Level L1 from Control ROM; also used in Attack2 &rarr; as storge for current phase end Level |
-|   0x6c | Byte | Coarse Pitch Envelope Level L2 from Control ROM |
-|   0x6d | Byte | Coarse Pitch Envelope Level L3 from Control ROM |
-|   0x6e | Byte | Coarse Pitch Envelope Level for sustain (not verified!) |
-|   0x6f | Byte | Coarse Pitch Envelope Level L5 from Control ROM |
-|   0x70 | Word | Fine Pitch Envelope Level L0 &rarr; Pitch Envelope Level L0 ADJUSTED ??? Seems linked to 0x6a |
-|   0x72 | Word | Fine Pitch Envelope Level L1 &rarr; Pitch Envelope Level L1 ADJUSTED ??? Seems linked to 0x6b |
-|   0x74 | Word | Fine Pitch Envelope Level L2 &rarr; Pitch Envelope Level L2 ADJUSTED ??? Seems linked to 0x6c |
-|   0x76 | Word | Fine Pitch Envelope Level L3 &rarr; Pitch Envelope Level L3 ADJUSTED ??? Seems linked to 0x6d |
-|   0x78 | Word | Fine Pitch Envelope Level for sustain?????? Seems linked to 0x6e |
-|   0x7a | Word | Fine Pitch Envelope Level L5 &rarr; Pitch Envelope Level L5 ADJUSTED ??? Seems linked to 0x6f |
+|   0x6a | Byte | Coarse Pitch Envelope Level L0 scaled to envelope; also used in Attack2 &rarr; as storage for current phase *start* Level (paired to 0x70) |
+|   0x6b | Byte | Coarse Pitch Envelope Level L1 scaled to envelope; also used in Attack2 &rarr; as storage for current phase *end* Level (paired to 0x72) |
+|   0x6c | Byte | Coarse Pitch Envelope Level L2 scaled to envelope (paired to 0x74)|
+|   0x6d | Byte | Coarse Pitch Envelope Level L3 scaled to envelope (paired to 0x76)|
+|   0x6e | Byte | Coarse Pitch Envelope Level for sustain (not verified!) (paired to 0x78) |
+|   0x6f | Byte | Coarse Pitch Envelope Level L5 scaled to envelope (paired to 0x7a) |
+|   0x70 | Word | Fine Pitch Envelope Level L0 scaled to envelope; also used in Attack2 &rarr; as storage for current phase *start* Level (paired to 0x6a) |
+|   0x72 | Word | Fine Pitch Envelope Level L1 scaled to envelope; also used in Attack2 &rarr; as storage for current phase *end* Level (paired to 0x6b) |
+|   0x74 | Word | Fine Pitch Envelope Level L2 scaled to envelope (paired to 0x6c) |
+|   0x76 | Word | Fine Pitch Envelope Level L3 scaled to envelope (paired to 0x6d) |
+|   0x78 | Word | Fine Pitch Envelope Level for sustain? (paired to 0x6e) |
+|   0x7a | Word | Fine Pitch Envelope Level L5 scaled to envelope (paired to 0x6f) |
 |   0x7c | Word | Pitch Envelope Phase Rate for T1 and later updated to current phase value (0x7e &rarr; 0x84) |
 |   0x7e | Word | Pitch Envelope Phase Rate for T2 |
 |   0x80 | Word | Pitch Envelope Phase Rate for T3 |
@@ -176,10 +176,12 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 
 
 ## Part Settings memory structure
-Part Settings consists of 16 buffers, one for each available part, and all their settings. The Part Settings memory location is found by using the Part Settings lookup table and each Part has 0x70 (112) bytes memory.
+Part Settings consists of 16 buffers, one for each available part, and all their settings. The Part Settings memory location is found by using the Part Settings lookup table and each Part has 0x70 (112) bytes memory. See also [Initial values section](https://github.com/skjelten/emusc/wiki/SC%E2%80%9055-Control-ROM#initial-values) in the Control ROM for a complete overview.
 
 | Offset | Size | Description |
 | -----: | :--: | :---------- |
+|   0x05 | Byte | Instrument type (Normal, Rhythm1, Rhyhtm2) |
+|   0x06 | Byte | Key Shift |
 |   0x10 | Byte | Tone Modify 1: Vibrato rate |
 |   0x11 | Byte | Tone Modify 2: Vibrato depth |
 |   0x12 | Byte | Tone Modify 3: TVF Cutoff Frequency |
@@ -188,6 +190,18 @@ Part Settings consists of 16 buffers, one for each available part, and all their
 |   0x15 | Byte | Tone Modify 6: TVF & TVA Envelope Decay |
 |   0x16 | Byte | Tone Modify 7: TVF & TVA Envelope Release |
 |   0x17 | Byte | Tone Modify 8: Vibrato delay |
+|   0x1a | Byte | Scale Tune C  |
+|   0x1b | Byte | Scale Tune C# |
+|   0x1c | Byte | Scale Tune D  |
+|   0x1d | Byte | Scale Tune Eb |
+|   0x1e | Byte | Scale Tune E  |
+|   0x1f | Byte | Scale Tune F  |
+|   0x20 | Byte | Scale Tune F# |
+|   0x21 | Byte | Scale Tune G  |
+|   0x22 | Byte | Scale Tune G# |
+|   0x23 | Byte | Scale Tune A  |
+|   0x24 | Byte | Scale Tune Bb |
+|   0x25 | Byte | Scale Tune B  |
 
 
 ## Absolute addresses used to access data
@@ -195,27 +209,36 @@ These addresses are used to access data without any relative index. Typically us
 
 | Address | Size | Description |
 | ------: | :--: | :---------- |
-|  0xac42 |      | Related to TVA output. Extremely noisy signal, but fixed at phase end value during sustain phase. Used many places, inc. in MainLoop. Set in NewNote to 0xff if 0xc9d4 bit 7 = 0. Set to 0 whenever TVA phase is set beyond release (-> termination) |
 |  0xa090 | Word | Unknown |
 |  0xa1b0 | Byte | Unknown. See ROM:121f |
-|  0xa1b1 | Byte | Unknown. See ROM:125d |
-|  0xa1b2 | Byte | Unknown. See ROM:134e |
-|  0xa1b3 | Byte | Unknown. See ROM:1352 |
-|  0xa1b4 | Byte | Unknown. See ROM:13ad |
+|  0xa1b1 | Byte | Unknown. See ROM:125d (copied to &rarr; 0xc9d4,r1)|
+|  0xa1b2 | Byte | MIDI key number first. Updated later to weighted key from center. Always 0 at MIDI key 60. Often copied directly over 0xa1b3 and 0xa1b4. |
+|  0xa1b3 | Byte | Base Pitch semitone offset. Fraction (in 1/1000) is stored in 0xa1ca. (copied to &rarr; 0xc98c,r1) |
+|  0xa1b4 | Byte | MIDI key number. Often a direct copy of 0xa1b2 |
+|  0xa1b5 | Byte | Unknown (copied to &rarr; 0xcb0c,r1) |
+|  0xa1b6 | Byte | Unknown (copied to &rarr; 0xc92c,r1) |
 |  0xa1b8 | Byte | Unknown. Used to replace value in 0xa1ba |
-|  0xa1b9 | Byte | Slightly processed Key Velocity (moved to -> 0xc944,r1) |
-|  0xa1ba | Byte | Unknown |
+|  0xa1b9 | Byte | Slightly processed Key Velocity (copied to &rarr; 0xc944,r1) |
+|  0xa1ba | Byte | Unknown (copied to &rarr; 0xc944,r1) |
 |  0xa1bb | Byte | Unknown |
-|  0xa1bc | Byte | Key velocity (moved to -> 0xc95c,r1) |
+|  0xa1bc | Byte | Key velocity (copied to &rarr; 0xc95c,r1) |
 |  0xa1be | Byte | Unknown |
-|  0xa1c2 | Word | Unknown. See ROM:1226 |
+|  0xa1c0 | Word | Current Part base address (see [Part Settings memory structure](#part-settings-memory-structure))
+|  0xa1c2 | Word | Memory address to *Instrument Parameters* in Control ROM (just after *Instrument Name* definition) |
 |  0xa1c6 | Word | Unknown. See ROM:1346 |
 |  0xa1c8 | Word | Unknown. See ROM:15df |
-|  0xa1ca | Word | Unknown. See ROM:13d1 |
-|  0xa1cc | Byte | Portamento Control |
+|  0xa1ca | Word | Base Pitch fractional semitone accumulator (0-999) (copied to &rarr; 0xc9a4,r1) |
+|  0xa1cc | Byte | Portamento Control (copied to &rarr; 0xc974,r1) |
+|  0xa1cd | Byte | Unknown (copied to &rarr; 0xc974,r1) |
+|  0xa1d2 | Byte | Unknown (copied to &rarr; 0xca1c,r1 and 0xca64,r1) |
+|  0xa1d3 | Byte | Unknown (copied to &rarr; 0xcaac,r1) |
+|  0xa3d3 | Byte | Unknown (copied to &rarr; 0xc914,r1) |
 |  0xa3d4 | Byte | Unknown |
-|  0xc8b2 | Byte | Coarse pitch |
-|  0xc8ae | Word | Fine pitch |
+|  0xac22 | Byte | Last used controller ID; used when iterating changes to controllers |
+|  0xac23 | Byte | Unknown, but strongly related to 0xac22 |
+|  0xac42 |      | Related to TVA output. Extremely noisy signal, but fixed at phase end value during sustain phase. Used many places, inc. in MainLoop. Set in NewNote to 0xff if 0xc9d4 bit 7 = 0. Set to 0 whenever TVA phase is set beyond release (-> termination) |
+|  0xc8b2 | Byte | Coarse pitch (temp variable) |
+|  0xc8ae | Word | Fine pitch (temp variable) |
 |  0xcb24 | Word | Unknown. See sub_582e |
 |  0xcb26 | Word | Unknown. See sub_582e |
 |  0xcb28 | Word | Unknown. See sub_582e |
@@ -261,10 +284,11 @@ After data has been received from e.g. an interrupt handler in the event of a _n
 | 0xc8fc |      | MIDI key |
 | 0xc914 | Byte | Init to? |
 | 0xc92c | Byte | Init to? (0xa1b6) |
-| 0xc944 | Byte | Slightly processed Key Velocity |
+| 0xc944 | Byte | Slightly processed Key Velocity. Initialized from 0xa1ba during note initialization. |
 | 0xc95c | Byte | Key Velocity |
 | 0xc974 | Byte | Portamento Control |
 | 0xc98c | Byte | Some value directly related to Pitch Key Follow and pitch correction curve. <br/>MSB = inst.index somehow (Piano 1/2 = 0), LSB = MIDI key |
+| 0xc9a4 | Word | Unknown. A copy of 0xa1ca (absolute address) during note initialization
 | 0xc9d4 | Byte | MSB = inst.index somehow (Piano 1/2 = 0), LSB = ? Always 0xff?(0xa1b1) |
 | 0xc9ec | Byte | Some kind of memory index. 0 at Piano1 and increase 0xd8 per instr. (0xa1c2) |
 | 0xca1c | Byte | Init to? = 0xca64 (0xa1d2) |
