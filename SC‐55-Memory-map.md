@@ -212,28 +212,35 @@ These addresses are used to access data without any relative index. Typically us
 |  0xa090 | Word | Unknown |
 |  0xa1b0 | Byte | Unknown. See ROM:121f |
 |  0xa1b1 | Byte | Unknown. See ROM:125d (copied to &rarr; 0xc9d4,r1)|
-|  0xa1b2 | Byte | MIDI key number first. Updated later to weighted key from center. Always 0 at MIDI key 60. Often copied directly over 0xa1b3 and 0xa1b4. |
-|  0xa1b3 | Byte | Base Pitch semitone offset. Fraction (in 1/1000) is stored in 0xa1ca. (copied to &rarr; 0xc98c,r1) |
+|  0xa1b2 | Byte | MIDI key number first. Updated later to weighted key from center. Always 0 at MIDI key 60. With drums it is set to the Key Shift value. Often copied directly over 0xa1b3 and 0xa1b4. |
+|  0xa1b3 | Byte | Base Pitch Coarse (semitone) offset. Fraction (in 1/1000) is stored in 0xa1ca. (copied to &rarr; 0xc98c,r1) |
 |  0xa1b4 | Byte | MIDI key number. Often a direct copy of 0xa1b2 |
 |  0xa1b5 | Byte | Unknown (copied to &rarr; 0xcb0c,r1) |
 |  0xa1b6 | Byte | Unknown (copied to &rarr; 0xc92c,r1) |
+|  0xa1b7 | Byte | Unknown |
 |  0xa1b8 | Byte | Unknown. Used to replace value in 0xa1ba |
-|  0xa1b9 | Byte | Slightly processed Key Velocity (copied to &rarr; 0xc944,r1) |
-|  0xa1ba | Byte | Unknown (copied to &rarr; 0xc944,r1) |
+|  0xa1b9 | Byte | Slightly processed Key Velocity for Note Partial 1 (copied to &rarr; 0xc944,r1) |
+|  0xa1ba | Byte | Slightly processed Key Velocity for Note Partial 2 (copied to &rarr; 0xc944,r1) |
 |  0xa1bb | Byte | Unknown |
-|  0xa1bc | Byte | Key velocity (copied to &rarr; 0xc95c,r1) |
-|  0xa1be | Byte | Unknown |
+|  0xa1bc | Byte | Key velocity for Note Partial 1 (copied to &rarr; 0xc95c,r1) |
+|  0xa1bd | Byte | Key velocity for Note Partial 2 (copied to &rarr; 0xc95c,r1) |
+|  0xa1be | Byte | Unknown flag. 7th bit set early in some Note Partial initialization subroutine, and then cleared again at the very end of the same subroutine |
 |  0xa1c0 | Word | Current Part base address (see [Part Settings memory structure](#part-settings-memory-structure))
 |  0xa1c2 | Word | Memory address to *Instrument Parameters* in Control ROM (just after *Instrument Name* definition) |
-|  0xa1c6 | Word | Unknown. See ROM:1346 |
+|  0xa1c6 | Word | Drum ID (the ID that is linked to note number and shared between drumsets) |
 |  0xa1c8 | Word | Unknown. See ROM:15df |
 |  0xa1ca | Word | Base Pitch fractional semitone accumulator (0-999) (copied to &rarr; 0xc9a4,r1) |
-|  0xa1cc | Byte | Portamento Control (copied to &rarr; 0xc974,r1) |
-|  0xa1cd | Byte | Unknown (copied to &rarr; 0xc974,r1) |
+|  0xa1cc | Byte | Portamento Control for Note Partial 1 (copied to &rarr; 0xc974,r1) |
+|  0xa1cd | Byte | Portamento Control for Note Partial 2 (copied to &rarr; 0xc974,r1) |
+|  0xa1d0 | Word | Sample ID note being initialized |
 |  0xa1d2 | Byte | Unknown (copied to &rarr; 0xca1c,r1 and 0xca64,r1) |
-|  0xa1d3 | Byte | Unknown (copied to &rarr; 0xcaac,r1) |
+|  0xa1d3 | Byte | Instrument type: 1 &rArr; Normal instrument, 2 &rArr; Rhythm instrument (copied to &rarr; 0xcaac,r1) |
+|  0xa3d1 | Byte | Exclusive group:<br/> &nbsp; 0 &rArr; Exclusive group Off (drums only) <br/> &nbsp; 1 - 0x7f &rArr; Exclusive group number (drums only) <br/> &nbsp; 0x80 &rArr; Normal instruments <br/> &nbsp; 0x81 &rArr; Unknown |
 |  0xa3d3 | Byte | Unknown (copied to &rarr; 0xc914,r1) |
+|  0xa3d0 | Byte | Roland ID for Part / MIDI channel |
 |  0xa3d4 | Byte | Unknown |
+|  0xa3d6 | Byte | Note Partial ID for 1st partial (0 - 0x17 on mk1 and 0 - 0x1b on mk2) |
+|  0xa3d7 | Byte | Note Partial ID for 2nd. partial if used (0 - 0x17 on mk1 and 0 - 0x1b on mk2) |
 |  0xac22 | Byte | Last used controller ID; used when iterating changes to controllers |
 |  0xac23 | Byte | Unknown, but strongly related to 0xac22 |
 |  0xac42 |      | Related to TVA output. Extremely noisy signal, but fixed at phase end value during sustain phase. Used many places, inc. in MainLoop. Set in NewNote to 0xff if 0xc9d4 bit 7 = 0. Set to 0 whenever TVA phase is set beyond release (-> termination) |
