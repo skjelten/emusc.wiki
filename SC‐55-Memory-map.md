@@ -41,9 +41,9 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x40 | Word | Random number. Same as -0x42. Related to LFO2. |
 |  -0x3e | Word | LFO2 output |
 |  -0x3c | Word | Random number used for random pitch (word_34 + swap) |
-|  -0x3b |      | Initialized at NewNote from 0xc9d4. Tst bit 7 -> 0xac42 = 0xff. |
-|  -0x3a |      | Unknown. Used in pitch envelope |
-|  -0x38 |      | Calculated Pitch Envelope Velocity Sensitivty |
+|  -0x3b |      | Unknown. Initialized at NewNote from 0xc9d4. Tst bit 7 -> 0xac42 = 0xff. |
+|  -0x3a |      | Memory offset to Portamento Time for active Part, only used in the Pitch Envelope |
+|  -0x38 |      | Calculated Pitch Envelope Velocity Sensitivity |
 |  -0x36 | Word | Calculated Pitch Envelope Time Key Follow T1-T4 |
 |  -0x34 | Word | Calculated Pitch Envelope Time Key Follow T5 |
 |  -0x32 | Word | Calculated Pitch Envelope Time Velocity Sensitivity |
@@ -63,6 +63,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x14 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample. Byte 2 & 3 are in offset -0x10. |
 |  -0x13 | Byte | 1st. byte in the 3 byte memory address to sample close (2 steps away?) to current sample |
 |  -0x12 | Byte | 1st. byte in the 3 byte memory address to sample very close (neighbor sample?) to current sample |
+|  -0x11 | Byte | Unknown, but related to TVA somehow. If 0, skip random number generation. |
 |  -0x10 | Word | 2nd. and 3rd. byte in the memory address to Note Partial's sample (linked to -0x14) |
 |  -0x0e | Word | 2nd. and 3rd. byte in the memory address to sample close (2 steps away?) to current sample (linked to -0x13) |
 |  -0x0c | Word | 2nd. and 3rd. byte in the memory address to sample very close (neighbor sample?) to current sample (linked to -0x12) |
@@ -94,8 +95,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x24 | Word | TVF envelope ResonanceFromFreq LUT index |
 |   0x26 | Word | TVF envelope output |
 |   0x28 | Byte | Temporary coarse pitch offset (paired with 0x3c), final value &rarr; 0x6e?? This is wrong.. |
-|   0x29 | Byte | Original Key from Sample definition + some minor adjustment (see 0x48a3) |
-|   0x2a | Byte | Volume value based on Fine Volume in Sample definition |
+|   0x29 | Byte | Original Key from Sample definition adjusted with Pitch Coarse from Instrument Partial definition in Control ROM |
+|   0x2a | Byte | Coarse Sample Pitch corrected for Sample Fine Volume (linked to fine / fraction value in 0x40) |
 |   0x2b | Byte | Pitch related somehow - related to 0x42 |
 |   0x2c | Byte | Working variable for calculating coarse pitch in Pitch Envelope |
 |   0x2d | Byte | Final coarse pitch in Pitch Envelope |
@@ -107,8 +108,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x3a | Word | Seems to store (LSB) Chorus + (MSB) Reverb |
 |   0x3c | Word | Temporary fine pitch offset (paired with 0x28), final value &rarr; 0x78 |
 |   0x3e | Word | Some Pitch related stuff (changes with e.g. pitch key follow)(16 bit). See 0x29. |
-|   0x40 | Word | Same as 0x3e, but with Fine Volume from Sample definition subtracted (more or less?) |
-|   0x42 |      | Pitch related somehow (see 0x2b) |
+|   0x40 | Word | Fine Sample Pitch corrected for Sample Fine Volume (linked to coarse value in 0x2a) |
+|   0x42 | Word | Fine Pitch of some sort, paired with 0x2b |
 |   0x44 | Word | Working variable for calculating fine pitch in Pitch Envelope |
 |   0x46 | Word | Final fine pitch in Pitch Envelope |
 |   0x48 | Word | Pitch related output from Pitch Envelope (details unknown) |
@@ -287,6 +288,7 @@ After data has been received from e.g. an interrupt handler in the event of a _n
 | Offset | Size | Description |
 | -----: | :--: | :---------- |
 | 0xac2a | Byte | Used to check the state or envelope phase of the Note Partial |
+| 0xac42 | Byte | Unknown. Set to 0xff if bit#7 on 0xc9d4 is not equal |
 | 0xc8e4 |      | Roland Part ID. Used as index to LUT.PartSettings[] |
 | 0xc8fc |      | MIDI key |
 | 0xc914 | Byte | Init to? |
@@ -294,19 +296,20 @@ After data has been received from e.g. an interrupt handler in the event of a _n
 | 0xc944 | Byte | Slightly processed Key Velocity. Initialized from 0xa1ba during note initialization. |
 | 0xc95c | Byte | Key Velocity |
 | 0xc974 | Byte | Portamento Control |
-| 0xc98c | Byte | Some value directly related to Pitch Key Follow and pitch correction curve. <br/>MSB = inst.index somehow (Piano 1/2 = 0), LSB = MIDI key |
+| 0xc98c | Byte | MIDI key + Coarse Pitch from Partial definition in Control ROM |
 | 0xc9a4 | Word | Unknown. A copy of 0xa1ca (absolute address) during note initialization
-| 0xc9d4 | Byte | MSB = inst.index somehow (Piano 1/2 = 0), LSB = ? Always 0xff?(0xa1b1) |
-| 0xc9ec | Byte | Some kind of memory index. 0 at Piano1 and increase 0xd8 per instr. (0xa1c2) |
-| 0xca1c | Byte | Init to? = 0xca64 (0xa1d2) |
-| 0xca34 | Byte | Init to? (0xa1c4) |
-| 0xca64 | Byte | Init to? = 0xca1c (0xa1d2) |
-| 0xca7c | Byte | Cr.Pitch related. Changes when changing both Key Shifts, but not tune |
-| 0xcaac | Byte | Init to? (0xa1d3) |
+| 0xc9d4 | Byte | Unknown, seems always 0xff? Used to set PD-0x3b |
+| 0xc9ec | Byte | Memory offset to Instrument Parameters in the Control ROM and used to set PD+0x9c |
+| 0xca1c | Byte | Used to set PD+0x98 to reach extended RAM (Control ROM) |
+| 0xca34 | Byte | Memory offset to Instrument Partial definitions in the Control ROM and used to set PD+0x9e |
+| 0xca64 | Byte | Used to set PD+0x99 to reach extended RAM (Control ROM) |
+| 0xca7c | Byte | Memory offset to Sample definitions in the Control ROM and used to set PD+a0 |
+| 0xcaac | Byte | Used to set PD+0x9a to reach extended RAM (Control ROM) |
 | 0xcac4 | Byte | Used as index for LUT.NoteRingBuf[]. Used both with r1 and r3 i ||. Def 0xff |
 | 0xcadc | Byte | Seems always used similarly and together with 0xcac4. Partials? |
-| 0xcaf4 | Byte | Unknown. Some memory offset used with notes. 0x54e4 from 0xcaf4 = memory address jump in ROM:54DE |
+| 0xcaf4 | Byte | Memory offset (ROM:0x54e4) for internal jump in CPUROM. Also used as flag (0 / non-0) in loop tests during Note Partial initialization |
 | 0xcb0c | Byte | Init ? |
+| 0xcb30 | Byte | Unknown |
 | 0xcb48 | Byte | Observed used for storing r1 in relation to LUT.676a and cac4 & cadc |
 
 
