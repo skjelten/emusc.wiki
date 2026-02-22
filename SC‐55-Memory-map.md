@@ -95,9 +95,9 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x24 | Word | TVF envelope ResonanceFromFreq LUT index |
 |   0x26 | Word | TVF envelope output |
 |   0x28 | Byte | Temporary coarse pitch offset (paired with 0x3c), final value &rarr; 0x6e?? This is wrong.. |
-|   0x29 | Byte | Original Key from Sample definition adjusted with Pitch Coarse from Instrument Partial definition in Control ROM |
-|   0x2a | Byte | Coarse Sample Pitch corrected for Sample Fine Volume (linked to fine / fraction value in 0x40) |
-|   0x2b | Byte | Pitch related somehow - related to 0x42 |
+|   0x29 | Byte | Sample reference pitch coarse (Original Key adjusted with Fine Pitch, both from Sample definition), paired with +0x3e |
+|   0x2a | Byte | Coarse Sample Pitch corrected for Sample Fine Volume, paired with 0x40 |
+|   0x2b | Byte | Portamento delta coarse pitch, paired with +0x42 |
 |   0x2c | Byte | Working variable for calculating coarse pitch in Pitch Envelope |
 |   0x2d | Byte | Final coarse pitch in Pitch Envelope |
 |   0x2e | Word | Memory address to the active Part Settings |
@@ -106,13 +106,13 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x36 | Word | Current PAN value in Part (only LSB in use) |
 |   0x38 | Word | Panpot from partial definition |
 |   0x3a | Word | Seems to store (LSB) Chorus + (MSB) Reverb |
-|   0x3c | Word | Temporary fine pitch offset (paired with 0x28), final value &rarr; 0x78 |
-|   0x3e | Word | Some Pitch related stuff (changes with e.g. pitch key follow)(16 bit). See 0x29. |
-|   0x40 | Word | Fine Sample Pitch corrected for Sample Fine Volume (linked to coarse value in 0x2a) |
-|   0x42 | Word | Fine Pitch of some sort, paired with 0x2b |
+|   0x3c | Word | Temporary fine pitch offset (paired with 0x28), final value &rarr; +0x78 |
+|   0x3e | Word | Sample reference pitch fine (Original Key adjusted with Fine Pitch, both from Sample definition), paired with +0x29 |
+|   0x40 | Word | Fine Sample Pitch corrected for Sample Fine Volume, paired with +0x2a |
+|   0x42 | Word | Portamento delta fine pitch, paired with +0x2b |
 |   0x44 | Word | Working variable for calculating fine pitch in Pitch Envelope |
-|   0x46 | Word | Final fine pitch in Pitch Envelope |
-|   0x48 | Word | Pitch related output from Pitch Envelope (details unknown) |
+|   0x46 | Word | Final fine pitch in Pitch Envelope, working variable |
+|   0x48 | Word | Pitch Phase Increment, the final output from the pitch envelope that tells how far the next sample position increases |
 |   0x4a | Byte | TVF Envelope Time T1 from Control ROM (updated in phase 2 -> to current phase TVF Envelope Time) |
 |   0x4b | Byte | TVF Envelope Time T2 from Control ROM |
 |   0x4c | Byte | TVF Envelope Time T3 from Control ROM |
@@ -138,17 +138,17 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x69 | Byte | TVF Resonance output from TVFResonanceFromFreq LUT calculated in TVF initialization |
 |   0x6a | Byte | Coarse Pitch Envelope Level L0 scaled to envelope; also used in Attack2 &rarr; as storage for current phase *start* Level (paired to 0x70) |
 |   0x6b | Byte | Coarse Pitch Envelope Level L1 scaled to envelope; also used in Attack2 &rarr; as storage for current phase *end* Level (paired to 0x72) |
-|   0x6c | Byte | Coarse Pitch Envelope Level L2 scaled to envelope (paired to 0x74)|
-|   0x6d | Byte | Coarse Pitch Envelope Level L3 scaled to envelope (paired to 0x76)|
-|   0x6e | Byte | Coarse Pitch Envelope Level for sustain (not verified!) (paired to 0x78) |
-|   0x6f | Byte | Coarse Pitch Envelope Level L5 scaled to envelope (paired to 0x7a) |
+|   0x6c | Byte | Coarse Pitch Envelope Level L2 scaled to envelope (paired to +0x74)|
+|   0x6d | Byte | Coarse Pitch Envelope Level L3 scaled to envelope (paired to +0x76)|
+|   0x6e | Byte | Coarse Pitch Envelope Level for sustain (not verified!) (paired to +0x78) |
+|   0x6f | Byte | Coarse Pitch Envelope Level L5 scaled to envelope (paired to +0x7a) |
 |   0x70 | Word | Fine Pitch Envelope Level L0 scaled to envelope; also used in Attack2 &rarr; as storage for current phase *start* Level (paired to 0x6a) |
 |   0x72 | Word | Fine Pitch Envelope Level L1 scaled to envelope; also used in Attack2 &rarr; as storage for current phase *end* Level (paired to 0x6b) |
-|   0x74 | Word | Fine Pitch Envelope Level L2 scaled to envelope (paired to 0x6c) |
-|   0x76 | Word | Fine Pitch Envelope Level L3 scaled to envelope (paired to 0x6d) |
-|   0x78 | Word | Fine Pitch Envelope Level for sustain? (paired to 0x6e) |
-|   0x7a | Word | Fine Pitch Envelope Level L5 scaled to envelope (paired to 0x6f) |
-|   0x7c | Word | Pitch Envelope Phase Rate for T1 and later updated to current phase value (0x7e &rarr; 0x84) |
+|   0x74 | Word | Fine Pitch Envelope Level L2 scaled to envelope (paired to +0x6c) |
+|   0x76 | Word | Fine Pitch Envelope Level L3 scaled to envelope (paired to +0x6d) |
+|   0x78 | Word | Fine Pitch Envelope Level for sustain? (paired to +0x6e) |
+|   0x7a | Word | Fine Pitch Envelope Level L5 scaled to envelope (paired to +0x6f) |
+|   0x7c | Word | Pitch Envelope Phase Rate for T1 and later updated to current phase value (+0x7e &rarr; +0x84) |
 |   0x7e | Word | Pitch Envelope Phase Rate for T2 |
 |   0x80 | Word | Pitch Envelope Phase Rate for T3 |
 |   0x82 | Word | Pitch Envelope Phase Rate for T4 |
@@ -171,9 +171,9 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0xa0 | Word | Memory offset to Sample definitions in the Control ROM. Used with +0x9a. |
 |   0xa2 | Byte | Instrument Partial definition byte 8. Always unused in Control ROM for v1.21 and always 0xff. |
 |   0xa3 | Byte | TVF Base Filter Cutoff Frequency |
-|   0xa4 | Byte | Unknown |
-|   0xa6 | Word | A calculated vale (sub and 32bit divide) of +0xa4 (byte) |
-|   0xa8 |      | LFO1 Pitch Depth from Control ROM (before using LUT). Needs Vibrato Depth before LUT! See -0x7c |
+|   0xa4 | Byte | Part Fine Pitch value as of last Pitch Envelope iteration (to test if Part Fine Tune has changed since last update) |
+|   0xa6 | Word | Value in +0xa4 divided on calculated pitch correction resulting from Part Fine Tune |
+|   0xa8 | Byte | LFO1 Pitch Depth from Control ROM (before using LUT). Needs Vibrato Depth before LUT! See -0x7c |
 
 
 ## Part Settings memory structure
@@ -245,8 +245,8 @@ These addresses are used to access data without any relative index. Typically us
 |  0xac22 | Byte | Last used controller ID; used when iterating changes to controllers |
 |  0xac23 | Byte | Unknown, but strongly related to 0xac22 |
 |  0xac42 |      | Related to TVA output. Extremely noisy signal, but fixed at phase end value during sustain phase. Used many places, inc. in MainLoop. Set in NewNote to 0xff if 0xc9d4 bit 7 = 0. Set to 0 whenever TVA phase is set beyond release (-> termination) |
-|  0xc8b2 | Byte | Coarse pitch (temp variable) |
 |  0xc8ae | Word | Fine pitch (temp variable) |
+|  0xc8b2 | Byte | Coarse pitch (temp variable) |
 |  0xcb24 | Word | Unknown. See sub_582e |
 |  0xcb26 | Word | Unknown. See sub_582e |
 |  0xcb28 | Word | Unknown. See sub_582e |
