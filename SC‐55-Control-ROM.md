@@ -71,7 +71,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  14   |   46 / 138  | 1      | 0x00    | ✔️    | **LFO1 Pitch Depth**<br/>Range: 0 - 127<br/>Specifies how much the LFO1 will affect pitch. Function described by lookup table "LFO TVP Depth" in CPU ROM. Table in cents. |
 |  15   |   47 / 139  | 1      | 0x00    | ✔️    | **LFO2 Pitch Depth**<br/>Range: 0 - 127<br/>Specifies how much the LFO2 will affect pitch. See description of _LFO1 Pitch Depth_ above. |
 |  16   |   48 / 140  | 1      | 0x00    | ✔️    | **Pitch Envelope Depth**<br/>Range: 0 - 127<br/>Coefficient to be multiplied to output from pitch envelopes (see e.g. _Pitch Envelope Level P0_). |
-|  17   |   49 / 141  | 1      | 0x00    | N/A   | _Unused_ |
+|  17   |   49 / 141  | 1      | 0x00    | N/A   | **Pitch Randomization**<br/> Sets the level of pitch randomization for the current Pitch Phase Levels and pitch calculations in the Pitch Envelope. _Note that this feature is never used in production ROMs._ |
 |  18   |   50 / 142  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L0**<br/>Range: -63 - +63<br/>Initial value for pitch envelope. Pitch level transitions to _Pitch Envelope Level L1_ during the time of _Pitch Envelope Time T1_. Pitch envelope values are calculated as: Envelope value * _Pitch Envelope Depth_ * 0.3 => pitch change in cents. |
 |  19   |   51 / 143  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L1**<br/>Range: -63 - +63<br/>Pitch envelope value at end of T1. See _Pitch Envelope Level L0 for more details.|
 |  20   |   52 / 144  | 1      | 0x40    | ✔️    | **Pitch Envelope Level L2**<br/>Range: -63 - +63<br/>Pitch envelope value at end of T2. See _Pitch Envelope Level L0 for more details.|
