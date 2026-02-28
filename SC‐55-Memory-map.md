@@ -228,6 +228,7 @@ These addresses are used to access data without any relative index. Typically us
 |  0xa1be | Byte | Unknown flag. 7th bit set early in some Note Partial initialization subroutine, and then cleared again at the very end of the same subroutine |
 |  0xa1c0 | Word | Current Part base address (see [Part Settings memory structure](#part-settings-memory-structure))
 |  0xa1c2 | Word | Memory address to *Instrument Parameters* in Control ROM (just after *Instrument Name* definition) |
+|  0xa1c4 | Word | Used to temporarily store memory address for working *Instrument Partial* (either 0 or 1) in Control ROM (same as 0xa1c2 + 0x20 or 0xa1c2 + 0x7c) |
 |  0xa1c6 | Word | Drum ID (the ID that is linked to note number and shared between drumsets) |
 |  0xa1c8 | Word | Unknown. See ROM:15df |
 |  0xa1ca | Word | Base Pitch fractional semitone accumulator (0-999) (copied to &rarr; 0xc9a4,r1) |
