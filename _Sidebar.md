@@ -11,5 +11,5 @@
 * [Control ROM](SC‐55-Control-ROM)
 * [CPU ROM](SC‐55-CPU-ROM)
 * [PCM ROMs](SC%E2%80%9055-PCM-ROMs)
-* [Memory Map](SC-55-Memory-map)
+* [Memory Map](SC%E2%80%9055-Memory-map)
 * [[Reverse engineering]]
