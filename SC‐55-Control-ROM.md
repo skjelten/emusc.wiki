@@ -169,15 +169,15 @@ The split points dictates which sample to use for different notes (pitch levels)
 
 | Index | Length | EmuSC | Description |
 | ----- | ------ | ----- | ----------- |
-|  0    | 1      | ✔️    | Coarse volume       |
+|  0    | 1      | ✔️    | Volume              |
 |  1    | 3      | ✔️    | Address in PCM ROMs |
 |  4    | 2      | ❌    | Unknown (related to looped samples) |
 |  6    | 2      | ✔️    | Sample length       |
 |  8    | 2      | ✔️    | Loop length         |
 | 10    | 1      | ✔️    | Loop mode           |
 | 11    | 1      | ✔️    | Original key number |
-| 12    | 2      | ✔️    | Fine Pitch          |
-| 14    | 2      | ✔️    | Fine Volume         |
+| 12    | 2      | ✔️    | Pitch Offset        |
+| 14    | 2      | ✔️    | Pitch Offset Init   |
 
 
 ### Variations definitions (3072 bytes)
