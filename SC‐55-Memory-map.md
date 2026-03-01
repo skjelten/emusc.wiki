@@ -41,25 +41,25 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x40 | Word | Random number. Same as -0x42. Related to LFO2. |
 |  -0x3e | Word | LFO2 output |
 |  -0x3c | Word | Random number used for random pitch (word_34 + swap) |
-|  -0x3b |      | Unknown. Initialized at NewNote from 0xc9d4. Tst bit 7 -> 0xac42 = 0xff. |
-|  -0x3a |      | Memory offset to Portamento Time for active Part, only used in the Pitch Envelope |
-|  -0x38 |      | Calculated Pitch Envelope Velocity Sensitivity |
+|  -0x3b | Byte | Unknown. Initialized at NewNote from 0xc9d4. Tst bit 7 -> 0xac42 = 0xff. |
+|  -0x3a | Word | Memory offset to Portamento Time for active Part, only used in the Pitch Envelope |
+|  -0x38 | Word | Calculated Pitch Envelope Velocity Sensitivity |
 |  -0x36 | Word | Calculated Pitch Envelope Time Key Follow T1-T4 |
 |  -0x34 | Word | Calculated Pitch Envelope Time Key Follow T5 |
 |  -0x32 | Word | Calculated Pitch Envelope Time Velocity Sensitivity |
-|  -0x30 |      | TVF Phase Segments used in Envelope Segments LUT and derived from phase duration |
-|  -0x2e |      | TVF Cutoff Velocity Sensitivity OR Part Settings???!? |
-|  -0x2c |      | TVF Envelope Time Key Follow T1 |
-|  -0x2a |      | TVF Envelope Time Key Follow T5 |
-|  -0x28 |      | TVF Envelope Time Velocity Sensitivity T1&T2 |
-|  -0x26 |      | TVF Envelope Time Velocity Sensitivity T3-> |
+|  -0x30 | Word | TVF Phase Segments used in Envelope Segments LUT and derived from phase duration |
+|  -0x2e | Word | TVF Cutoff Velocity Sensitivity OR Part Settings???!? |
+|  -0x2c | Word | TVF Envelope Time Key Follow T1 |
+|  -0x2a | Word | TVF Envelope Time Key Follow T5 |
+|  -0x28 | Word | TVF Envelope Time Velocity Sensitivity T1&T2 |
+|  -0x26 | Word | TVF Envelope Time Velocity Sensitivity T3-> |
 |  -0x24 | Word | TVF related. Unknown |
 |  -0x22 | Word | TVA Envelope Time Key Follow #2 LUT |
 |  -0x20 | Word | Envelope Time Key Follow? |
 |  -0x1a | Byte | Used as flag to indicate that a Note Partial is being processed 
 |  -0x19 | Byte | LFO1 Rate from Instrument definition in Control ROM |
-|  -0x18 |      | Cleared if TVF disabled, and in TVF init, 0x26 (MSB) 0xBAr2 (LSB). Copy of TVF Envelope output MSB and 0xba LSB |
-|  -0x16 |      | Cleared if TVF disabled, and in TVF init, set to 0x24 in Vsens (16 bit). Copy of TVF Envelope internal value (0x24) |
+|  -0x18 | Word | Cleared if TVF disabled, and in TVF init, 0x26 (MSB) 0xBAr2 (LSB). Copy of TVF Envelope output MSB and 0xba LSB |
+|  -0x16 | Word | Cleared if TVF disabled, and in TVF init, set to 0x24 in Vsens (16 bit). Copy of TVF Envelope internal value (0x24) |
 |  -0x14 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample. Byte 2 & 3 are in offset -0x10. |
 |  -0x13 | Byte | 1st. byte in the 3 byte memory address to sample close (2 steps away?) to current sample |
 |  -0x12 | Byte | 1st. byte in the 3 byte memory address to sample very close (neighbor sample?) to current sample |
@@ -98,8 +98,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x29 | Byte | Sample reference pitch coarse (Original Key adjusted with Fine Pitch, both from Sample definition), paired with +0x3e |
 |   0x2a | Byte | Coarse Sample Pitch corrected for Sample Fine Volume, paired with 0x40 |
 |   0x2b | Byte | Portamento delta coarse pitch, paired with +0x42 |
-|   0x2c | Byte | Working variable for calculating coarse pitch in Pitch Envelope |
-|   0x2d | Byte | Final coarse pitch in Pitch Envelope |
+|   0x2c | Byte | Pitch Envelope release phase start coarse pitch, paired with +0x44 |
+|   0x2d | Byte | Pitch Envelope target coarse pitch, paired with +0x46 |
 |   0x2e | Word | Memory address to the active Part Settings |
 |   0x30 | Word | Instrument drum reference (drumset[key]). Always 0 if not a drum. |
 |   0x34 | Word | Calculated left and right pan (one byte each) |
@@ -110,8 +110,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x3e | Word | Sample reference pitch fine (Original Key adjusted with Fine Pitch, both from Sample definition), paired with +0x29 |
 |   0x40 | Word | Fine Sample Pitch corrected for Sample Fine Volume, paired with +0x2a |
 |   0x42 | Word | Portamento delta fine pitch, paired with +0x2b |
-|   0x44 | Word | Working variable for calculating fine pitch in Pitch Envelope |
-|   0x46 | Word | Final fine pitch in Pitch Envelope, working variable |
+|   0x44 | Word | Pitch Envelope release phase start fine pitch, paired with +0x2c |
+|   0x46 | Word | Pitch Envelope target fine pitch, paired with +0x2d |
 |   0x48 | Word | Pitch Phase Increment, the final output from the pitch envelope that tells how far the next sample position increases |
 |   0x4a | Byte | TVF Envelope Time T1 from Control ROM (updated in phase 2 -> to current phase TVF Envelope Time) |
 |   0x4b | Byte | TVF Envelope Time T2 from Control ROM |
