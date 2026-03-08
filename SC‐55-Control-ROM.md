@@ -56,7 +56,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 
 | Index | Inst. index | Length | Default | EmuSC | Description |
 | ----- | ----------- | ------ | ------- | ----- | ----------- |
-|   0   |   32 / 124  | 2      | 0x0040  |       |             |
+|   0   |   32 / 124  | 2      | 0x0040  |       | Root key offset |
 |   2   |   34 / 126  | 2      | 0x0000  | ✔️    | Partial #   |
 |   4   |   36 / 128  | 1      | 0x00    | ✔️    | **LFO2 Waveform**<br/>Range: 0 - 127<br/>See description of [LFO1 Waveform](#LFO1-Waveform) above. |
 |   5   |   37 / 129  | 1      | 0x00    | ✔️    | **LFO2 Rate**<br/>Range: 0 - 127<br/>See description of [LFO1 Rate](#LFO1-Rate) above. |
