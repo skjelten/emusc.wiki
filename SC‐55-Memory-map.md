@@ -63,11 +63,11 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x14 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample. Byte 2 & 3 are in offset -0x10. |
 |  -0x13 | Byte | 1st. byte in the 3 byte memory address to sample close (2 steps away?) to current sample |
 |  -0x12 | Byte | 1st. byte in the 3 byte memory address to sample very close (neighbor sample?) to current sample |
-|  -0x11 | Byte | Unknown, but related to TVA somehow. If 0, skip random number generation. |
+|  -0x11 | Byte | Sample loop mode <br/> &nbsp; 0 &rArr; Forward looping <br/> &nbsp; 1 &rArr; Ping-pong looping <br/> &nbsp; 2 &rArr; No looping |
 |  -0x10 | Word | 2nd. and 3rd. byte in the memory address to Note Partial's sample (linked to -0x14) |
 |  -0x0e | Word | 2nd. and 3rd. byte in the memory address to sample close (2 steps away?) to current sample (linked to -0x13) |
 |  -0x0c | Word | 2nd. and 3rd. byte in the memory address to sample very close (neighbor sample?) to current sample (linked to -0x12) |
-|  -0x0a | Word | ? Used during note partial init stuff |
+|  -0x0a | Word | Computed sample address start pointer |
 |  -0x08 | Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time T1 |
 |  -0x07 | Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time T2 |
 |  -0x06 | Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time T3 |
