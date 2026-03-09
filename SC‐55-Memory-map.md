@@ -63,7 +63,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x14 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample. Byte 2 & 3 are in offset -0x10. |
 |  -0x13 | Byte | 1st. byte in the 3 byte memory address to sample close (2 steps away?) to current sample |
 |  -0x12 | Byte | 1st. byte in the 3 byte memory address to sample very close (neighbor sample?) to current sample |
-|  -0x11 | Byte | Sample loop mode <br/> &nbsp; 0 &rArr; Forward looping <br/> &nbsp; 1 &rArr; Ping-pong looping <br/> &nbsp; 2 &rArr; No looping |
+|  -0x11 | Byte | Flag for whether sample is looping <br/> &nbsp; 0 &rArr; Looping <br/> &nbsp; 2 &rArr; Not looping |
 |  -0x10 | Word | 2nd. and 3rd. byte in the memory address to Note Partial's sample (linked to -0x14) |
 |  -0x0e | Word | 2nd. and 3rd. byte in the memory address to sample close (2 steps away?) to current sample (linked to -0x13) |
 |  -0x0c | Word | 2nd. and 3rd. byte in the memory address to sample very close (neighbor sample?) to current sample (linked to -0x12) |
