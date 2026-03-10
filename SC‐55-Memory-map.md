@@ -95,23 +95,23 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x24 | Word | TVF envelope ResonanceFromFreq LUT index |
 |   0x26 | Word | TVF envelope output |
 |   0x28 | Byte | Temporary coarse pitch offset (paired with 0x3c), final value &rarr; 0x6e?? This is wrong.. |
-|   0x29 | Byte | Sample reference pitch coarse (Original Key adjusted with Fine Pitch, both from Sample definition), paired with +0x3e |
-|   0x2a | Byte | Coarse Sample Pitch corrected for Sample Fine Volume, paired with 0x40 |
-|   0x2b | Byte | Portamento delta coarse pitch, paired with +0x42 |
-|   0x2c | Byte | Pitch Envelope release phase start coarse pitch, paired with +0x44 |
-|   0x2d | Byte | Pitch Envelope target coarse pitch, paired with +0x46 |
+|   0x29 | Byte | Initial Sample Pitch Offset, coarse, paired with 0x3e, and later overwritten with Sustained (0x2a) and used as "Active Sample Pitch Offset" |
+|   0x2a | Byte | Sustained Sample Pitch Offset, coarse, paired with 0x40 |
+|   0x2b | Byte | Portamento delta coarse pitch, paired with 0x42 |
+|   0x2c | Byte | Pitch Envelope release phase start coarse pitch, paired with 0x44 |
+|   0x2d | Byte | Pitch Envelope target coarse pitch, paired with 0x46 |
 |   0x2e | Word | Memory address to the active Part Settings |
 |   0x30 | Word | Instrument drum reference (drumset[key]). Always 0 if not a drum. |
 |   0x34 | Word | Calculated left and right pan (one byte each) |
 |   0x36 | Word | Current PAN value in Part (only LSB in use) |
 |   0x38 | Word | Panpot from partial definition |
 |   0x3a | Word | Seems to store (LSB) Chorus + (MSB) Reverb |
-|   0x3c | Word | Temporary fine pitch offset (paired with 0x28), final value &rarr; +0x78 |
-|   0x3e | Word | Sample reference pitch fine (Original Key adjusted with Fine Pitch, both from Sample definition), paired with +0x29 |
-|   0x40 | Word | Fine Sample Pitch corrected for Sample Fine Volume, paired with +0x2a |
-|   0x42 | Word | Portamento delta fine pitch, paired with +0x2b |
-|   0x44 | Word | Pitch Envelope release phase start fine pitch, paired with +0x2c |
-|   0x46 | Word | Pitch Envelope target fine pitch, paired with +0x2d |
+|   0x3c | Word | Temporary fine pitch offset (paired with 0x28), final value &rarr; 0x78 |
+|   0x3e | Word | Initial Sample Pitch Offset, fine, paired with 0x29, and later overwritten with Sustained (0x40) and used as "Active Sample Pitch Offset" |
+|   0x40 | Word | Sustained Sample Pitch Offset, fine, paired with 0x2a |
+|   0x42 | Word | Portamento delta fine pitch, paired with 0x2b |
+|   0x44 | Word | Pitch Envelope release phase start fine pitch, paired with 0x2c |
+|   0x46 | Word | Pitch Envelope target fine pitch, paired with 0x2d |
 |   0x48 | Word | Pitch Phase Increment, the final output from the pitch envelope that tells how far the next sample position increases |
 |   0x4a | Byte | TVF Envelope Time T1 from Control ROM (updated in phase 2 -> to current phase TVF Envelope Time) |
 |   0x4b | Byte | TVF Envelope Time T2 from Control ROM |
