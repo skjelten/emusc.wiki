@@ -167,17 +167,17 @@ The split points dictates which sample to use for different notes (pitch levels)
 
 ### Sample definitions (16 bytes)
 
-| Index | Length | EmuSC | Description |
-| ----- | ------ | ----- | ----------- |
-|  0    | 1      | ✔️    | Volume              |
-|  1    | 3      | ✔️    | Address in PCM ROMs |
+| Index | Length | EmuSC | Description            |
+| ----- | ------ | ----- | ---------------------- |
+|  0    | 1      | ✔️    | Volume                 |
+|  1    | 3      | ✔️    | Address in PCM ROMs    |
 |  4    | 2      | ❌    | Unknown (related to looped samples) |
-|  6    | 2      | ✔️    | Sample length       |
-|  8    | 2      | ✔️    | Loop length         |
-| 10    | 1      | ✔️    | Loop mode           |
-| 11    | 1      | ✔️    | Original key number |
-| 12    | 2      | ✔️    | Pitch Offset        |
-| 14    | 2      | ✔️    | Pitch Offset Init   |
+|  6    | 2      | ✔️    | Sample length          |
+|  8    | 2      | ✔️    | Loop length            |
+| 10    | 1      | ✔️    | Loop mode <br> &nbsp; 0 &rArr; Forward looping <br> &nbsp; 1 &rArr; Ping-pong looping <br> &nbsp; 2 &rArr; No looping             |
+| 11    | 1      | ✔️    | Original key number    |
+| 12    | 2      | ✔️    | Initial Pitch Offset   |
+| 14    | 2      | ✔️    | Sustained Pitch Offset |
 
 
 ### Variations definitions (3072 bytes)
