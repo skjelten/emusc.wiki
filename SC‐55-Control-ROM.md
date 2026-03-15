@@ -169,15 +169,15 @@ The split points dictates which sample to use for different notes (pitch levels)
 
 | Index | Length | EmuSC | Description            |
 | ----- | ------ | ----- | ---------------------- |
-|  0    | 1      | ✔️    | Volume                 |
-|  1    | 3      | ✔️    | Address in PCM ROMs    |
-|  4    | 2      | ❌    | Unknown (related to looped samples) |
-|  6    | 2      | ✔️    | Sample length          |
-|  8    | 2      | ✔️    | Loop length            |
-| 10    | 1      | ✔️    | Loop mode <br> &nbsp; 0 &rArr; Forward looping <br> &nbsp; 1 &rArr; Ping-pong looping <br> &nbsp; 2 &rArr; No looping             |
-| 11    | 1      | ✔️    | Original key number    |
-| 12    | 2      | ✔️    | Initial Pitch Offset   |
-| 14    | 2      | ✔️    | Sustained Pitch Offset |
+|  0    | 1      | ✔️    | **Volume** <br/>Range: 0 - 127 <br/> Sample specific volume attenuation correction. |
+|  1    | 3      | ✔️    | **Address** <br/> Memory address to sample start in PCM ROMs. |
+|  4    | 2      | ❌    | **Attack Start** <br/>An offset for sample start playback used to slightly shift the attack start point relative to the loop region. Not used when portamento / legato is active or in non-looping samples. |
+|  6    | 2      | ✔️    | **Sample Length** <br/> Length of sample. |
+|  8    | 2      | ✔️    | **Loop Length** <br/> Length of loop portion of the sample. |
+| 10    | 1      | ✔️    | **Loop Mode** <br> &nbsp; 0 &rArr; Forward looping <br> &nbsp; 1 &rArr; Ping-pong looping <br> &nbsp; 2 &rArr; No looping |
+| 11    | 1      | ✔️    | **Original Key** <br/> Range: 0 - 127 <br/> Sample's recorded pitch relative to MIDI key frequency. |
+| 12    | 2      | ✔️    | **Initial Pitch Offset** <br/>Range: -1024 - +1024 <br/>Pitch offset used for first playback of sample. |
+| 14    | 2      | ✔️    | **Sustained Pitch Offset** <br/>Range: -1024 - +1024 <br/>Pitch offset used after first loop and for the remaining of the note. Only relevant for looping samples. |
 
 
 ### Variations definitions (3072 bytes)
