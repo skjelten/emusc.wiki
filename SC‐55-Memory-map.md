@@ -11,7 +11,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x7a | Word | LFO1 TVA Depth including LFO1 fade (after -0x80) |
 |  -0x78 | Word | LFO1 TVF Depth including LFO1 fade (after -0x7e) |
 |  -0x76 | Word | LFO1 Pitch Depth including LFO1 fade (after -0x7c), ready for applying
-|  -0x74 | Byte | Total rate of LFO1: sum of LFO1 rate and Vibrato rate |
+|  -0x74 | Byte | Effective LFO1 rate, sum of LFO1 rate (Partial definition) and Vibrato rate |
+|  -0x73 | Byte | Partial update flag <br/> &nbsp; &nbsp; 0 &rArr; No update <br/> &nbsp; &ge;1 &rArr; Update needed |
 |  -0x72 | Word | Controller Value: LFO1 Rate |
 |  -0x70 | Word | LFO1 Fade-in (from LUT) LFO2 perhaps? |
 |  -0x6e | Word | LFO1 Fade-in from LUT?? LFO2? LFO Delay? Just after LUT.LFODelayFade[] |
@@ -40,7 +41,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x42 | Word | Random number. Same as -0x40. Related to LFO2. |
 |  -0x40 | Word | Random number. Same as -0x42. Related to LFO2. |
 |  -0x3e | Word | LFO2 output |
-|  -0x3c | Word | Random number used for random pitch (word_34 + swap) |
+|  -0x3c | Byte | Random number used for random pitch (word_34 + swap) |
 |  -0x3b | Byte | Unknown. Initialized at NewNote from 0xc9d4. Tst bit 7 -> 0xac42 = 0xff. |
 |  -0x3a | Word | Memory offset to Portamento Time for active Part, only used in the Pitch Envelope |
 |  -0x38 | Word | Calculated Pitch Envelope Velocity Sensitivity |
