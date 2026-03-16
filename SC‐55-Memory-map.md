@@ -18,8 +18,8 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x6e | Word | LFO1 Fade-in from LUT?? LFO2? LFO Delay? Just after LUT.LFODelayFade[] |
 |  -0x6c | Word | LFO1 Waveform Roland ID |
 |  -0x6a | Word | LFO1 Waveform from inst. def. in Control ROM |
-|  -0x68 | Word | LFO2? related counter? if 0xffff we are running, if not we have not initialized all yet!? LFO TVA/F |
-|  -0x66 | Word | LFO1 fade used when calc. TVA/F Depth. When 0xffff -> -0x7a = 0x80 and -0x78 = 0x7e |
+|  -0x68 | Word | LFO1 Delay counter (0 &rarr; 0xffff) |
+|  -0x66 | Word | LFO1 Fade used when calc. TVA/F Depth. When 0xffff -> -0x7a = 0x80 and -0x78 = 0x7e |
 |  -0x64 | Word | Random number related to LFO stuff (same as -0x62) |
 |  -0x62 | Word | Random number related to LFO stuff (same as -0x64) |
 |  -0x60 | Word | LFO1 output |
