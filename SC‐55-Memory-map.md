@@ -61,13 +61,13 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x19 | Byte | LFO1 Rate from Instrument definition in Control ROM |
 |  -0x18 | Word | Cleared if TVF disabled, and in TVF init, 0x26 (MSB) 0xBAr2 (LSB). Copy of TVF Envelope output MSB and 0xba LSB |
 |  -0x16 | Word | Cleared if TVF disabled, and in TVF init, set to 0x24 in Vsens (16 bit). Copy of TVF Envelope internal value (0x24) |
-|  -0x14 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample. Byte 2 & 3 are in offset -0x10. |
-|  -0x13 | Byte | 1st. byte in the 3 byte memory address to sample close (2 steps away?) to current sample |
-|  -0x12 | Byte | 1st. byte in the 3 byte memory address to sample very close (neighbor sample?) to current sample |
+|  -0x14 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample address (linked to -0x10). Later updated to adjust for Attack Start |
+|  -0x13 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample address + sample length (linked to -0x0e) |
+|  -0x12 | Byte | 1st. byte in the 3 byte memory address to Note Partial's sample address + sample length - loop length (linked to -0x0c) |
 |  -0x11 | Byte | Flag for whether sample is looping <br/> &nbsp; 0 &rArr; Looping <br/> &nbsp; 2 &rArr; Not looping |
-|  -0x10 | Word | 2nd. and 3rd. byte in the memory address to Note Partial's sample (linked to -0x14) |
-|  -0x0e | Word | 2nd. and 3rd. byte in the memory address to sample close (2 steps away?) to current sample (linked to -0x13) |
-|  -0x0c | Word | 2nd. and 3rd. byte in the memory address to sample very close (neighbor sample?) to current sample (linked to -0x12) |
+|  -0x10 | Word | 2nd. and 3rd. byte in the memory address to Note Partial's sample (linked to -0x14). Later updated to adjust for Attack Start |
+|  -0x0e | Word | 2nd. and 3rd. byte in the memory address to Note Partial's sample + sample length (linked to -0x13) |
+|  -0x0c | Word | 2nd. and 3rd. byte in the memory address to Note Partial's sample + sample length - loop length (linked to -0x12) |
 |  -0x0a | Word | Computed sample address start pointer |
 |  -0x08 | Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time T1 |
 |  -0x07 | Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time T2 |
@@ -375,3 +375,45 @@ This is just a loose list of offsets that are typically used in combination with
 | 0x93a0 | Word | LFO1 Pitch Depth value from AfterTouch (not verfied) |
 | 0x9500 | Word | LFO1 Pitch Depth value from CC#1 |
 | 0x9660 | Word | LFO1 Pitch Depth value from CC#2 |
+
+
+## External audio chip (R15239148)
+This chip is memory mapped with switch for different mappings depending on value written to address 0x3e.
+
+### 0x3e: Partial ID [0 - 0x17 (mk1) or 0 - 0x1b (mk2)]
+| Address | Size | Description |
+| ------: | :--: | :---------- |
+| 0x05    | Byte | Memory address to sample start + attack start (byte #1)                       |
+| 0x06    | Word | Memory address to sample start + attack start (byte #2 and #3)                |
+| 0x09    | Byte | Memory address to sample start + sample length - loop length (byte #1)        |
+| 0x0a    | Word | Memory address to sample start + sample length - loop length (byte #2 and #3) |
+| 0x0d    | Byte | Memory address to sample start + sample length (byte #1)                      |
+| 0x0e    | Word | Memory address to sample start + sample length (byte #2 and #3)               |
+| 0x10    | Word | Final pitch phase segment |
+| 0x12    | Word | Pan level |
+| 0x14    | Word | Reverb (MSB) & Chorus (LSB) |
+| 0x16    | Word | TVA dynamic level mode |
+| 0x18    | Word | TVA envelope output |
+| 0x1a    | Word | TVF envelope phase segment |
+| 0x1c    | Word | TVF Filter type & resonance|
+| 0x1e    | Word | Computed sample address start pointer |
+
+### 0x3e: 0x1c
+| Address | Size | Description |
+| ------: | :--: | :---------- |
+| 0x10    | Word | Unknown. Reverb related |
+
+### 0x3e: 0x1d
+| Address | Size | Description |
+| ------: | :--: | :---------- |
+| 0x10    | Word | Unknown. Reverb related |
+
+### 0x3e: 0x1e
+| Address | Size | Description |
+| ------: | :--: | :---------- |
+| 0x10    | Word | Unknown. Reverb related |
+
+### 0x3e: 0x1f
+| Address | Size | Description |
+| ------: | :--: | :---------- |
+| 0x10    | Word | Unknown. Reverb related |
