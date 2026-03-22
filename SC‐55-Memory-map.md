@@ -378,7 +378,7 @@ This is just a loose list of offsets that are typically used in combination with
 
 
 ## External audio chip (R15239148)
-This chip is memory mapped with switch for different mappings depending on value written to address 0x3e.
+This chip is memory mapped with 0x40 (64) bytes. The memory mapped area is pointing to an array of segments where the index is controlled by the last word value (memory location 0x3e). There are a total of 0x20 (32) segments, where the first 0x17 / 0x1b are for partial (voices) data, the last 4 are mostly for reverb / system effects. Note that 0x1e in combination with 0x34 is used for generating random numbers throughout.
 
 ### 0x3e: Partial ID [0 - 0x17 (mk1) or 0 - 0x1b (mk2)]
 | Address | Size | Description |
@@ -397,6 +397,10 @@ This chip is memory mapped with switch for different mappings depending on value
 | 0x1a    | Word | TVF envelope phase segment |
 | 0x1c    | Word | TVF Filter type & resonance|
 | 0x1e    | Word | Computed sample address start pointer |
+| 0x32    | Word | TVA dynamic level smoothing |
+| 0x34    | Word | TVA envelope smoothing |
+| 0x36    | Word | TVF envelope smoothing |
+| 0x3a    | Word | Shared compute pipeline (0x32, 0x34, 0x36) |
 
 ### 0x3e: 0x1c
 | Address | Size | Description |
@@ -411,7 +415,8 @@ This chip is memory mapped with switch for different mappings depending on value
 ### 0x3e: 0x1e
 | Address | Size | Description |
 | ------: | :--: | :---------- |
-| 0x10    | Word | Unknown. Reverb related |
+| 0x34    | Word | Random number between 0 and 0xffff |
+| 0x3a    | Word | Shared compute pipeline |
 
 ### 0x3e: 0x1f
 | Address | Size | Description |
