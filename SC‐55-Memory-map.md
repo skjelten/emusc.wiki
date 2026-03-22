@@ -76,7 +76,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x04 | Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time T5 |
 |  -0x03 | Byte | Pitch envelope phase direction flag |
 |  -0x02 | Byte | Note Partial ID, integer from 0 - 0x17. Used as memory offset (usually r1) for storing dynamic data for a Note Partial |
-|   0x00 | Word | TVA envelope phase. Used as index for e.g. LUT.EnvelopPhases[] <br/> &nbsp; 0x0 &rArr; Init <br/> &nbsp; 0x2 &rArr; Attack 1 <br/> &nbsp; 0x4 &rArr; Attack 2 <br/> &nbsp; 0x6 &rArr; Decay 1 <br/> &nbsp; 0x8 &rArr; Decay 2 <br/> &nbsp; 0xa &rArr; Sustain <br/> &nbsp; 0xc &rArr; Release <br/> &nbsp; 0xe &rArr; Termination (TVA dynamic level stop &rArr; 0x1a state=0xb6)<br/> &nbsp; 0x10 &rArr; Termination (TVA envelope stop &rArr; 0x1e state=0xb6) <br/> &nbsp; 0x12 &rArr; Variation of termination? |
+|   0x00 | Word | TVA envelope phase. Used as index for e.g. LUT.EnvelopPhases[] <br/> &nbsp; 0x0 &rArr; Init <br/> &nbsp; 0x2 &rArr; Attack 1 <br/> &nbsp; 0x4 &rArr; Attack 2 <br/> &nbsp; 0x6 &rArr; Decay 1 <br/> &nbsp; 0x8 &rArr; Decay 2 <br/> &nbsp; 0xa &rArr; Sustain <br/> &nbsp; 0xc &rArr; Release <br/> &nbsp; 0xe &rArr; Termination (TVA dynamic level stop &rArr; 0x1a state=0xb6)<br/> &nbsp; 0x10 &rArr; Termination (TVA envelope stop &rArr; 0x1e state=0xb6) <br/> &nbsp; 0x12 &rArr; Terminated / not in use <br/> &nbsp; 0x16 &rArr; Terminated / not in use |
 |   0x02 | Word | TVF envelope phase (same phase numbers as for TVA above) |
 |   0x04 | Word | Pitch envelope phase (same phase numbers as for TVA above) |
 |   0x06 | Word | Some kind of TVA counter (0-0xffff) working as fade-in? Unable to trigger, always 0xffff |
@@ -87,10 +87,10 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x12 | Word | TVA Envelope fractional time remainder. Stores leftover fractions from previous divisions. |
 |   0x14 | Word | TVF Envelope fractional time remainder. Stores leftover fractions from previous divisions. |
 |   0x16 | Word | Pitch Envelope fractional time remainder. Stores leftover fractions from previous divisions.  |
-|   0x18 | Word | LSB Accumulated volume, including master vol, part vol, expr., etc. |
-|   0x1a | Word | LSB Accumulated volume defined as: MSB=MSB from +0x18 and LSB=state |
+|   0x18 | Word | TVA dynamic level (including master vol, part vol, expression, LFO modulation and controller parameters) |
+|   0x1a | Word | TVA dynamic level mode: MSB = MSB from 0x18 (coarse dynamic level) and LSB = mode |
 |   0x1c | Word | TVA internal envelope value (TVA output is derived from this value) |
-|   0x1e | Word | TVA envelope output, MSB=Coarse envelope output and LSB=state        |
+|   0x1e | Word | TVA envelope output: MSB = Coarse internal envelope output and LSB = state        |
 |   0x20 | Word | Interpolation of previous and current TVF Level Init used in TVF envelope phase calculations |
 |   0x22 | Word | TVF accumulated depth (used as index for the TVF Cutoff Frequency LUT) |
 |   0x24 | Word | TVF envelope ResonanceFromFreq LUT index |
@@ -253,6 +253,7 @@ These addresses are used to access data without any relative index. Typically us
 |  0xcb26 | Word | Unknown. See sub_582e |
 |  0xcb28 | Word | Unknown. See sub_582e |
 |  0xcb2a | Word | Unknown. See sub_582e |
+|  0xcb48 | Word | Partial ID |
 |  0xcb4a | Word | Memory location for active Note Partial 1 struct |
 |  0xcb4c | Word | Memory location for active Note Partial 2 struct (only used for Notes with 2 partials) |
 |  0xcb4e | Byte | Used for storing memory offset for active Part for a Note Partial (output from LUT.PartSettings[]) |
@@ -290,7 +291,7 @@ After data has been received from e.g. an interrupt handler in the event of a _n
 | Offset | Size | Description |
 | -----: | :--: | :---------- |
 | 0xac2a | Byte | Used to check the state or envelope phase of the Note Partial |
-| 0xac42 | Byte | Unknown. Set to 0xff if bit#7 on 0xc9d4 is not equal |
+| 0xac42 | Byte | The MSB of active TVA output (either dynamic level or internal envelope output) |
 | 0xc8e4 |      | Roland Part ID. Used as index to LUT.PartSettings[] |
 | 0xc8fc |      | MIDI key |
 | 0xc914 | Byte | Init to? |
@@ -307,7 +308,7 @@ After data has been received from e.g. an interrupt handler in the event of a _n
 | 0xca64 | Byte | Used to set PD+0x99 to reach extended RAM (Control ROM) |
 | 0xca7c | Byte | Memory offset to Sample definitions in the Control ROM and used to set PD+a0 |
 | 0xcaac | Byte | Used to set PD+0x9a to reach extended RAM (Control ROM) |
-| 0xcac4 | Byte | Used as index for LUT.NoteRingBuf[]. Used both with r1 and r3 i ||. Def 0xff |
+| 0xcac4 | Byte | Used as index for LUT.NoteRingBuf[]. Used both with r1 and r3. Def 0xff |
 | 0xcadc | Byte | Seems always used similarly and together with 0xcac4. Partials? |
 | 0xcaf4 | Byte | Memory offset (ROM:0x54e4) for internal jump in CPUROM. Also used as flag (0 / non-0) in loop tests during Note Partial initialization |
 | 0xcb0c | Byte | Init ? |
