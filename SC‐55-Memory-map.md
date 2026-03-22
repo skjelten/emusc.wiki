@@ -76,7 +76,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x04 | Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time T5 |
 |  -0x03 | Byte | Pitch envelope phase direction flag |
 |  -0x02 | Byte | Note Partial ID, integer from 0 - 0x17. Used as memory offset (usually r1) for storing dynamic data for a Note Partial |
-|   0x00 | Word | TVA envelope phase. Used as index for e.g. LUT.EnvelopPhases[] <br/> &nbsp; 0x0 &rArr; Init <br/> &nbsp; 0x2 &rArr; Attack 1 <br/> &nbsp; 0x4 &rArr; Attack 2 <br/> &nbsp; 0x6 &rArr; Decay 1 <br/> &nbsp; 0x8 &rArr; Decay 2 <br/> &nbsp; 0xa &rArr; Sustain <br/> &nbsp; 0xc &rArr; Release <br/> &nbsp; 0xe &rArr; Termination <br/> &nbsp; 0x10 &rArr; Variation of termination? <br/> &nbsp; 0x12 &rArr; Variation of termination? |
+|   0x00 | Word | TVA envelope phase. Used as index for e.g. LUT.EnvelopPhases[] <br/> &nbsp; 0x0 &rArr; Init <br/> &nbsp; 0x2 &rArr; Attack 1 <br/> &nbsp; 0x4 &rArr; Attack 2 <br/> &nbsp; 0x6 &rArr; Decay 1 <br/> &nbsp; 0x8 &rArr; Decay 2 <br/> &nbsp; 0xa &rArr; Sustain <br/> &nbsp; 0xc &rArr; Release <br/> &nbsp; 0xe &rArr; Termination (TVA dynamic level stop &rArr; 0x1a state=0xb6)<br/> &nbsp; 0x10 &rArr; Termination (TVA envelope stop &rArr; 0x1e state=0xb6) <br/> &nbsp; 0x12 &rArr; Variation of termination? |
 |   0x02 | Word | TVF envelope phase (same phase numbers as for TVA above) |
 |   0x04 | Word | Pitch envelope phase (same phase numbers as for TVA above) |
 |   0x06 | Word | Some kind of TVA counter (0-0xffff) working as fade-in? Unable to trigger, always 0xffff |
@@ -87,10 +87,10 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x12 | Word | TVA Envelope fractional time remainder. Stores leftover fractions from previous divisions. |
 |   0x14 | Word | TVF Envelope fractional time remainder. Stores leftover fractions from previous divisions. |
 |   0x16 | Word | Pitch Envelope fractional time remainder. Stores leftover fractions from previous divisions.  |
-|   0x18 | Word | LSB Accumulated volume, including mster vol, part vol, expr, etc. |
-|   0x1a | Word | LSB Accumulated volume defined as: MSB=MSB from +0x18 LSB=0xba |
+|   0x18 | Word | LSB Accumulated volume, including master vol, part vol, expr., etc. |
+|   0x1a | Word | LSB Accumulated volume defined as: MSB=MSB from +0x18 and LSB=state |
 |   0x1c | Word | TVA internal envelope value (TVA output is derived from this value) |
-|   0x1e | Word | TVA envelope output |
+|   0x1e | Word | TVA envelope output, MSB=Coarse envelope output and LSB=state        |
 |   0x20 | Word | Interpolation of previous and current TVF Level Init used in TVF envelope phase calculations |
 |   0x22 | Word | TVF accumulated depth (used as index for the TVF Cutoff Frequency LUT) |
 |   0x24 | Word | TVF envelope ResonanceFromFreq LUT index |
