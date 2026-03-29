@@ -271,10 +271,12 @@ These addresses are used to access data without any relative index. Typically us
 |  0xcb5b | Byte | Chorus Rate |
 |  0xcb5c | Byte | Chorus Depth |
 |  0xcb5d | Byte | shlr - Chorus Send Level to Reverb |
-|  0xcb6c | Byte | Reverb something. Reverb macro? |
-|  0xcb6e | Byte | Chorus related. Chorus macro |
+|  0xcb6c | Word | Reverb input state / jump table index in subroutine for updating parameter input (0x0, 0x02, 0x04, 0x6, 0x8, 0x0a, 0x0c) |
+|  0xcb6e | Word | Chorus input state / jump table index in subroutine for updating parameter input (0x0, 0x02, 0x04, 0x6, 0x8, 0x0a) |
 |  0xcb70 | Byte | Reverb state flags where 0 indicates that current value = target value, and 1 indicates ongoing transission <br/> &nbsp; Bit 0 &rArr; Pre-LPF <br/> &nbsp; Bit 1 &rArr; Level <br/> &nbsp; Bit 2 &rArr; Time <br/> &nbsp; Bit 3 &rArr; Delay Feedback <br/> &nbsp; Bit 4 &rArr; Send to Chorus |
 |  0xcb71 | Byte | Chorus state flags where 0 indicates that current value = target value, and 1 indicates ongoing transission <br/> &nbsp; Bit 0 &rArr; Pre-LPF <br/> &nbsp; Bit 1 &rArr; Level <br/> &nbsp; Bit 2 &rArr; Feedback <br/> &nbsp; Bit 3 &rArr; Send Level to Reverb <br/> &nbsp; Bit 4 &rArr; (inverse of bit0 LPF ?) |
+|  0xcb72 | Byte | Timer / countdown for reverb update loop. Counts 0x21 iterations at 125 Hz before updating continues |
+
 
 ## Relative addresses used to place data inside a Note Partial
 After data has been received from e.g. an interrupt handler in the event of a _note on_ event, and this has been read from an absolute address (see above), it is typically placed inside a Note Partial buffer. This is done by using the following offsets together with an integer address in the range of 0 - 0x17 (the index is found in Note Partial offset -0x02). This is also why each address offset increases with 24 bytes for each variable.
@@ -407,6 +409,10 @@ This chip is memory mapped with 0x40 (64) bytes. The memory mapped area is point
 ### 0x3e: 0x1e
 | Address | Size | Description |
 | ------: | :--: | :---------- |
+| 0x10    | Word | Pre-calculated version of Reverb Time and Reverb Delay Feedback (MSB) while LSB = 0xa (how to separate?) |
+| 0x12    | Word | Unknown value in 0xcb60 |
+| 0x14    | Word | Reverb Send Level to Chorus |
+| 0x16    | Word | Reverb Send Level to Chorus |
 | 0x34    | Word | Random number between 0 and 0xffff |
 | 0x3a    | Word | Shared compute pipeline |
 
