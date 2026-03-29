@@ -273,17 +273,8 @@ These addresses are used to access data without any relative index. Typically us
 |  0xcb5d | Byte | shlr - Chorus Send Level to Reverb |
 |  0xcb6c | Byte | Reverb something. Reverb macro? |
 |  0xcb6e | Byte | Chorus related. Chorus macro |
-|  0xe000 | Word | Unknown. See sub_582e |
-|  0xe002 | Word | Unknown. See sub_582e |
-|  0xe010 | Word | Pitch (unknown details) (0x48,NP) |
-|  0xe012 | Word | Pan level left / right (0x34,NP) |
-|  0xe014 | Word | Reverb (MSB) and Chorus (LSB) (0x3a,NP) |
-|  0xe016 | Word | Accumulated volume (0x1a,NP) |
-|  0xe018 | Word | TVA Envelope output (0x1e,NP) |
-|  0xe01a | Word | TVF output from EnvelopePhaseSegment[] LUT (0x26,NP) |
-|  0xe01c | Word | LSB=TVF something (0x68,NP)  MSB=TVF Filter type (0x66,NP)|
-|  0xe03e | Word | Note Partial ID |
-
+|  0xcb70 | Byte | Reverb state flags where 0 indicates that current value = target value, and 1 indicates ongoing transission <br/> &nbsp; Bit 0 &rArr; Pre-LPF <br/> &nbsp; Bit 1 &rArr; Level <br/> &nbsp; Bit 2 &rArr; Time <br/> &nbsp; Bit 3 &rArr; Delay Feedback <br/> &nbsp; Bit 4 &rArr; Send to Chorus |
+|  0xcb71 | Byte | Chorus state flags where 0 indicates that current value = target value, and 1 indicates ongoing transission <br/> &nbsp; Bit 0 &rArr; Pre-LPF <br/> &nbsp; Bit 1 &rArr; Level <br/> &nbsp; Bit 2 &rArr; Feedback <br/> &nbsp; Bit 3 &rArr; Send Level to Reverb <br/> &nbsp; Bit 4 &rArr; (inverse of bit0 LPF ?) |
 
 ## Relative addresses used to place data inside a Note Partial
 After data has been received from e.g. an interrupt handler in the event of a _note on_ event, and this has been read from an absolute address (see above), it is typically placed inside a Note Partial buffer. This is done by using the following offsets together with an integer address in the range of 0 - 0x17 (the index is found in Note Partial offset -0x02). This is also why each address offset increases with 24 bytes for each variable.
