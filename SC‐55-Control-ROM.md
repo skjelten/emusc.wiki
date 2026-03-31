@@ -171,7 +171,7 @@ The split points dictates which sample to use for different notes (pitch levels)
 | ----- | ------ | ----- | ---------------------- |
 |  0    | 1      | ✔️    | **Volume** <br/>Range: 0 - 127 <br/> Sample specific volume attenuation correction. |
 |  1    | 3      | ✔️    | **Address** <br/> Memory address to sample start in PCM ROMs. |
-|  4    | 2      | ❌    | **Attack Start** <br/>An offset for sample start playback used to slightly shift the attack start point relative to the loop region. Not used when portamento / legato is active or in non-looping samples. |
+|  4    | 2      | ❌    | **Attack Length** <br/>An offset added to sample start that is used to skip the attack phase when portamento / legato is active. |
 |  6    | 2      | ✔️    | **Sample Length** <br/> Length of sample. |
 |  8    | 2      | ✔️    | **Loop Length** <br/> Length of loop portion of the sample. |
 | 10    | 1      | ✔️    | **Loop Mode** <br> &nbsp; 0 &rArr; Forward looping <br> &nbsp; 1 &rArr; Ping-pong looping <br> &nbsp; 2 &rArr; No looping |
