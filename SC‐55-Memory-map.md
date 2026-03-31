@@ -42,7 +42,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x40 | Word | Random number. Same as -0x42. Related to LFO2. |
 |  -0x3e | Word | LFO2 output |
 |  -0x3c | Byte | Random number used for random pitch (word_34 + swap) |
-|  -0x3b | Byte | Unknown. Initialized at NewNote from 0xc9d4. Tst bit 7 -> 0xac42 = 0xff. |
+|  -0x3b | Byte | Flag for note using portamento / legato (bit 7) |
 |  -0x3a | Word | Memory offset to Portamento Time for active Part, only used in the Pitch Envelope |
 |  -0x38 | Word | Calculated Pitch Envelope Velocity Sensitivity |
 |  -0x36 | Word | Calculated Pitch Envelope Time Key Follow T1-T4 |
@@ -294,7 +294,7 @@ After data has been received from e.g. an interrupt handler in the event of a _n
 | 0xc974 | Byte | Portamento Control |
 | 0xc98c | Byte | MIDI key + Coarse Pitch from Partial definition in Control ROM |
 | 0xc9a4 | Word | Unknown. A copy of 0xa1ca (absolute address) during note initialization
-| 0xc9d4 | Byte | Unknown, seems always 0xff? Used to set PD-0x3b |
+| 0xc9d4 | Byte | Flag for portamento / legato and used to set Note Partial parameter -0x3b |
 | 0xc9ec | Byte | Memory offset to Instrument Parameters in the Control ROM and used to set PD+0x9c |
 | 0xca1c | Byte | Used to set PD+0x98 to reach extended RAM (Control ROM) |
 | 0xca34 | Byte | Memory offset to Instrument Partial definitions in the Control ROM and used to set PD+0x9e |
