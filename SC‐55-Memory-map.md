@@ -76,7 +76,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |  -0x04 | Byte | Linear (0x00) or exponential (0x04) curve for TVA Envelope Time T5 |
 |  -0x03 | Byte | Pitch envelope phase direction flag |
 |  -0x02 | Byte | Note Partial ID, integer from 0 - 0x17. Used as memory offset (usually r1) for storing dynamic data for a Note Partial |
-|   0x00 | Word | TVA envelope phase. Used as index for e.g. LUT.EnvelopPhases[] <br/> &nbsp; 0x0 &rArr; Init <br/> &nbsp; 0x2 &rArr; Attack 1 <br/> &nbsp; 0x4 &rArr; Attack 2 <br/> &nbsp; 0x6 &rArr; Decay 1 <br/> &nbsp; 0x8 &rArr; Decay 2 <br/> &nbsp; 0xa &rArr; Sustain <br/> &nbsp; 0xc &rArr; Release <br/> &nbsp; 0xe &rArr; Termination (TVA dynamic level stop &rArr; 0x1a state=0xb6)<br/> &nbsp; 0x10 &rArr; Termination (TVA envelope stop &rArr; 0x1e state=0xb6) <br/> &nbsp; 0x12 &rArr; Terminated / not in use <br/> &nbsp; 0x16 &rArr; Terminated / not in use |
+|   0x00 | Word | TVA envelope phase. Used as index for e.g. LUT.EnvelopPhases[] <br/> &nbsp; 0x0 &rArr; Init <br/> &nbsp; 0x2 &rArr; Attack 1 <br/> &nbsp; 0x4 &rArr; Attack 2 <br/> &nbsp; 0x6 &rArr; Decay 1 <br/> &nbsp; 0x8 &rArr; Decay 2 <br/> &nbsp; 0xa &rArr; Sustain <br/> &nbsp; 0xc &rArr; Release <br/> &nbsp; 0xe &rArr; Termination (TVA dynamic level stop &rArr; 0x1a state=0xb6)<br/> &nbsp; 0x10 &rArr; Termination (TVA envelope stop &rArr; 0x1e state=0xb6) <br/> &nbsp; 0x12 &rArr; Terminated / not in use <br/> &nbsp; 0x16 &rArr; Terminated / not in use (TVA output level = 0 &rArr; 0x18@ext_chip state=0xb6) |
 |   0x02 | Word | TVF envelope phase (same phase numbers as for TVA above) |
 |   0x04 | Word | Pitch envelope phase (same phase numbers as for TVA above) |
 |   0x06 | Word | Some kind of TVA counter (0-0xffff) working as fade-in? Unable to trigger, always 0xffff |
@@ -88,7 +88,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x14 | Word | TVF Envelope fractional time remainder. Stores leftover fractions from previous divisions. |
 |   0x16 | Word | Pitch Envelope fractional time remainder. Stores leftover fractions from previous divisions.  |
 |   0x18 | Word | TVA dynamic level (including master vol, part vol, expression, LFO modulation and controller parameters) |
-|   0x1a | Word | TVA dynamic level mode: MSB = MSB from 0x18 (coarse dynamic level) and LSB = mode |
+|   0x1a | Word | TVA dynamic level mode: MSB = MSB from 0x18 (coarse dynamic level) and LSB = mode <br/> &nbsp; mode = 0xb4 &rArr; Use smoothening <br/> &nbsp; mode = 0xb6 &rArr; Phase &ge; 0xe (termination) Some kind of fading down? <br/> &nbsp; value = 0xff00 &rArr; Do *not* use smoothening |
 |   0x1c | Word | TVA internal envelope value (TVA output is derived from this value) |
 |   0x1e | Word | TVA envelope output: MSB = Coarse internal envelope output and LSB = state        |
 |   0x20 | Word | Interpolation of previous and current TVF Level Init used in TVF envelope phase calculations |
@@ -238,6 +238,7 @@ These addresses are used to access data without any relative index. Typically us
 |  0xa1d0 | Word | Sample ID note being initialized |
 |  0xa1d2 | Byte | Unknown (copied to &rarr; 0xca1c,r1 and 0xca64,r1) |
 |  0xa1d3 | Byte | Instrument type: 1 &rArr; Normal instrument, 2 &rArr; Rhythm instrument (copied to &rarr; 0xcaac,r1) |
+|  0xa1d4 | Word | Note Partial ID which is set when a note is being fully terminated (phase set to 0x16) |
 |  0xa3d1 | Byte | Exclusive group:<br/> &nbsp; 0 &rArr; Exclusive group Off (drums only) <br/> &nbsp; 1 - 0x7f &rArr; Exclusive group number (drums only) <br/> &nbsp; 0x80 &rArr; Normal instruments <br/> &nbsp; 0x81 &rArr; Unknown |
 |  0xa3d3 | Byte | Unknown (copied to &rarr; 0xc914,r1) |
 |  0xa3d0 | Byte | Roland ID for Part / MIDI channel |
