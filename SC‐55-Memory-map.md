@@ -87,10 +87,10 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x12 | Word | TVA Envelope fractional time remainder. Stores leftover fractions from previous divisions. |
 |   0x14 | Word | TVF Envelope fractional time remainder. Stores leftover fractions from previous divisions. |
 |   0x16 | Word | Pitch Envelope fractional time remainder. Stores leftover fractions from previous divisions.  |
-|   0x18 | Word | TVA dynamic level (including master vol, part vol, expression, LFO modulation and controller parameters) |
-|   0x1a | Word | TVA dynamic level mode: MSB = MSB from 0x18 (coarse dynamic level) and LSB = mode <br/> &nbsp; mode = 0xb4 &rArr; Use smoothening <br/> &nbsp; mode = 0xb6 &rArr; Phase &ge; 0xe (termination) Some kind of fading down? <br/> &nbsp; value = 0xff00 &rArr; Do *not* use smoothening |
-|   0x1c | Word | TVA internal envelope value (TVA output is derived from this value) |
-|   0x1e | Word | TVA envelope output: MSB = Coarse internal envelope output and LSB = state        |
+|   0x18 | Word | TVA Dynamic Level (including master vol, part vol, expression, LFO modulation and controller parameters) |
+|   0x1a | Word | TVA Dynamic Level Mode: MSB = MSB TVA Dynamic Level and LSB = mode <br/> &nbsp; mode = 0xb4 &rArr; Use smoothening <br/> &nbsp; mode = 0xb6 &rArr; Phase &ge; 0xe (termination) Some kind of fading down? <br/> &nbsp; value = 0xff00 &rArr; Do *not* use smoothening |
+|   0x1c | Word | TVA Envelope Level                                                         |
+|   0x1e | Word | TVA Envelope Level Mode: MSB = MSB TVA Envelope Level and LSB = mode <br/> &nbsp; mode = 0xba &rArr; Unknown <br/> &nbsp; mode = 0xaf &rArr; Last value in phase       |
 |   0x20 | Word | Interpolation of previous and current TVF Level Init used in TVF envelope phase calculations |
 |   0x22 | Word | TVF accumulated depth (used as index for the TVF Cutoff Frequency LUT) |
 |   0x24 | Word | TVF envelope ResonanceFromFreq LUT index |
@@ -130,8 +130,11 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x5a | Word | TVF Level L3 init |
 |   0x5c | Word | TVF Level L4 init |
 |   0x5e | Word | TVF Level L5 init |
-|   0x60 | Byte | TVA Phase start value |
-|   0x61 | Byte | TVA Phase end value |
+|   0x60 | Byte | TVA Phase start value (updated to always be current phase start value) |
+|   0x61 | Byte | TVA envelope level L1 (updated to always be current phase end value)   |
+|   0x62 | Byte | TVA envelope level L2 |
+|   0x63 | Byte | TVA envelope level L3 |
+|   0x64 | Byte | TVA envelope level L4 |
 |   0x65 | Byte | TVF status, 0 => enabled, 0xff => disabled |
 |   0x66 | Byte | TVF filter type <br/> &nbsp; 0 &rArr; No filter <br/> &nbsp; 1 &rArr; Low-pass filter <br/> &nbsp; 3 &rArr; High-pass filter|
 |   0x67 | Byte | TVF Resonance from Control ROM |
