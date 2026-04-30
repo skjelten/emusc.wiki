@@ -90,11 +90,11 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x18 | Word | TVA Dynamic Level (including master vol, part vol, expression, LFO modulation and controller parameters) |
 |   0x1a | Word | TVA Dynamic Level Mode: MSB = MSB TVA Dynamic Level and LSB = mode <br/> &nbsp; mode = 0xb4 &rArr; Use smoothening <br/> &nbsp; mode = 0xb6 &rArr; Phase &ge; 0xe (termination) Some kind of fading down? <br/> &nbsp; value = 0xff00 &rArr; Do *not* use smoothening |
 |   0x1c | Word | TVA Envelope Level                                                         |
-|   0x1e | Word | TVA Envelope Level Mode: MSB = MSB TVA Envelope Level and LSB = mode <br/> &nbsp; mode = 0xba &rArr; Unknown <br/> &nbsp; mode = 0xaf &rArr; Last value in phase       |
+|   0x1e | Word | TVA Envelope Level Mode: MSB = MSB TVA Envelope Level, and LSB = mode <br/> &nbsp; mode = 0xba &rArr; Unknown <br/> &nbsp; mode = 0xaf &rArr; Last value in phase       |
 |   0x20 | Word | Interpolation of previous and current TVF Level Init used in TVF envelope phase calculations |
 |   0x22 | Word | TVF accumulated depth (used as index for the TVF Cutoff Frequency LUT) |
-|   0x24 | Word | TVF envelope ResonanceFromFreq LUT index |
-|   0x26 | Word | TVF envelope output |
+|   0x24 | Word | TVF Phase Output |
+|   0x26 | Word | TVF Phase Output Mode: MSB = MSB TVF Phase Output, and LSB (mode) = phase accumulator / segment state <br/> &nbsp; mode = 0xaf &rArr; Last value in phase <br/> &nbsp; value = 0xff00 &rArr; Do *not* use smoothening (no change in TVA Phase Output or flat segment) |
 |   0x28 | Byte | Temporary coarse pitch offset (paired with 0x3c), final value &rarr; 0x6e?? This is wrong.. |
 |   0x29 | Byte | Initial Sample Pitch Offset, coarse, paired with 0x3e, and later overwritten with Sustained (0x2a) and used as "Active Sample Pitch Offset" |
 |   0x2a | Byte | Sustained Sample Pitch Offset, coarse, paired with 0x40 |
