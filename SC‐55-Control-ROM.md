@@ -56,7 +56,7 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 
 | Index | Inst. index | Length | Default | EmuSC | Description |
 | ----- | ----------- | ------ | ------- | ----- | ----------- |
-|   0   |   32 / 124  | 2      | 0x0040  |       | Root key offset |
+|   0   |   32 / 124  | 2      | 0x0040  | ✔️    | Root key offset |
 |   2   |   34 / 126  | 2      | 0x0000  | ✔️    | Partial #   |
 |   4   |   36 / 128  | 1      | 0x00    | ✔️    | **LFO2 Waveform**<br/>Range: 0 - 127<br/>See description of [LFO1 Waveform](#LFO1-Waveform) above. |
 |   5   |   37 / 129  | 1      | 0x00    | ✔️    | **LFO2 Rate**<br/>Range: 0 - 127<br/>See description of [LFO1 Rate](#LFO1-Rate) above. |
@@ -98,12 +98,12 @@ Note that values in 8 - 13 and 14 - 19 seems to be linked.
 |  41   |   73 / 165  | 1      | 0x40    | ✔️    | **TVF Cutoff Frequency Key Follow**<br/>Range: -20 - +20<br/>Changes to TVF cutoff filter frequency based on note value. The change per key equals parameter value / 10. The range for keys being affected is specified by _TVF Cutoff Frequency Key Follow Direction_ above. |
 |  42   |   74 / 166  | 1      | 0x00    | ✔️    | **LFO1 TVF Depth**<br/>Range: 1 - 127<br/> Specifies how much the LFO1 will affect the cutoff filter frequency. Function described by lookup table "LFO TVF Depth" in CPU ROM. Table in cents.  |
 |  43   |   75 / 167  | 1      | 0x00    | ✔️    | **LFO2 TVF Depth**<br/>Range: 1 - 127<br/> Specifies how much the LFO2 will affect the cutoff filter frequency. See description of _LFO1 TVF Depth_ above.    |
-|  44   |   76 / 168  | 1      | 0x00    | ❎    | **TVF Envelope Depth**<br/>Range: 1 - 127<br/>Factor of the effect of envelope values. |
-|  45   |   77 / 169  | 1      | 0x40    | ❎    | **TVF Envelope Level L1**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
-|  46   |   78 / 170  | 1      | 0x40    | ❎    | **TVF Envelope Level L2**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
-|  47   |   79 / 171  | 1      | 0x40    | ❎    | **TVF Envelope Level L3**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
-|  48   |   80 / 172  | 1      | 0x40    | ❎    | **TVF Envelope Level L4**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
-|  49   |   81 / 173  | 1      | 0x40    | ❎    | **TVF Envelope Level L5**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
+|  44   |   76 / 168  | 1      | 0x00    | ✔️    | **TVF Envelope Depth**<br/>Range: 1 - 127<br/>Factor of the effect of envelope values. |
+|  45   |   77 / 169  | 1      | 0x40    | ✔️    | **TVF Envelope Level L1**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
+|  46   |   78 / 170  | 1      | 0x40    | ✔️    | **TVF Envelope Level L2**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
+|  47   |   79 / 171  | 1      | 0x40    | ✔️    | **TVF Envelope Level L3**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
+|  48   |   80 / 172  | 1      | 0x40    | ✔️    | **TVF Envelope Level L4**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
+|  49   |   81 / 173  | 1      | 0x40    | ✔️    | **TVF Envelope Level L5**<br/>Range: -63 - 63<br/> Relative change to filter cutoff value.       |
 |  50   |   82 / 174  | 1      | 0x00    | ✔️    | **TVF Envelope Time T1**<br/>Range: 1 - 127<br/> Time for envelope to change from L0 (always 0 or 0x40 in ROM) to L1. See description from TVA envelope. |
 |  51   |   83 / 175  | 1      | 0x00    | ✔️    | **TVF Envelope Time T2**<br/>Range: 1 - 127<br/> Same as for TVA. |
 |  52   |   84 / 176  | 1      | 0x00    | ✔️    | **TVF Envelope Time T3**<br/>Range: 1 - 127<br/> Same as for TVA. |
@@ -171,7 +171,7 @@ The split points dictates which sample to use for different notes (pitch levels)
 | ----- | ------ | ----- | ---------------------- |
 |  0    | 1      | ✔️    | **Volume** <br/>Range: 0 - 127 <br/> Sample specific volume attenuation correction. |
 |  1    | 3      | ✔️    | **Address** <br/> Memory address to sample start in PCM ROMs. |
-|  4    | 2      | ❌    | **Attack Length** <br/>An offset added to sample start that is used to skip the attack phase when portamento / legato is active. |
+|  4    | 2      | ❌    | **Portamento Offset** <br/>An offset added to the sample start position that is used to skip the attack phase when portamento is active. |
 |  6    | 2      | ✔️    | **Sample Length** <br/> Length of sample. |
 |  8    | 2      | ✔️    | **Loop Length** <br/> Length of loop portion of the sample. |
 | 10    | 1      | ✔️    | **Loop Mode** <br> &nbsp; 0 &rArr; Forward looping <br> &nbsp; 1 &rArr; Ping-pong looping <br> &nbsp; 2 &rArr; No looping |
