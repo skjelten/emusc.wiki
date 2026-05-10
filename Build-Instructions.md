@@ -44,13 +44,13 @@ This will generate all needed build files for both libEmuSC and EmuSC, and will 
 
 ### Dependencies
 
-libEmuSC only depends on C++11 with thread support and CMake to build.
+libEmuSC only depends on C++17 with thread support and CMake to build.
 
 
 ### Building on Linux
 
 Exact instructions depends on the Linux distribution being used, but the general instructions are:
-1. Install a C++11 compiler (typically g++), make, cmake and git. On a Debian based distribution this is done by
+1. Install a C++17 compiler (typically g++), make, cmake and git. On a Debian based distribution this is done by
 ```
 sudo apt install g++ make cmake git
 ```
@@ -142,7 +142,7 @@ make
 
 ### Dependencies
 
-EmuSC depends on C++11 and [libQT](https://www.qt.io/product/framework) (version 5 or 6) in addition to CMake and platform dependent APIs for MIDI and audio.
+EmuSC depends on C++17 and [libQT](https://www.qt.io/product/framework) (version 5 or 6) in addition to CMake and platform dependent APIs for MIDI and audio.
 
 
 ### Building on Linux
