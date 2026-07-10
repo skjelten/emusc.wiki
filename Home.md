@@ -5,7 +5,7 @@ EmuSC is a software synthesizer that aims to emulate the Roland Sound Canvas SC-
 
 The EmuSC project is split into two parts:
 
-* [libEmuSC](https://github.com/skjelten/emusc/blob/master/libemusc/README.md): A library that implements all the Sound Canvas emulation. It has a C++ API and covers all parts of the audio generation based on supplied ROM files and MIDI input. The library only depends on a C++11 compliant compiler with thread support and libstdc++ and should therefore be portable to most systems.
+* [libEmuSC](https://github.com/skjelten/emusc/blob/master/libemusc/README.md): A library that implements all the Sound Canvas emulation. It has a C++ API and covers all parts of the audio generation based on supplied ROM files and MIDI input. The library only depends on a C++17 compliant compiler with thread support and libstdc++ and should therefore be portable to most systems.
 * [EmuSC](https://github.com/skjelten/emusc/blob/master/emusc/README.md): A desktop application that serves as a frontend to libEmuSC. It is written in C++ and depends on Qt5/6 in addition to platform specific frameworks / libraries for audio output and MIDI input. It currently supports Linux, macOS and Windows operating systems.
 
 ## About this wiki
