@@ -79,7 +79,7 @@ The Note Partial is the main building block of the SC-55 synth and contains all 
 |   0x00 | Word | TVA envelope phase. Used as index for e.g. LUT.EnvelopPhases[] <br/> &nbsp; 0x0 &rArr; Init <br/> &nbsp; 0x2 &rArr; Attack 1 <br/> &nbsp; 0x4 &rArr; Attack 2 <br/> &nbsp; 0x6 &rArr; Decay 1 <br/> &nbsp; 0x8 &rArr; Decay 2 <br/> &nbsp; 0xa &rArr; Sustain <br/> &nbsp; 0xc &rArr; Release <br/> &nbsp; 0xe &rArr; Termination (TVA dynamic level stop &rArr; 0x1a state=0xb6)<br/> &nbsp; 0x10 &rArr; Termination (TVA envelope stop &rArr; 0x1e state=0xb6) <br/> &nbsp; 0x12 &rArr; Terminated / not in use <br/> &nbsp; 0x16 &rArr; Terminated / not in use (TVA output level = 0 &rArr; 0x18@ext_chip state=0xb6) |
 |   0x02 | Word | TVF envelope phase (same phase numbers as for TVA above) |
 |   0x04 | Word | Pitch envelope phase (same phase numbers as for TVA above) |
-|   0x06 | Word | Some kind of TVA counter (0-0xffff) working as fade-in? Unable to trigger, always 0xffff |
+|   0x06 | Word | TVA dynamic volume fade-in state counter (0 &rarr; 0xffff) for new portamento notes |
 |   0x08 | Word | Normalized phase accumulator for TVA envelope AD&R phases (0 - 0xffff) |
 |   0x0a | Word | Normalized phase accumulator for TVF envelope AD&R phases (0 - 0xffff) |
 |   0x0c | Word | Normalized phase accumulator for Pitch envelope AD&R phases (0 - 0xffff) |
