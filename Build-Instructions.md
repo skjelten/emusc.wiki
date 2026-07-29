@@ -200,7 +200,7 @@ For building EmuSC on MSYS2/MinGW-w64 you need to do the following steps:
 1. Install [MSYS2](https://www.msys2.org) build environment
 2. Start the **MSYS2 UCRT64** console and install extra libraries needed by EmuSC
 ```
-pacman -S mingw-w64-ucrt-x86_64-qt5-base mingw-w64-ucrt-x86_64-qt5-multimedia
+pacman -S mingw-w64-ucrt-x86_64-qt6-base mingw-w64-ucrt-x86_64-qt6-svg mingw-w64-ucrt-x86_64-qt6-charts mingw-w64-ucrt-x86_64-qt6-multimedia
 ```
 3. Enter the correct build directory
 ```
@@ -218,7 +218,7 @@ make
 To make EmuSC able to run outside the MSYS environment you need to run a deploy script that will copy all needed files to `emusc/BUILD_WIN32`. To run this script follow these steps:
 1. Install libQT deployment tools
 ```
-pacman -S mingw-w64-ucrt-x86_64-qt5-tools
+pacman -S mingw-w64-ucrt-x86_64-qt6-tools
 ```
 2. Run the script:
 ```
